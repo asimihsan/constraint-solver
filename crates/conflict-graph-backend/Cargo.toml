@@ -1,0 +1,62 @@
+[package]
+name = "constraint-solver-conflict-graph-backend"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Propagation-based exact-one candidate-selection backend"
+
+[dependencies]
+bon.workspace = true
+constraint-solver-model.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[features]
+default = []
+diagnostics = [
+    "constraint-solver-model/diagnostics",
+    "constraint-solver-pumpkin-backend/diagnostics",
+]
+retention-study = ["constraint-solver-model/retention-study"]
+search-study = ["constraint-solver-model/search-study"]
+
+[[example]]
+name = "branching_policy_cost"
+required-features = ["search-study"]
+
+[[example]]
+name = "component_prefix_cost"
+required-features = ["search-study"]
+
+[[example]]
+name = "pool_retention_cost"
+required-features = ["retention-study"]
+
+[[example]]
+name = "rank_bound_cost"
+required-features = ["search-study"]
+
+[dev-dependencies]
+# The fan-out corpus generator samples on the repository's single RNG
+# authority, so the same family is byte-identical on every platform.
+deterministic-rng.workspace = true
+proptest.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+constraint-solver-pumpkin-backend.workspace = true
+# A global allocator whose unsafe lives upstream: this workspace forbids unsafe
+# code, so the allocation law cannot count with an allocator of its own.
+dhat = "0.3.3"
+
+[target.'cfg(target_arch = "wasm32")'.dev-dependencies]
+getrandom = { version = "0.4.3", features = ["wasm_js"] }
+wasm-bindgen-test.workspace = true
+
+[lints]
+workspace = true
+
+[[example]]
+name = "mac_support_probe"
+required-features = ["search-study"]

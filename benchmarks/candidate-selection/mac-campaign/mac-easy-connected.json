@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "provenance": {"fixture":"mac-easy-connected","generator":"crates/conflict-graph-backend/tests/support/mac_campaign.rs::mac_campaign_models","kind":"synthetic_generated"},
+  "problem_sha256": "da0bc63234da985011b53f1eb43907f509bc3f54c7ed2576e2ef767295437075",
+  "problem": {
+    "name": "mac-easy-connected",
+    "items": [
+      {"candidates":[{"id":"c0"},{"id":"c1"},{"id":"c2"}],"id":"a"},
+      {"candidates":[{"id":"c0"},{"id":"c1"},{"id":"c2"}],"id":"b"},
+      {"candidates":[{"id":"c0"},{"id":"c1"},{"id":"c2"}],"id":"c"}
+    ],
+    "conflicts": [
+      {"left":{"candidate":"c0","item":"a"},"right":{"candidate":"c0","item":"b"}},
+      {"left":{"candidate":"c0","item":"a"},"right":{"candidate":"c1","item":"b"}},
+      {"left":{"candidate":"c0","item":"b"},"right":{"candidate":"c0","item":"c"}},
+      {"left":{"candidate":"c0","item":"b"},"right":{"candidate":"c1","item":"c"}}
+    ],
+    "costs": [],
+    "tuple_costs": []
+  }
+}

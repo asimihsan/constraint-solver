@@ -345,6 +345,23 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3d52eff69cd5e647efe296129160853a42795992097e8af39800e1060caeea9b"
 
 [[package]]
+name = "constraint-solver-conflict-graph-backend"
+version = "0.1.0"
+dependencies = [
+ "bon",
+ "constraint-solver-model",
+ "constraint-solver-pumpkin-backend",
+ "deterministic-rng",
+ "dhat",
+ "getrandom 0.4.4",
+ "proptest",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "wasm-bindgen-test",
+]
+
+[[package]]
 name = "constraint-solver-consumer-tests"
 version = "0.1.0"
 dependencies = [

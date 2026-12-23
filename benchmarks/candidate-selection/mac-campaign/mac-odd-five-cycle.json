@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "provenance": {"fixture":"mac-odd-five-cycle","generator":"crates/conflict-graph-backend/tests/support/mac_campaign.rs::mac_campaign_models","kind":"synthetic_generated"},
+  "problem_sha256": "6b27b6f6a4b2552a67e3fe6666faa7276249f65fcab68f9df7ada90228acb267",
+  "problem": {
+    "name": "mac-odd-five-cycle",
+    "items": [
+      {"candidates":[{"id":"c0"},{"id":"c1"}],"id":"v0"},
+      {"candidates":[{"id":"c0"},{"id":"c1"}],"id":"v1"},
+      {"candidates":[{"id":"c0"},{"id":"c1"}],"id":"v2"},
+      {"candidates":[{"id":"c0"},{"id":"c1"}],"id":"v3"},
+      {"candidates":[{"id":"c0"},{"id":"c1"}],"id":"v4"}
+    ],
+    "conflicts": [
+      {"left":{"candidate":"c0","item":"v0"},"right":{"candidate":"c0","item":"v1"}},
+      {"left":{"candidate":"c1","item":"v0"},"right":{"candidate":"c1","item":"v1"}},
+      {"left":{"candidate":"c0","item":"v1"},"right":{"candidate":"c0","item":"v2"}},
+      {"left":{"candidate":"c1","item":"v1"},"right":{"candidate":"c1","item":"v2"}},
+      {"left":{"candidate":"c0","item":"v2"},"right":{"candidate":"c0","item":"v3"}},
+      {"left":{"candidate":"c1","item":"v2"},"right":{"candidate":"c1","item":"v3"}},
+      {"left":{"candidate":"c0","item":"v3"},"right":{"candidate":"c0","item":"v4"}},
+      {"left":{"candidate":"c1","item":"v3"},"right":{"candidate":"c1","item":"v4"}},
+      {"left":{"candidate":"c0","item":"v4"},"right":{"candidate":"c0","item":"v0"}},
+      {"left":{"candidate":"c1","item":"v4"},"right":{"candidate":"c1","item":"v0"}}
+    ],
+    "costs": [],
+    "tuple_costs": []
+  }
+}

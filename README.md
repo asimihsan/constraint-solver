@@ -10,9 +10,16 @@ The workspace contains solver libraries and integration tests.
 - LNS provides the local-search kernel, with separate configuration and evidence crates.
 - The Pumpkin backend implements finite-domain searches and candidate selection using
   the upstream Pumpkin libraries, licensed under MIT or Apache-2.0.
+- The conflict-graph backend solves finite-domain problems with graph-based propagation.
+
+Run the workspace suite in release mode with Cargo Nextest. Its per-test
+process isolation is required by the native allocation counters. Run doctests
+separately with Cargo.
 
 ```sh
-cargo test --release --locked --workspace
+cargo install --locked cargo-nextest --version 0.9.152
+cargo nextest run --release --locked --workspace --all-features
+cargo test --release --locked --workspace --all-features --doc
 ```
 
 The visitor receives borrowed tuples in ordinal order, with the last axis varying fastest. An axis of size zero yields no tuples. A zero-axis domain contains one empty tuple.
