@@ -1,0 +1,45 @@
+[package]
+name = "constraint-solver-pumpkin-backend"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+description = "Pumpkin backend adapter for Constraint Solver"
+homepage = "https://github.com/asimihsan/constraint-solver"
+repository = "https://github.com/asimihsan/constraint-solver"
+readme = "../../README.md"
+keywords = ["constraint-solver", "pumpkin", "cp"]
+categories = ["algorithms"]
+
+[features]
+# Forwards to the solver core so the evidence bound is compiled together with
+# it. Declared here because this crate owns the dependency edge.
+diagnostics = ["constraint-solver-core/diagnostics"]
+
+[dependencies]
+bon.workspace = true
+constraint-solver-core.workspace = true
+pumpkin-conflict-resolvers.workspace = true
+pumpkin-constraints.workspace = true
+pumpkin-core.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+blake3.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+dhat = "0.3.3"
+proptest.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dev-dependencies]
+wasm-bindgen-test.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[lints]
+workspace = true

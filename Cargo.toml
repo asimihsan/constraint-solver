@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/finite-search", "crates/fixed-point", "crates/model", "crates/core", "crates/consumer-tests", "crates/policy-comparison", "crates/lns", "crates/lns-config", "crates/lns-evidence"]
+members = ["crates/finite-search", "crates/fixed-point", "crates/model", "crates/core", "crates/consumer-tests", "crates/policy-comparison", "crates/lns", "crates/lns-config", "crates/lns-evidence", "crates/pumpkin-backend"]
 resolver = "3"
 
 [workspace.package]
@@ -26,6 +26,9 @@ toml = "1.1.2"
 tracing = "0.1"
 tracing-subscriber = "0.3"
 wasm-bindgen-test = "0.3.76"
+pumpkin-conflict-resolvers = "=0.4.0"
+pumpkin-constraints = "=0.4.0"
+pumpkin-core = "=0.4.0"
 bon = "3.9.3"
 constraint-solver-finite-search = { path = "crates/finite-search" }
 deterministic-rng = { git = "https://github.com/asimihsan/deterministic-rng.git", rev = "171374c5f116d451c775d218b96414999ff04c51", features = ["serde", "sampling"] }

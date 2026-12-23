@@ -1,15 +1,15 @@
 # Constraint Solver
 
-The workspace provides Rust solver libraries and integration tests.
+The workspace contains solver libraries and integration tests.
 
 - Finite-search traverses finite assignment domains deterministically.
 - Fixed-point provides fixed-point operations for solver arithmetic.
 - Model defines the types used to describe and evaluate solver problems.
 - Core implements generic reversible search, repair and typed evidence.
-- Policy comparison runs reproducible operator experiments with synthetic inputs.
-- LNS provides the generic large-neighborhood search kernel and typed search configuration.
-
-The consumer harness verifies the solver through its public APIs.
+- Policy comparison runs reproducible operator experiments against synthetic fixtures.
+- LNS provides the local-search kernel, with separate configuration and evidence crates.
+- The Pumpkin backend implements finite-domain searches and candidate selection using
+  the upstream Pumpkin libraries, licensed under MIT or Apache-2.0.
 
 ```sh
 cargo test --release --locked --workspace

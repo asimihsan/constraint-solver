@@ -1,0 +1,247 @@
+{
+  "problem": "deterministic-pool",
+  "backend": 1,
+  "status": "Optimal",
+  "pool_status": "truncated",
+  "requested_count": 3,
+  "returned_count": 3,
+  "observed_solutions": 4,
+  "deduplicated_count": 0,
+  "assignments_visited": null,
+  "solutions": [
+    {
+      "assignment": {
+        "choices": {
+          "route:a": "path:upper",
+          "route:b": "path:upper"
+        }
+      },
+      "score": {
+        "schema": {
+          "identity": {
+            "name": "constraint-solver:candidate-selection-estimate",
+            "version": 1,
+            "levels": [
+              "violations",
+              "cost"
+            ]
+          }
+        },
+        "values": [
+          0,
+          0
+        ],
+        "terms": []
+      },
+      "rank": 0
+    },
+    {
+      "assignment": {
+        "choices": {
+          "route:a": "path:lower",
+          "route:b": "path:upper"
+        }
+      },
+      "score": {
+        "schema": {
+          "identity": {
+            "name": "constraint-solver:candidate-selection-estimate",
+            "version": 1,
+            "levels": [
+              "violations",
+              "cost"
+            ]
+          }
+        },
+        "values": [
+          0,
+          1
+        ],
+        "terms": [
+          {
+            "key": "a-lower",
+            "level_id": "cost",
+            "weight": 1,
+            "value": 1,
+            "description": "prefer upper for a"
+          }
+        ]
+      },
+      "rank": 1
+    },
+    {
+      "assignment": {
+        "choices": {
+          "route:a": "path:upper",
+          "route:b": "path:lower"
+        }
+      },
+      "score": {
+        "schema": {
+          "identity": {
+            "name": "constraint-solver:candidate-selection-estimate",
+            "version": 1,
+            "levels": [
+              "violations",
+              "cost"
+            ]
+          }
+        },
+        "values": [
+          0,
+          2
+        ],
+        "terms": [
+          {
+            "key": "b-lower",
+            "level_id": "cost",
+            "weight": 1,
+            "value": 2,
+            "description": "prefer upper for b"
+          }
+        ]
+      },
+      "rank": 2
+    }
+  ],
+  "evidence": [
+    {
+      "SolveBudget": {
+        "budget": {
+          "SearchCycleLimit": {
+            "Total": 10000
+          }
+        }
+      }
+    },
+    {
+      "SolveBudgetScope": {
+        "scope": "per-subsolve"
+      }
+    },
+    {
+      "CandidateSelectionProblemShape": {
+        "backend": 1,
+        "shape": {
+          "item_count": 2,
+          "candidate_count": 4,
+          "cost_count": 2,
+          "tuple_cost_count": 0,
+          "conflict_count": 0,
+          "domain_histogram": [
+            0,
+            0,
+            2
+          ],
+          "min_domain_width": 2,
+          "max_domain_width": 2,
+          "cartesian_product": "4",
+          "self_conflict_count": 0,
+          "same_item_redundant_conflict_count": 0,
+          "cross_item_conflict_count": 0,
+          "cross_item_component_sizes": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "CandidateSelectionPoolRequest": {
+        "backend": 1,
+        "request": {
+          "capacity": 3,
+          "policy": "CanonicalAssignmentOrder"
+        }
+      }
+    },
+    {
+      "CandidateSelectionSearchTermination": {
+        "backend": 1,
+        "disposition": {
+          "Terminated": "GoalSatisfied"
+        }
+      }
+    },
+    {
+      "CandidateSelectionRetainedContradiction": {
+        "backend": 1,
+        "retained": {
+          "Absent": "CountersUnavailable"
+        }
+      }
+    },
+    {
+      "CandidateSelectionSearchWorkUnavailable": {
+        "backend": 1
+      }
+    },
+    {
+      "AssignmentsVisitedUnavailable": {
+        "backend": 1
+      }
+    },
+    {
+      "EncodingMetric": {
+        "backend": 1,
+        "metric": "Items",
+        "count": 2
+      }
+    },
+    {
+      "EncodingMetric": {
+        "backend": 1,
+        "metric": "Candidates",
+        "count": 4
+      }
+    },
+    {
+      "EncodingMetric": {
+        "backend": 1,
+        "metric": "Conflicts",
+        "count": 0
+      }
+    },
+    {
+      "EncodingMetric": {
+        "backend": 1,
+        "metric": "Costs",
+        "count": 2
+      }
+    },
+    {
+      "EncodingMetric": {
+        "backend": 1,
+        "metric": "TupleCosts",
+        "count": 0
+      }
+    },
+    {
+      "ObjectivePresence": {
+        "backend": 1,
+        "present": true
+      }
+    },
+    {
+      "EncodingKind": {
+        "backend": 1,
+        "kind": "DenseOrdinals"
+      }
+    },
+    {
+      "CandidateSelectionCanonicalization": {
+        "backend": 1,
+        "state": "complete",
+        "completed_levels": 2,
+        "total_levels": 2,
+        "semantic_subsolves": 1,
+        "tie_break_subsolves": 2
+      }
+    }
+  ],
+  "work_metrics": {
+    "translation_count": 4,
+    "exclusion_post_count": 6,
+    "solve_count": 12
+  }
+}
