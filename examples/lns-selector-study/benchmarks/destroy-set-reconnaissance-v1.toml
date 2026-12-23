@@ -1,0 +1,173 @@
+version = "destroy-set-reconnaissance-v1"
+max_iterations_per_trial = 16
+
+[trial_contract]
+immediate_identical_replays_per_row = 1
+expected_rows = 92
+checked_target_violations = 0
+allowed_terminals = ["target-reached", "budget-exhausted"]
+checked_endpoint_fields = ["reached-target", "best-violations", "iterations"]
+
+# Readable projections of the actual family budget constructors. Validation
+# recomputes them from these frozen inputs; this manifest is not budget authority.
+[[phase_ceilings]]
+family = "anchored-three"
+legal_domain_size = 3
+exact_k = 2
+ceiling = { selection = 4112, realization = 4112, repair_construction = 4112, backend = 4112, materialization = 4112, evaluation = 4112, validation = 4112 }
+
+[[phase_ceilings]]
+family = "permutation-nqueens"
+legal_domain_size = 8
+exact_k = 3
+ceiling = { selection = 128, realization = 48, repair_construction = 48, backend = 48, materialization = 48, evaluation = 448, validation = 16 }
+
+[[phase_ceilings]]
+family = "clustered-rectangles"
+legal_domain_size = 12
+exact_k = 5
+ceiling = { selection = 10256, realization = 10256, repair_construction = 10256, backend = 10256, materialization = 10256, evaluation = 10256, validation = 10256 }
+
+[[selection_streams]]
+label = "destroy-set-reconnaissance-v1/selection/0"
+seed = 0
+[[selection_streams]]
+label = "destroy-set-reconnaissance-v1/selection/1"
+seed = 1
+[[selection_streams]]
+label = "destroy-set-reconnaissance-v1/selection/2"
+seed = 2
+[[selection_streams]]
+label = "destroy-set-reconnaissance-v1/selection/3"
+seed = 3
+
+[[confirmation_streams]]
+label = "destroy-set-reconnaissance-v1/confirmation/0"
+seed = 100
+[[confirmation_streams]]
+label = "destroy-set-reconnaissance-v1/confirmation/1"
+seed = 101
+[[confirmation_streams]]
+label = "destroy-set-reconnaissance-v1/confirmation/2"
+seed = 102
+[[confirmation_streams]]
+label = "destroy-set-reconnaissance-v1/confirmation/3"
+seed = 103
+
+[[fixtures]]
+fixture_id = "anchored-three"
+family = "anchored-three"
+root_values = [[0, 0], [0, 0], [6, 0]]
+legal_domain = [0, 1, 2]
+exact_k = 2
+expected_witness_set = [1, 2]
+
+[[fixtures.candidate_sets]]
+label = "0,1"
+sources = ["exhaustive"]
+members = [0, 1]
+proposed_orders = [[0, 1]]
+deterministic_comparator = true
+[[fixtures.candidate_sets]]
+label = "0,2"
+sources = ["exhaustive"]
+members = [0, 2]
+proposed_orders = [[0, 2]]
+deterministic_comparator = true
+[[fixtures.candidate_sets]]
+label = "1,2"
+sources = ["exhaustive"]
+members = [1, 2]
+proposed_orders = [[1, 2]]
+deterministic_comparator = false
+
+[[fixtures]]
+fixture_id = "permutation-nqueens-8"
+family = "permutation-nqueens"
+root_values = [[6], [4], [2], [3], [5], [0], [1], [7]]
+legal_domain = [0, 1, 2, 3, 4, 5, 6, 7]
+exact_k = 3
+
+[[fixtures.candidate_sets]]
+label = "0,1,2"
+sources = ["deterministic-prefix", "RandomK/destroy-set-reconnaissance-v1/selection/0"]
+members = [0, 1, 2]
+proposed_orders = [[0, 1, 2], [0, 1, 2]]
+deterministic_comparator = true
+
+[[fixtures.candidate_sets]]
+label = "5,6,7"
+sources = ["deterministic-suffix"]
+members = [5, 6, 7]
+proposed_orders = [[5, 6, 7]]
+deterministic_comparator = true
+
+[[fixtures.candidate_sets]]
+label = "0,6,7"
+sources = ["RandomK/destroy-set-reconnaissance-v1/selection/1"]
+members = [0, 6, 7]
+proposed_orders = [[0, 6, 7]]
+deterministic_comparator = false
+
+[[fixtures.candidate_sets]]
+label = "1,4,7"
+sources = ["RandomK/destroy-set-reconnaissance-v1/selection/2"]
+members = [1, 4, 7]
+proposed_orders = [[7, 1, 4]]
+deterministic_comparator = false
+
+[[fixtures.candidate_sets]]
+label = "3,4,5"
+sources = ["RandomK/destroy-set-reconnaissance-v1/selection/3"]
+members = [3, 4, 5]
+proposed_orders = [[4, 5, 3]]
+deterministic_comparator = false
+
+[[fixtures]]
+fixture_id = "clustered-rectangles-12"
+family = "clustered-rectangles"
+root_values = [[6, 0], [6, 0], [18, 0], [18, 0], [30, 0], [30, 0], [6, 6], [6, 6], [18, 6], [18, 6], [30, 6], [30, 6]]
+legal_domain = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+exact_k = 5
+
+[[fixtures.candidate_sets]]
+label = "0,1,2,3,4"
+sources = ["deterministic-prefix"]
+members = [0, 1, 2, 3, 4]
+proposed_orders = [[0, 1, 2, 3, 4]]
+deterministic_comparator = true
+
+[[fixtures.candidate_sets]]
+label = "7,8,9,10,11"
+sources = ["deterministic-suffix"]
+members = [7, 8, 9, 10, 11]
+proposed_orders = [[7, 8, 9, 10, 11]]
+deterministic_comparator = true
+
+[[fixtures.candidate_sets]]
+label = "3,4,8,9,11"
+sources = ["RandomK/destroy-set-reconnaissance-v1/selection/0"]
+members = [3, 4, 8, 9, 11]
+proposed_orders = [[9, 8, 11, 3, 4]]
+deterministic_comparator = false
+
+[[fixtures.candidate_sets]]
+label = "2,3,8,10,11"
+sources = ["RandomK/destroy-set-reconnaissance-v1/selection/1"]
+members = [2, 3, 8, 10, 11]
+proposed_orders = [[10, 11, 2, 3, 8]]
+deterministic_comparator = false
+
+[[fixtures.candidate_sets]]
+label = "0,1,2,7,10"
+sources = ["RandomK/destroy-set-reconnaissance-v1/selection/2"]
+members = [0, 1, 2, 7, 10]
+proposed_orders = [[0, 1, 2, 7, 10]]
+deterministic_comparator = false
+
+[[fixtures.candidate_sets]]
+label = "1,2,5,8,9"
+sources = ["RandomK/destroy-set-reconnaissance-v1/selection/3"]
+members = [1, 2, 5, 8, 9]
+proposed_orders = [[5, 1, 2, 9, 8]]
+deterministic_comparator = false

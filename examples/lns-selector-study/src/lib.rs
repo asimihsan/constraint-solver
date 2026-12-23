@@ -14,6 +14,7 @@ pub mod instrumentation;
 pub mod manifest;
 pub mod protocol;
 pub mod publication;
+pub mod reconnaissance;
 pub mod report;
 pub mod runner;
 pub mod scheduling_headroom;
