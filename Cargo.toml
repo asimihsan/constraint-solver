@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/finite-search", "crates/fixed-point", "crates/model", "crates/core", "crates/consumer-tests", "crates/policy-comparison", "crates/lns", "crates/lns-config", "crates/lns-evidence", "crates/pumpkin-backend", "crates/conflict-graph-backend"]
+members = ["crates/finite-search", "crates/fixed-point", "crates/model", "crates/core", "crates/consumer-tests", "crates/policy-comparison", "crates/lns", "crates/lns-config", "crates/lns-evidence", "crates/pumpkin-backend", "crates/conflict-graph-backend", "examples/ackley", "examples/employee-scheduling", "examples/nqueens"]
 resolver = "3"
 
 [workspace.package]

@@ -1,0 +1,14 @@
+[package]
+name = "constraint-solver-example-employee-scheduling"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+constraint-solver-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true
