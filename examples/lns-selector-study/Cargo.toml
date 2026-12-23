@@ -30,6 +30,7 @@ thiserror.workspace = true
 rustix = { version = "1.1.4", features = ["fs"] }
 
 [dev-dependencies]
+tempfile = "3.27"
 bolero.workspace = true
 proptest.workspace = true
 

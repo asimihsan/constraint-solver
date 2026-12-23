@@ -16,6 +16,7 @@ pub mod protocol;
 pub mod publication;
 pub mod report;
 pub mod runner;
+pub mod scheduling_headroom;
 pub mod selector;
 pub mod verification;
 

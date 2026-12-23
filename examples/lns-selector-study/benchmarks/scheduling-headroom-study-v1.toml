@@ -1,0 +1,194 @@
+version = "scheduling-headroom-study-v1"
+sets_per_group = 16
+minimum_improvement_basis_points = 1000
+minimum_group_fraction_percent = 60
+bootstrap_resamples = 20000
+bootstrap_lower_percentile = 5
+
+[[streams]]
+label = "scheduling-headroom-v1/selection/0"
+seed = 21200
+role = "selection"
+[[streams]]
+label = "scheduling-headroom-v1/selection/1"
+seed = 21201
+role = "selection"
+[[streams]]
+label = "scheduling-headroom-v1/selection/2"
+seed = 21202
+role = "selection"
+[[streams]]
+label = "scheduling-headroom-v1/selection/3"
+seed = 21203
+role = "selection"
+[[streams]]
+label = "scheduling-headroom-v1/confirmation/0"
+seed = 21210
+role = "confirmation"
+[[streams]]
+label = "scheduling-headroom-v1/confirmation/1"
+seed = 21211
+role = "confirmation"
+[[streams]]
+label = "scheduling-headroom-v1/confirmation/2"
+seed = 21212
+role = "confirmation"
+[[streams]]
+label = "scheduling-headroom-v1/confirmation/3"
+seed = 21213
+role = "confirmation"
+
+[analysis_stream]
+label = "scheduling-headroom-v1/analysis/bootstrap"
+seed = 21299
+role = "analysis"
+
+[[lineages]]
+id = "train-lineage-a"
+split = "training"
+instances = 2
+held_out_sizes = []
+[[lineages]]
+id = "train-lineage-b"
+split = "training"
+instances = 2
+held_out_sizes = []
+[[lineages]]
+id = "train-lineage-c"
+split = "training"
+instances = 2
+held_out_sizes = []
+[[lineages]]
+id = "validation-lineage"
+split = "validation"
+instances = 1
+held_out_sizes = [4]
+[[lineages]]
+id = "test-lineage"
+split = "test"
+instances = 1
+held_out_sizes = [5, 6, 8]
+
+# Twelve training groups: three lineages x two instances x two roots/k groups.
+[[groups]]
+lineage = "train-lineage-a"
+instance = "train-a-0"
+family_lineage = 0
+family_size = 1
+group = "train-a-0-root-0-k2"
+root = "train-a-0-root-0"
+legal_domain_size = 24
+exact_k = 2
+objective_upper_bound = 3024
+[[groups]]
+lineage = "train-lineage-a"
+instance = "train-a-0"
+family_lineage = 0
+family_size = 1
+group = "train-a-0-root-1-k3"
+root = "train-a-0-root-1"
+legal_domain_size = 24
+exact_k = 3
+objective_upper_bound = 3024
+[[groups]]
+lineage = "train-lineage-a"
+instance = "train-a-1"
+family_lineage = 0
+family_size = 2
+group = "train-a-1-root-0-k2"
+root = "train-a-1-root-0"
+legal_domain_size = 24
+exact_k = 2
+objective_upper_bound = 3024
+[[groups]]
+lineage = "train-lineage-a"
+instance = "train-a-1"
+family_lineage = 0
+family_size = 2
+group = "train-a-1-root-1-k3"
+root = "train-a-1-root-1"
+legal_domain_size = 24
+exact_k = 3
+objective_upper_bound = 3024
+
+[[groups]]
+lineage = "train-lineage-b"
+instance = "train-b-0"
+family_lineage = 1
+family_size = 1
+group = "train-b-0-root-0-k2"
+root = "train-b-0-root-0"
+legal_domain_size = 24
+exact_k = 2
+objective_upper_bound = 3024
+[[groups]]
+lineage = "train-lineage-b"
+instance = "train-b-0"
+family_lineage = 1
+family_size = 1
+group = "train-b-0-root-1-k3"
+root = "train-b-0-root-1"
+legal_domain_size = 24
+exact_k = 3
+objective_upper_bound = 3024
+[[groups]]
+lineage = "train-lineage-b"
+instance = "train-b-1"
+family_lineage = 1
+family_size = 2
+group = "train-b-1-root-0-k2"
+root = "train-b-1-root-0"
+legal_domain_size = 24
+exact_k = 2
+objective_upper_bound = 3024
+[[groups]]
+lineage = "train-lineage-b"
+instance = "train-b-1"
+family_lineage = 1
+family_size = 2
+group = "train-b-1-root-1-k3"
+root = "train-b-1-root-1"
+legal_domain_size = 24
+exact_k = 3
+objective_upper_bound = 3024
+
+[[groups]]
+lineage = "train-lineage-c"
+instance = "train-c-0"
+family_lineage = 2
+family_size = 1
+group = "train-c-0-root-0-k2"
+root = "train-c-0-root-0"
+legal_domain_size = 24
+exact_k = 2
+objective_upper_bound = 3024
+[[groups]]
+lineage = "train-lineage-c"
+instance = "train-c-0"
+family_lineage = 2
+family_size = 1
+group = "train-c-0-root-1-k3"
+root = "train-c-0-root-1"
+legal_domain_size = 24
+exact_k = 3
+objective_upper_bound = 3024
+[[groups]]
+lineage = "train-lineage-c"
+instance = "train-c-1"
+family_lineage = 2
+family_size = 2
+group = "train-c-1-root-0-k2"
+root = "train-c-1-root-0"
+legal_domain_size = 24
+exact_k = 2
+objective_upper_bound = 3024
+[[groups]]
+lineage = "train-lineage-c"
+instance = "train-c-1"
+family_lineage = 2
+family_size = 2
+group = "train-c-1-root-1-k3"
+root = "train-c-1-root-1"
+legal_domain_size = 24
+exact_k = 3
+objective_upper_bound = 3024
