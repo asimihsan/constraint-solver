@@ -1,0 +1,15 @@
+[package]
+name = "constraint-solver-example-diagram-synthetic"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+constraint-solver-core.workspace = true
+constraint-solver-pumpkin-backend.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

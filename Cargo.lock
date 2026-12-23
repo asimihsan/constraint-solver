@@ -414,6 +414,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "constraint-solver-example-diagram-synthetic"
+version = "0.1.0"
+dependencies = [
+ "constraint-solver-core",
+ "constraint-solver-pumpkin-backend",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "constraint-solver-example-employee-scheduling"
 version = "0.1.0"
 dependencies = [
