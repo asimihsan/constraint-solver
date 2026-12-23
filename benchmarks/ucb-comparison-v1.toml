@@ -1,0 +1,29 @@
+# Compare operator-selection policies with the same fixture, seed and iteration budget.
+
+protocol_schema = "constraint-solver-operator-policy-comparison/v1"
+protocol_version = 1
+policies = ["round-robin", "static-weighted", "segmented-roulette", "ucb", "dirichlet-ts"]
+seeds = [7, 17, 31, 47, 73]
+context_manifests = ["benchmarks/smoke.toml", "benchmarks/lns-smoke.toml"]
+runtime_regression_per_mille = 2000
+
+[[fixtures]]
+id = "tier-a:node-overlap:n32"
+generator = "node-overlap-removal"
+instance_seed = 9001
+size = 32
+iterations = 200
+
+[[fixtures]]
+id = "tier-a:euclidean-tsp:n48"
+generator = "random-euclidean-tsp"
+instance_seed = 9002
+size = 48
+iterations = 200
+
+[[fixtures]]
+id = "tier-a:car-sequencing:n40"
+generator = "car-sequencing"
+instance_seed = 9003
+size = 40
+iterations = 200

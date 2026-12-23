@@ -357,6 +357,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "constraint-solver-policy-comparison"
+version = "0.1.0"
+dependencies = [
+ "constraint-solver-core",
+ "constraint-solver-fixed-point",
+ "proptest",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "toml",
+]
+
+[[package]]
 name = "core_detect"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"

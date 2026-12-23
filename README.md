@@ -1,14 +1,17 @@
 # Constraint Solver
 
-The workspace contains four Rust libraries.
+The workspace provides Rust solver libraries and integration tests.
 
 - Finite-search traverses finite assignment domains deterministically.
 - Fixed-point provides fixed-point operations for solver arithmetic.
 - Model defines the types used to describe and evaluate solver problems.
 - Core implements generic reversible search, repair and typed evidence.
+- Policy comparison runs reproducible operator experiments with synthetic inputs.
+
+The consumer harness verifies the solver through its public APIs.
 
 ```sh
-cargo test --locked --workspace
+cargo test --release --locked --workspace
 ```
 
 The visitor receives borrowed tuples in ordinal order, with the last axis varying fastest. An axis of size zero yields no tuples. A zero-axis domain contains one empty tuple.

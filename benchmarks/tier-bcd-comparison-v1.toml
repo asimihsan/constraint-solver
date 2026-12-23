@@ -1,0 +1,61 @@
+# Extend the comparison to grid layout, routing, coordination and assignment fixtures.
+
+protocol_schema = "constraint-solver-operator-policy-comparison/v1"
+protocol_version = 1
+policies = ["round-robin", "static-weighted", "segmented-roulette", "ucb", "dirichlet-ts"]
+seeds = [7, 17, 31, 47, 73]
+context_manifests = ["benchmarks/smoke.toml", "benchmarks/lns-smoke.toml"]
+# Tier B-D destroy operators can act on whole slabs, services or individual
+# entities. A wider runtime threshold allows for the different work per step.
+runtime_regression_per_mille = 8000
+
+[[fixtures]]
+id = "tier-b:rome-like-grid:n36"
+generator = "rome-like-grid-layout"
+instance_seed = 9101
+size = 36
+iterations = 200
+
+[[fixtures]]
+id = "tier-b:scale-free-grid-a1000:n36"
+generator = "scale-free-grid-layout"
+instance_seed = 9102
+size = 36
+iterations = 200
+attachment_per_mille = 1000
+
+[[fixtures]]
+id = "tier-b:scale-free-grid-a2000:n36"
+generator = "scale-free-grid-layout"
+instance_seed = 9103
+size = 36
+iterations = 200
+attachment_per_mille = 2000
+
+[[fixtures]]
+id = "tier-c:pdptw:n16"
+generator = "pdptw"
+instance_seed = 9104
+size = 16
+iterations = 200
+
+[[fixtures]]
+id = "tier-c:mapf:n12"
+generator = "mapf-gridworld"
+instance_seed = 9105
+size = 12
+iterations = 200
+
+[[fixtures]]
+id = "tier-d:steel-mill:n60"
+generator = "steel-mill-slab"
+instance_seed = 9106
+size = 60
+iterations = 200
+
+[[fixtures]]
+id = "tier-d:machine-reassignment:n40"
+generator = "machine-reassignment"
+instance_seed = 9107
+size = 40
+iterations = 200
