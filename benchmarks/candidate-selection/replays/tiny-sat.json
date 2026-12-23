@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "kind": "synthetic_generated",
+    "generator": "crates/cli/src/candidate_replay/tests.rs::synthetic_problem",
+    "fixture": "tiny-sat"
+  },
+  "problem_sha256": "a3417a7667ea8d0124b661846a323d601f2fbf26481f8c51489d21b76e0816a8",
+  "problem": {
+    "name": "tiny-sat",
+    "items": [
+      {
+        "id": "a",
+        "candidates": [
+          {
+            "id": "a0"
+          },
+          {
+            "id": "a1"
+          }
+        ]
+      },
+      {
+        "id": "b",
+        "candidates": [
+          {
+            "id": "b0"
+          },
+          {
+            "id": "b1"
+          }
+        ]
+      }
+    ],
+    "conflicts": [
+      {
+        "left": {
+          "item": "a",
+          "candidate": "a0"
+        },
+        "right": {
+          "item": "b",
+          "candidate": "b0"
+        }
+      }
+    ],
+    "costs": [],
+    "tuple_costs": []
+  }
+}

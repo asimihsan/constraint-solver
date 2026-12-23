@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/finite-search", "crates/fixed-point", "crates/model", "crates/core", "crates/consumer-tests", "crates/policy-comparison", "crates/lns", "crates/lns-config", "crates/lns-evidence", "crates/pumpkin-backend", "crates/conflict-graph-backend", "examples/ackley", "examples/employee-scheduling", "examples/nqueens", "examples/diagram-synthetic", "examples/lns-employee-scheduling", "examples/lns-graph-coloring", "examples/lns-nqueens-hill-climbing", "examples/lns-nqueens-permutation", "examples/lns-rectangles-min-conflicts", "examples/lns-rectangles-hill-climbing", "examples/lns-rectangles-destroy-repair", "examples/lns-nqueens-declared"]
+members = ["crates/cli", "crates/finite-search", "crates/fixed-point", "crates/model", "crates/core", "crates/consumer-tests", "crates/policy-comparison", "crates/lns", "crates/lns-config", "crates/lns-evidence", "crates/pumpkin-backend", "crates/conflict-graph-backend", "examples/ackley", "examples/employee-scheduling", "examples/nqueens", "examples/diagram-synthetic", "examples/lns-employee-scheduling", "examples/lns-graph-coloring", "examples/lns-nqueens-hill-climbing", "examples/lns-nqueens-permutation", "examples/lns-rectangles-min-conflicts", "examples/lns-rectangles-hill-climbing", "examples/lns-rectangles-destroy-repair", "examples/lns-nqueens-declared"]
 resolver = "3"
 
 [workspace.package]
@@ -10,6 +10,16 @@ authors = ["Asim Ihsan"]
 
 [workspace.dependencies]
 constraint-solver-example-lns-rectangles-hill-climbing = { path = "examples/lns-rectangles-hill-climbing" }
+constraint-solver-conflict-graph-backend = { path = "crates/conflict-graph-backend" }
+constraint-solver-policy-comparison = { path = "crates/policy-comparison" }
+constraint-solver-example-ackley = { path = "examples/ackley" }
+constraint-solver-example-diagram-synthetic = { path = "examples/diagram-synthetic" }
+constraint-solver-example-employee-scheduling = { path = "examples/employee-scheduling" }
+constraint-solver-example-lns-employee-scheduling = { path = "examples/lns-employee-scheduling" }
+constraint-solver-example-nqueens = { path = "examples/nqueens" }
+constraint-solver-example-lns-nqueens-permutation = { path = "examples/lns-nqueens-permutation" }
+constraint-solver-example-lns-graph-coloring = { path = "examples/lns-graph-coloring" }
+criterion = { version = "0.8.2", default-features = false, features = ["cargo_bench_support"] }
 constraint-solver-lns-evidence = { path = "crates/lns-evidence" }
 constraint-solver-lns-config = { path = "crates/lns-config" }
 constraint-solver-example-lns-nqueens-hill-climbing = { path = "examples/lns-nqueens-hill-climbing" }

@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "kind": "synthetic_generated",
+    "generator": "crates/conflict-graph-backend/tests/rank_bound_study.rs::late_tuple_model",
+    "fixture": "scored-late-tuple"
+  },
+  "problem_sha256": "49fca9cef2a38922240b1fcdacaff8c871f30eb9989f24a673186848ff9423ac",
+  "problem": {
+    "name": "bound distinguishes forced and possible tuple costs",
+    "items": [
+      {
+        "id": "a",
+        "candidates": [
+          {
+            "id": "a0"
+          },
+          {
+            "id": "a1"
+          }
+        ]
+      },
+      {
+        "id": "b",
+        "candidates": [
+          {
+            "id": "b0"
+          },
+          {
+            "id": "b1"
+          },
+          {
+            "id": "b2"
+          }
+        ]
+      },
+      {
+        "id": "c",
+        "candidates": [
+          {
+            "id": "c0"
+          },
+          {
+            "id": "c1"
+          }
+        ]
+      }
+    ],
+    "conflicts": [],
+    "costs": [
+      {
+        "candidate": {
+          "item": "a",
+          "candidate": "a0"
+        },
+        "feature": "unary",
+        "weight": 1,
+        "value": 5,
+        "description": "unary study cost",
+        "sources": []
+      }
+    ],
+    "tuple_costs": [
+      {
+        "candidates": [
+          {
+            "item": "a",
+            "candidate": "a1"
+          },
+          {
+            "item": "b",
+            "candidate": "b0"
+          }
+        ],
+        "feature": "tuple",
+        "weight": 1,
+        "value": 10,
+        "description": "tuple study cost",
+        "sources": [
+          {
+            "label": "rank-bound-test"
+          }
+        ]
+      }
+    ]
+  }
+}

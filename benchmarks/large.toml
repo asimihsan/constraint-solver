@@ -1,0 +1,442 @@
+# Canonical large/report-only benchmark manifest.
+#
+# These rows are deliberately report-only today. They keep larger generated
+# fixtures and public-suite targets visible without inflating solved, valid,
+# optimal, or useful coverage before importers, checkers, and bounded runners
+# exist.
+
+manifest_schema = "constraint-solver-benchmark-manifest/v1"
+manifest_version = 1
+
+[[cases]]
+case_id = "finite-domain-cp/generated-grid-64"
+family = "finite-domain-cp"
+instance_id = "generated-grid-64"
+fixture_id = "large:cp:generated-grid-64"
+inline_fixture = { generator = "finite-domain-grid", variables = 64, domain_size = 8, hard_constraints = "grid-adjacency-not-equal" }
+backend = "small-finite-domain"
+backend_config = "assignment-limit-report-only"
+seed = 5201
+seed_control = "scripted-deterministic"
+checker = "pending:generated-cp-assignment-checker"
+proof_id = "pending:large-generated-cp-proof"
+expected_status = "unknown"
+objective_sense = "minimize"
+timeout_ms = 60000
+budget = "assignments:1000000"
+bench_tier = "large"
+quality_tier = "daily"
+coverage_status = "expected_timeout"
+coverage_role = ["efficiency", "robustness", "staging"]
+baseline_tags = ["finite-domain-cp", "generated-large", "expected-timeout"]
+runnable = false
+blocked_on = "large generated CP runner, checker registry, and timeout artifact capture"
+skip_reason = "expected timeout row staged until large generated CP runner exists"
+
+[[cases]]
+case_id = "finite-domain-cp/pumpkin-wide-domain-unsupported"
+family = "finite-domain-cp"
+instance_id = "pumpkin-wide-domain-unsupported"
+fixture_id = "large:cp:pumpkin-wide-domain-unsupported"
+inline_fixture = { generator = "wide-domain-cp", variables = 8, max_value = 1000000000000 }
+backend = "pumpkin-exact"
+seed = 5202
+seed_control = "backend-internal"
+checker = "pending:generated-cp-assignment-checker"
+proof_id = "capability:pumpkin-wide-domain-boundary"
+expected_status = "unsupported"
+objective_sense = "none"
+timeout_ms = 10000
+budget = "support-preflight"
+bench_tier = "large"
+quality_tier = "daily"
+coverage_status = "unsupported"
+coverage_role = ["correctness", "staging"]
+baseline_tags = ["finite-domain-cp", "pumpkin-capability-boundary"]
+runnable = false
+blocked_on = "Pumpkin value-code/table-cost lowering for large public values"
+skip_reason = "known unsupported capability boundary"
+
+[[cases]]
+case_id = "nqueens/generated/12-seed-8"
+family = "nqueens"
+instance_id = "12-seed-8"
+fixture_id = "large:example:nqueens-12-seed-8"
+inline_fixture = { generator = "nqueens", board_size = 12, seed = 8 }
+backend = "local-search"
+seed = 8
+seed_control = "scripted-deterministic"
+checker = "pending:nqueens-board-checker"
+expected_status = "satisfiable"
+objective_sense = "minimize"
+timeout_ms = 30000
+budget = "iterations:100000"
+bench_tier = "large"
+quality_tier = "daily"
+coverage_status = "staged_not_coverage"
+coverage_role = ["efficiency", "usefulness", "robustness", "staging"]
+baseline_tags = ["nqueens", "local-search", "seeded"]
+runnable = false
+blocked_on = "large nqueens provider, seed replay contract, checker registry"
+skip_reason = "large nqueens runner unavailable"
+
+[[cases]]
+case_id = "minizinc-staged/latin-squares/07"
+family = "latin-square"
+instance_id = "07"
+model_path = "external:minizinc-benchmarks/latin-squares/latin-squares-fd.mzn"
+data_path = "external:minizinc-benchmarks/latin-squares/07.dzn"
+backend = "pending-importer"
+seed = 0
+seed_control = "metadata-only"
+checker = "pending:latin-square-output-checker"
+oracle_id = "pending:minizinc-known-answer-source"
+expected_status = "satisfiable"
+objective_sense = "none"
+timeout_ms = 60000
+budget = "report-only"
+bench_tier = "large"
+quality_tier = "release"
+coverage_status = "importer_unavailable"
+coverage_role = ["robustness", "efficiency", "staging"]
+baseline_tags = ["public-suite-staged", "finite-domain", "latin-square"]
+public_suite = "MiniZinc benchmark corpus"
+runnable = false
+blocked_on = "MiniZinc importer, checker registry, data-policy review"
+skip_reason = "public-suite importer unavailable"
+
+[[cases]]
+case_id = "dimacs-staged/graph-coloring/le450-15c"
+family = "graph-coloring"
+instance_id = "le450-15c"
+model_path = "external:dimacs-graph-coloring/le450_15c.col"
+backend = "pending-importer"
+seed = 0
+seed_control = "metadata-only"
+checker = "pending:graph-coloring-output-checker"
+oracle_id = "pending:dimacs-known-chromatic-source"
+expected_status = "unknown"
+objective_sense = "minimize"
+timeout_ms = 60000
+budget = "report-only"
+bench_tier = "large"
+quality_tier = "nightly"
+coverage_status = "importer_unavailable"
+coverage_role = ["robustness", "efficiency", "staging"]
+baseline_tags = ["public-suite-staged", "graph-coloring", "dimacs"]
+public_suite = "DIMACS graph coloring"
+runnable = false
+blocked_on = "DIMACS importer, coloring checker, known-answer policy"
+skip_reason = "graph coloring importer unavailable"
+
+[[cases]]
+case_id = "pigeonhole/generated/10-into-9-unsat"
+family = "pigeonhole"
+instance_id = "10-into-9-unsat"
+fixture_id = "large:cp:pigeonhole-10-into-9-unsat"
+inline_fixture = { generator = "pigeonhole", pigeons = 10, holes = 9, expected = "unsat" }
+backend = "small-finite-domain"
+seed = 0
+seed_control = "scripted-deterministic"
+checker = "pending:cp-infeasibility-checker"
+oracle_id = "known:pigeonhole-principle"
+expected_status = "infeasible"
+objective_sense = "none"
+timeout_ms = 30000
+budget = "assignments:1000000"
+bench_tier = "large"
+quality_tier = "daily"
+coverage_status = "expected_timeout"
+coverage_role = ["correctness", "efficiency", "robustness", "staging"]
+baseline_tags = ["pigeonhole", "unsat", "expected-timeout"]
+runnable = false
+blocked_on = "large CP timeout artifact capture and infeasibility proof reporting"
+skip_reason = "expected timeout row staged until large CP runner exists"
+
+[[cases]]
+case_id = "or-library-staged/set-covering/scp41"
+family = "set-covering"
+instance_id = "scp41"
+model_path = "external:or-library/scp/scp41.txt"
+backend = "pending-importer"
+seed = 0
+seed_control = "metadata-only"
+checker = "pending:set-covering-output-checker"
+oracle_id = "pending:or-library-known-objective"
+expected_status = "unknown"
+objective_sense = "minimize"
+timeout_ms = 60000
+budget = "report-only"
+bench_tier = "large"
+quality_tier = "nightly"
+coverage_status = "importer_unavailable"
+coverage_role = ["robustness", "efficiency", "staging"]
+baseline_tags = ["candidate-selection", "set-covering", "public-suite-staged"]
+public_suite = "OR-Library set covering"
+runnable = false
+blocked_on = "set-covering importer, candidate-selection checker, data-policy review"
+skip_reason = "set-covering importer unavailable"
+
+[[cases]]
+case_id = "minizinc-staged/multi-knapsack/mknap1"
+family = "multi-knapsack"
+instance_id = "mknap1"
+model_path = "external:minizinc-benchmarks/multi-knapsack/mknap.mzn"
+data_path = "external:minizinc-benchmarks/multi-knapsack/mknap1.dzn"
+backend = "pending-importer"
+seed = 0
+seed_control = "metadata-only"
+checker = "pending:multi-knapsack-output-checker"
+oracle_id = "pending:minizinc-known-answer-source"
+expected_status = "unknown"
+objective_sense = "maximize"
+timeout_ms = 60000
+budget = "report-only"
+bench_tier = "large"
+quality_tier = "nightly"
+coverage_status = "importer_unavailable"
+coverage_role = ["robustness", "efficiency", "staging"]
+baseline_tags = ["candidate-selection", "multi-knapsack", "public-suite-staged"]
+public_suite = "MiniZinc benchmark corpus"
+runnable = false
+blocked_on = "MiniZinc importer, knapsack checker, objective-sense mapping"
+skip_reason = "multi-knapsack importer unavailable"
+
+[[cases]]
+case_id = "diagram-synthetic/label-route-stress/expected-failure"
+family = "diagram-synthetic"
+instance_id = "label-route-stress-expected-failure"
+fixture_id = "large:diagram-synthetic:label-route-stress"
+inline_fixture = { generator = "diagram-label-route-stress", labels = 64, routes = 96, obstacle_density = "high" }
+backend = "candidate-selection-repair"
+seed = 9
+seed_control = "scripted-deterministic"
+checker = "pending:diagram-layout-validity-checker"
+proof_id = "pending:large-diagram-repair-proof"
+expected_status = "unknown"
+objective_sense = "minimize"
+timeout_ms = 60000
+budget = "repairs:20"
+bench_tier = "large"
+quality_tier = "nightly"
+coverage_status = "expected_failure"
+coverage_role = ["correctness", "usefulness", "robustness", "staging"]
+baseline_tags = ["diagram-synthetic", "layout-routing", "expected-failure"]
+runnable = false
+blocked_on = "large diagram fixture provider, checker registry, and repair trace capture"
+skip_reason = "known stress row expected to expose current repair-quality gap"
+
+[[cases]]
+case_id = "glados-staged/rome-graphs/small-sample"
+family = "graph-layout"
+instance_id = "rome-small-sample"
+model_path = "external:glados/rome/romelib.tgz"
+backend = "pending-importer"
+seed = 0
+seed_control = "metadata-only"
+checker = "pending:diagram-layout checker registry"
+oracle_id = "pending:layout baseline source"
+expected_status = "unknown"
+objective_sense = "minimize"
+timeout_ms = 60000
+budget = "report-only"
+bench_tier = "large"
+quality_tier = "nightly"
+coverage_status = "staged_not_coverage"
+coverage_role = ["robustness", "usefulness", "staging"]
+baseline_tags = ["diagram-layout", "graph-layout", "public-suite-staged"]
+public_suite = "GLaDOS / Graph Layout Benchmark Datasets"
+runnable = false
+blocked_on = "graph parser, reusable layout checker, baseline runner, data-policy review"
+skip_reason = "graph-layout importer unavailable"
+
+[[cases]]
+case_id = "employee-scheduling/generated/month-30"
+family = "employee-scheduling"
+instance_id = "month-30"
+fixture_id = "large:employee-scheduling:month-30"
+inline_fixture = { generator = "employee-scheduling", employees = 32, days = 30, shifts_per_day = 3, seed = 12 }
+backend = "local-search"
+seed = 12
+seed_control = "scripted-deterministic"
+checker = "pending:employee-schedule-checker"
+expected_status = "satisfiable"
+objective_sense = "minimize"
+timeout_ms = 60000
+budget = "iterations:250000"
+bench_tier = "large"
+quality_tier = "daily"
+coverage_status = "staged_not_coverage"
+coverage_role = ["efficiency", "usefulness", "robustness", "staging"]
+baseline_tags = ["employee-scheduling", "local-search", "seeded"]
+runnable = false
+blocked_on = "large schedule generator, checker registry, seed replay contract"
+skip_reason = "large employee-scheduling runner unavailable"
+
+[[cases]]
+case_id = "minizinc-staged/jobshop2/la16"
+family = "job-shop"
+instance_id = "la16"
+model_path = "external:minizinc-benchmarks/jobshop2/jobshop2.mzn"
+data_path = "external:minizinc-benchmarks/jobshop2/la16.dzn"
+backend = "pending-importer"
+seed = 0
+seed_control = "metadata-only"
+checker = "pending:job-shop-schedule-checker"
+oracle_id = "pending:minizinc-known-answer-source"
+expected_status = "unknown"
+objective_sense = "minimize"
+timeout_ms = 60000
+budget = "report-only"
+bench_tier = "large"
+quality_tier = "nightly"
+coverage_status = "importer_unavailable"
+coverage_role = ["robustness", "efficiency", "staging"]
+baseline_tags = ["job-shop", "public-suite-staged"]
+public_suite = "MiniZinc benchmark corpus"
+runnable = false
+blocked_on = "MiniZinc importer, job-shop checker, makespan objective mapping"
+skip_reason = "job-shop importer unavailable"
+
+[[cases]]
+case_id = "psplib-staged/rcpsp/j30-smoke"
+family = "rcpsp"
+instance_id = "j30-smoke"
+model_path = "external:psplib/j30"
+backend = "pending-importer"
+seed = 0
+seed_control = "metadata-only"
+checker = "pending:rcpsp-schedule-checker"
+oracle_id = "pending:psplib-known-answer-source"
+expected_status = "unknown"
+objective_sense = "minimize"
+timeout_ms = 60000
+budget = "report-only"
+bench_tier = "large"
+quality_tier = "nightly"
+coverage_status = "importer_unavailable"
+coverage_role = ["robustness", "efficiency", "staging"]
+baseline_tags = ["rcpsp", "public-suite-staged"]
+public_suite = "PSPLIB"
+runnable = false
+blocked_on = "PSPLIB importer, RCPSP checker, known-answer policy"
+skip_reason = "RCPSP importer unavailable"
+
+[[cases]]
+case_id = "sndlib-staged/circuit-allocation/nobel-eu"
+family = "network-allocation"
+instance_id = "circuit_allocation_candidate_paths/nobel-eu"
+model_path = "external:sndlib/nobel-eu"
+backend = "pending-importer"
+seed = 41
+seed_control = "scripted-deterministic"
+checker = "pending:network-path-capacity-checker"
+oracle_id = "pending:generated demand known-answer source"
+expected_status = "unknown"
+objective_sense = "maximize"
+timeout_ms = 60000
+budget = "report-only"
+bench_tier = "large"
+quality_tier = "nightly"
+coverage_status = "staged_not_coverage"
+coverage_role = ["robustness", "efficiency", "staging"]
+baseline_tags = ["network-allocation", "circuit-allocation", "public-suite-staged"]
+public_suite = "SNDlib"
+runnable = false
+blocked_on = "SNDlib parser, deterministic demand generator, checker registry, data-policy review"
+skip_reason = "network topology importer unavailable"
+
+[[cases]]
+case_id = "topology-zoo-staged/edge-disjoint-paths/abilene-ksp"
+family = "network-allocation"
+instance_id = "edge_disjoint_paths/abilene-ksp"
+model_path = "external:topology-zoo/abilene.graphml"
+backend = "pending-importer"
+seed = 41
+seed_control = "scripted-deterministic"
+checker = "pending:edge-disjoint-paths checker"
+oracle_id = "pending:generated demand known-answer source"
+expected_status = "unknown"
+objective_sense = "maximize"
+timeout_ms = 60000
+budget = "report-only"
+bench_tier = "large"
+quality_tier = "nightly"
+coverage_status = "staged_not_coverage"
+coverage_role = ["robustness", "efficiency", "staging"]
+baseline_tags = ["network-allocation", "edge-disjoint-paths", "public-suite-staged"]
+public_suite = "Topology Zoo / TopoHub"
+runnable = false
+blocked_on = "topology parser, deterministic demand generator, checker registry, data-policy review"
+skip_reason = "public topology importer unavailable"
+
+[[cases]]
+case_id = "rwa-staged/nsfnet/two-wavelengths"
+family = "network-allocation"
+instance_id = "routing_wavelength_assignment/nsfnet-two-wavelengths"
+model_path = "external:rwa-benchmarks/nsfnet"
+backend = "pending-importer"
+seed = 43
+seed_control = "scripted-deterministic"
+checker = "pending:network-path-wavelength-checker"
+oracle_id = "pending:rwa-known-answer-source"
+expected_status = "unknown"
+objective_sense = "maximize"
+timeout_ms = 60000
+budget = "report-only"
+bench_tier = "large"
+quality_tier = "nightly"
+coverage_status = "staged_not_coverage"
+coverage_role = ["robustness", "efficiency", "staging"]
+baseline_tags = ["network-allocation", "routing-wavelength-assignment", "public-suite-staged"]
+public_suite = "RWA benchmark literature"
+runnable = false
+blocked_on = "RWA parser, wavelength checker, data-policy review"
+skip_reason = "RWA importer unavailable"
+
+[[cases]]
+case_id = "ackley/generated/4d-seed-8"
+family = "ackley"
+instance_id = "4d-seed-8"
+fixture_id = "large:ackley:4d-seed-8"
+inline_fixture = { generator = "ackley-discrete", dimensions = 4, seed = 8, start_radius = 8 }
+backend = "local-search"
+seed = 8
+seed_control = "scripted-deterministic"
+checker = "pending:ackley-domain-score-checker"
+expected_status = "satisfiable"
+objective_sense = "minimize"
+timeout_ms = 30000
+budget = "iterations:250000"
+bench_tier = "large"
+quality_tier = "daily"
+coverage_status = "expected_timeout"
+coverage_role = ["efficiency", "usefulness", "robustness", "staging"]
+baseline_tags = ["ackley", "local-search", "higher-dimensional", "expected-timeout"]
+runnable = false
+blocked_on = "higher-dimensional local-search benchmark provider and seed replay contract"
+skip_reason = "expected timeout row staged until large Ackley runner exists"
+
+[[cases]]
+case_id = "solomon-staged/vrptw/c101"
+family = "vehicle-routing"
+instance_id = "solomon-c101"
+model_path = "external:solomon-vrptw/C101.txt"
+backend = "pending-importer"
+seed = 0
+seed_control = "metadata-only"
+checker = "pending:vrptw-route-checker"
+oracle_id = "pending:solomon-known-bound-source"
+expected_status = "unknown"
+objective_sense = "minimize"
+timeout_ms = 60000
+budget = "report-only"
+bench_tier = "large"
+quality_tier = "nightly"
+coverage_status = "staged_not_coverage"
+coverage_role = ["robustness", "efficiency", "staging"]
+baseline_tags = ["vehicle-routing", "vrptw", "public-suite-staged"]
+public_suite = "SINTEF Solomon VRPTW"
+runnable = false
+blocked_on = "VRPTW importer, route checker, bound policy, data-policy review"
+skip_reason = "VRPTW importer unavailable"

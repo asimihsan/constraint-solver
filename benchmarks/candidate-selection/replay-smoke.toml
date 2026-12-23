@@ -1,0 +1,121 @@
+manifest_schema = "constraint-solver-benchmark-manifest/v1"
+manifest_version = 1
+
+[[cases]]
+case_id = "candidate-replay/complete-prefix"
+instance_id = "tiny-sat"
+data_path = "replays/tiny-sat.json"
+backend = "conflict-graph"
+budget = "unbounded"
+expected_status = "optimal"
+family = "candidate-selection"
+seed = 0
+seed_control = "scripted-deterministic"
+checker = "candidate-assignment"
+timeout_ms = 1000
+bench_tier = "quick"
+coverage_status = "runnable_checked"
+coverage_role = ["correctness"]
+baseline_tags = ["replay"]
+runnable = true
+oracle_id = "small-exhaustive"
+[cases.candidate_pool]
+capacity = 2
+policy = "canonical-assignment-order"
+expected_status = "truncated"
+oracle_assignment_limit = 4
+
+[[cases]]
+case_id = "candidate-replay/budget-prefix"
+instance_id = "tiny-sat"
+data_path = "replays/tiny-sat.json"
+backend = "conflict-graph"
+budget = "search-cycles:3"
+expected_status = "satisfiable"
+family = "candidate-selection"
+seed = 0
+seed_control = "scripted-deterministic"
+checker = "candidate-assignment"
+timeout_ms = 1000
+bench_tier = "quick"
+coverage_status = "runnable_checked"
+coverage_role = ["correctness"]
+baseline_tags = ["replay"]
+runnable = true
+oracle_id = "small-exhaustive"
+[cases.candidate_pool]
+capacity = 2
+policy = "canonical-assignment-order"
+expected_status = "truncated"
+oracle_assignment_limit = 4
+
+[[cases]]
+case_id = "candidate-replay/exhausted"
+instance_id = "tiny-sat"
+data_path = "replays/tiny-sat.json"
+backend = "conflict-graph"
+budget = "unbounded"
+expected_status = "optimal"
+family = "candidate-selection"
+seed = 0
+seed_control = "scripted-deterministic"
+checker = "candidate-assignment"
+timeout_ms = 1000
+bench_tier = "quick"
+coverage_status = "runnable_checked"
+coverage_role = ["correctness"]
+baseline_tags = ["replay"]
+runnable = true
+oracle_id = "small-exhaustive"
+[cases.candidate_pool]
+capacity = 3
+policy = "canonical-assignment-order"
+expected_status = "exhausted"
+oracle_assignment_limit = 4
+
+[[cases]]
+case_id = "candidate-replay/infeasible"
+instance_id = "tiny-unsat"
+data_path = "replays/tiny-unsat.json"
+backend = "pumpkin"
+budget = "unbounded"
+expected_status = "infeasible"
+family = "candidate-selection"
+seed = 0
+seed_control = "scripted-deterministic"
+checker = "candidate-assignment"
+timeout_ms = 1000
+bench_tier = "quick"
+coverage_status = "runnable_checked"
+coverage_role = ["correctness"]
+baseline_tags = ["replay"]
+runnable = true
+oracle_id = "small-exhaustive"
+[cases.candidate_pool]
+capacity = 2
+policy = "canonical-assignment-order"
+expected_status = "exhausted"
+oracle_assignment_limit = 1
+
+[[cases]]
+case_id = "candidate-replay/unsupported-budget"
+instance_id = "tiny-sat"
+data_path = "replays/tiny-sat.json"
+backend = "small"
+budget = "search-cycles:3"
+expected_status = "unsupported"
+family = "candidate-selection"
+seed = 0
+seed_control = "scripted-deterministic"
+checker = "candidate-assignment"
+timeout_ms = 1000
+bench_tier = "quick"
+coverage_status = "runnable_checked"
+coverage_role = ["correctness"]
+baseline_tags = ["replay"]
+runnable = true
+[cases.candidate_pool]
+capacity = 2
+policy = "canonical-assignment-order"
+expected_status = "unsupported"
+unsupported_cause = "budget"

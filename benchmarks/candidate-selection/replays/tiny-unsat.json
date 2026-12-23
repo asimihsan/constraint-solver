@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "kind": "synthetic_generated",
+    "generator": "crates/cli/src/candidate_replay/tests.rs::synthetic_problem",
+    "fixture": "tiny-unsat"
+  },
+  "problem_sha256": "950d59f90da6a698ea460d1a5305a203770a2f51a8512db078d378199b783ee4",
+  "problem": {
+    "name": "tiny-unsat",
+    "items": [
+      {
+        "id": "a",
+        "candidates": [
+          {
+            "id": "a0"
+          }
+        ]
+      },
+      {
+        "id": "b",
+        "candidates": [
+          {
+            "id": "b0"
+          }
+        ]
+      }
+    ],
+    "conflicts": [
+      {
+        "left": {
+          "item": "a",
+          "candidate": "a0"
+        },
+        "right": {
+          "item": "b",
+          "candidate": "b0"
+        }
+      }
+    ],
+    "costs": [],
+    "tuple_costs": []
+  }
+}

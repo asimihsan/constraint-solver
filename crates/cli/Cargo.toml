@@ -1,0 +1,109 @@
+[package]
+name = "constraint-solver-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+# The crate ships a second, feature-gated `dhat-heap-profile` bin, so name the
+# primary bin so `cargo run -p constraint-solver-cli` selects the main CLI.
+default-run = "constraint-solver-cli"
+
+description = "Command-line interface for Constraint Solver"
+homepage = "https://github.com/asimihsan/constraint-solver"
+repository = "https://github.com/asimihsan/constraint-solver"
+readme = "../../README.md"
+keywords = ["constraint-solver", "cli"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+bon = { workspace = true, optional = true }
+constraint-solver-core.workspace = true
+constraint-solver-conflict-graph-backend.workspace = true
+constraint-solver-policy-comparison.workspace = true
+constraint-solver-pumpkin-backend.workspace = true
+constraint-solver-example-ackley.workspace = true
+constraint-solver-example-diagram-synthetic.workspace = true
+constraint-solver-example-employee-scheduling.workspace = true
+constraint-solver-example-lns-employee-scheduling.workspace = true
+constraint-solver-example-nqueens.workspace = true
+constraint-solver-example-lns-nqueens-permutation.workspace = true
+constraint-solver-example-lns-graph-coloring.workspace = true
+constraint-solver-lns.workspace = true
+deterministic-rng.workspace = true
+serde.workspace = true
+serde_ignored = "0.1.14"
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+toml.workspace = true
+
+[features]
+candidate-search-study = ["dep:bon", "constraint-solver-conflict-graph-backend/search-study"]
+
+# Heap-profiling harness. Off by default and never built for the shipped CLI or
+# wasm — only `--features dhat-heap-profiler` builds the dedicated bin below, so
+# the normal `constraint-solver-cli` binary never carries the dhat allocator.
+dhat-heap-profiler = ["dep:dhat"]
+
+# dhat is a native global-allocator shim; exclude it from wasm builds entirely.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+dhat = { version = "0.3.3", optional = true }
+
+[dev-dependencies]
+criterion.workspace = true
+proptest.workspace = true
+
+[[bin]]
+name = "constraint-solver-cli"
+path = "src/main.rs"
+
+[[bin]]
+name = "dhat-heap-profile"
+path = "src/bin/dhat_heap_profile.rs"
+required-features = ["dhat-heap-profiler"]
+
+[[bin]]
+name = "candidate-search-study"
+path = "src/bin/candidate_search_study.rs"
+required-features = ["candidate-search-study"]
+
+[[bin]]
+name = "candidate-profile"
+path = "src/bin/candidate_profile.rs"
+
+[[bin]]
+name = "profile-workload"
+path = "src/bin/profile_workload.rs"
+
+[[bench]]
+name = "candidate-selection"
+path = "benches/candidate_selection.rs"
+harness = false
+
+[lints]
+workspace = true
+
+[[bench]]
+name = "candidate-index"
+path = "benches/candidate_index.rs"
+harness = false
+
+[[bin]]
+name = "candidate-index-memory"
+path = "src/bin/candidate_index_memory.rs"
+required-features = ["dhat-heap-profiler"]
+
+[[bench]]
+name = "candidate-dense"
+path = "benches/candidate_dense.rs"
+harness = false
+
+[[bin]]
+name = "candidate-dense-memory"
+path = "src/bin/candidate_dense_memory.rs"
+required-features = ["dhat-heap-profiler"]
+
+[[example]]
+name = "candidate_search_sweep"
+required-features = ["candidate-search-study"]

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "kind": "synthetic_generated",
+    "generator": "crates/conflict-graph-backend/tests/component_prefix_study.rs::global_item_order_interleaves_components",
+    "fixture": "interleaved-components"
+  },
+  "problem_sha256": "929f28b02c2bfaab7bd5edad7163abcfe650cbcf6a77f91caa55be920e91dcec",
+  "problem": {
+    "name": "component-prefix-law",
+    "items": [
+      {
+        "id": "i0",
+        "candidates": [
+          {
+            "id": "c0"
+          },
+          {
+            "id": "c1"
+          }
+        ]
+      },
+      {
+        "id": "i1",
+        "candidates": [
+          {
+            "id": "c0"
+          },
+          {
+            "id": "c1"
+          }
+        ]
+      },
+      {
+        "id": "i2",
+        "candidates": [
+          {
+            "id": "c0"
+          },
+          {
+            "id": "c1"
+          }
+        ]
+      }
+    ],
+    "conflicts": [
+      {
+        "left": {
+          "item": "i0",
+          "candidate": "c1"
+        },
+        "right": {
+          "item": "i2",
+          "candidate": "c1"
+        }
+      }
+    ],
+    "costs": [],
+    "tuple_costs": []
+  }
+}
