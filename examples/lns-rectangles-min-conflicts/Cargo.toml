@@ -1,0 +1,26 @@
+# Copyright 2026 Asim Ihsan
+#
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+[package]
+name = "constraint-solver-example-lns-rectangles-min-conflicts"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+publish = false
+
+description = "Rectangle layout through the conflict-source entry: computed conflicts, regenerated candidate menus, and a soft aspect objective"
+
+[dependencies]
+bon.workspace = true
+constraint-solver-lns.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

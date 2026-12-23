@@ -455,6 +455,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "constraint-solver-example-lns-nqueens-declared"
+version = "0.1.0"
+dependencies = [
+ "constraint-solver-example-lns-nqueens-hill-climbing",
+ "constraint-solver-lns",
+ "proptest",
+]
+
+[[package]]
 name = "constraint-solver-example-lns-nqueens-hill-climbing"
 version = "0.1.0"
 dependencies = [
@@ -469,6 +478,34 @@ dependencies = [
  "constraint-solver-example-lns-nqueens-hill-climbing",
  "constraint-solver-lns",
  "proptest",
+]
+
+[[package]]
+name = "constraint-solver-example-lns-rectangles-destroy-repair"
+version = "0.1.0"
+dependencies = [
+ "constraint-solver-example-lns-rectangles-hill-climbing",
+ "constraint-solver-lns",
+ "proptest",
+]
+
+[[package]]
+name = "constraint-solver-example-lns-rectangles-hill-climbing"
+version = "0.1.0"
+dependencies = [
+ "constraint-solver-lns",
+ "proptest",
+ "thiserror",
+]
+
+[[package]]
+name = "constraint-solver-example-lns-rectangles-min-conflicts"
+version = "0.1.0"
+dependencies = [
+ "bon",
+ "constraint-solver-lns",
+ "proptest",
+ "thiserror",
 ]
 
 [[package]]

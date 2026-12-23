@@ -1,0 +1,22 @@
+# Copyright 2026 Asim Ihsan
+#
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+[package]
+name = "constraint-solver-example-lns-nqueens-declared"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+constraint-solver-lns.workspace = true
+
+[dev-dependencies]
+constraint-solver-example-lns-nqueens-hill-climbing.workspace = true
+proptest.workspace = true
+
+[lints]
+workspace = true

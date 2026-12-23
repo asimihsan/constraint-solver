@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/finite-search", "crates/fixed-point", "crates/model", "crates/core", "crates/consumer-tests", "crates/policy-comparison", "crates/lns", "crates/lns-config", "crates/lns-evidence", "crates/pumpkin-backend", "crates/conflict-graph-backend", "examples/ackley", "examples/employee-scheduling", "examples/nqueens", "examples/diagram-synthetic", "examples/lns-employee-scheduling", "examples/lns-graph-coloring", "examples/lns-nqueens-hill-climbing", "examples/lns-nqueens-permutation"]
+members = ["crates/finite-search", "crates/fixed-point", "crates/model", "crates/core", "crates/consumer-tests", "crates/policy-comparison", "crates/lns", "crates/lns-config", "crates/lns-evidence", "crates/pumpkin-backend", "crates/conflict-graph-backend", "examples/ackley", "examples/employee-scheduling", "examples/nqueens", "examples/diagram-synthetic", "examples/lns-employee-scheduling", "examples/lns-graph-coloring", "examples/lns-nqueens-hill-climbing", "examples/lns-nqueens-permutation", "examples/lns-rectangles-min-conflicts", "examples/lns-rectangles-hill-climbing", "examples/lns-rectangles-destroy-repair", "examples/lns-nqueens-declared"]
 resolver = "3"
 
 [workspace.package]
@@ -9,6 +9,7 @@ license = "MPL-2.0"
 authors = ["Asim Ihsan"]
 
 [workspace.dependencies]
+constraint-solver-example-lns-rectangles-hill-climbing = { path = "examples/lns-rectangles-hill-climbing" }
 constraint-solver-lns-evidence = { path = "crates/lns-evidence" }
 constraint-solver-lns-config = { path = "crates/lns-config" }
 constraint-solver-example-lns-nqueens-hill-climbing = { path = "examples/lns-nqueens-hill-climbing" }
