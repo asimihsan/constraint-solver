@@ -1,0 +1,130 @@
+# Matched selector-plus-repair comparison protocol.
+protocol_id = "destroy-set-selector-study-v1"
+protocol_version = 1
+search_seeds = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49]
+sparse_graph_instance_seeds = [10000, 10001, 10002, 10003, 10004, 10005, 10006, 10007, 10008, 10009, 10010, 10011, 10012, 10013, 10014, 10015, 10016, 10017, 10018, 10019, 10020, 10021, 10022, 10023, 10024, 10025, 10026, 10027, 10028, 10029, 10030, 10031, 10032, 10033, 10034, 10035, 10036, 10037, 10038, 10039, 10040, 10041, 10042, 10043, 10044, 10045, 10046, 10047, 10048, 10049]
+nqueens_start_seeds = [20000, 20001, 20002, 20003, 20004, 20005, 20006, 20007, 20008, 20009, 20010, 20011, 20012, 20013, 20014, 20015, 20016, 20017, 20018, 20019, 20020, 20021, 20022, 20023, 20024, 20025, 20026, 20027, 20028, 20029, 20030, 20031, 20032, 20033, 20034, 20035, 20036, 20037, 20038, 20039, 20040, 20041, 20042, 20043, 20044, 20045, 20046, 20047, 20048, 20049]
+scheduling_start_seeds = [30000, 30001, 30002, 30003, 30004, 30005, 30006, 30007, 30008, 30009, 30010, 30011, 30012, 30013, 30014, 30015, 30016, 30017, 30018, 30019, 30020, 30021, 30022, 30023, 30024, 30025, 30026, 30027, 30028, 30029, 30030, 30031, 30032, 30033, 30034, 30035, 30036, 30037, 30038, 30039, 30040, 30041, 30042, 30043, 30044, 30045, 30046, 30047, 30048, 30049]
+search_rng_fork = "search"
+nqueens_start_fork = "initial-assignment"
+scheduling_start_fork = "initial-assignment"
+arms = ["RandomK", "ConflictedK", "IncidenceWeighted(floor1)", "ConflictWalk", "RelatedWalk"]
+comparison_unit = "whole selector-plus-repair composition"
+predictions = [
+  "On the clustered rectangle and n-queens fixtures, compare incidence weighting with conflict-only selection.",
+  "Compare incidence weighting with uniform selection across easy and difficult states.",
+  "Measure whether a conflict-only walk can improve on uniform selection.",
+  "Check whether a related-variable walk differs between sparse clustered fixtures and dense ones.",
+  "Compare scheduling quality separately from the number of constraint violations.",
+]
+
+[satisfaction_endpoint]
+target_reached_first = true
+target_iteration_indexing = "one-based"
+missed_target_tie_break = "fewer final best violations"
+tie_rule = "exact equality"
+
+[scheduling_endpoint]
+score = ["violations", "worst_overshoot", "preference_violations"]
+tie_rule = "exact equality"
+
+[equivalence]
+lower_net_advantage_thousandths = -100
+upper_net_advantage_thousandths = 100
+inclusive = true
+descriptive_only = true
+
+[evidence]
+evaluations = "run-start plus decided events"
+passes = "lifecycle Passed events"
+probes = "fresh ProbeMeter"
+no_ops = "study-local repair decorator comparing candidate/current states"
+wall_time = "separate diagnostic; never an endpoint tie-break"
+unavailable_metrics = ["selected-variable reach", "repair-stage work", "selector overhead", "action/outcome learning"]
+ablation_scope = "scheduling only; unweighted RelatedWalk arity"
+
+[rows]
+comparison_rows = 1250
+scheduling_ablation_rows = 50
+expected_total = 1300
+
+[deterministic_slice]
+search_seed = 11
+sparse_graph_instance_seed = 10011
+nqueens_start_seed = 20011
+scheduling_start_seed = 30011
+expected_rows = 26
+
+[[fixtures]]
+id = "q5"
+family = "graph-coloring"
+instance = "queen"
+order = 5
+colors = 5
+start = "monochrome"
+destroy_size = 2
+budget_iterations = 2000
+acceptance = "greedy"
+target_violations = 0
+early_target = true
+
+[[fixtures]]
+id = "sparse-er-24"
+family = "graph-coloring"
+instance = "erdos-renyi"
+order = 24
+colors = 5
+edge_probability_percent = 25
+start = "monochrome"
+instance_seed_source = "sparse_graph_instance_seeds"
+destroy_size = 2
+budget_iterations = 1000
+acceptance = "greedy"
+target_violations = 0
+early_target = true
+
+[[fixtures]]
+id = "declared-nqueens-16"
+family = "nqueens"
+instance = "declared"
+order = 16
+start = "random"
+start_fork = "initial-assignment"
+start_seed_source = "nqueens_start_seeds"
+destroy_size = 2
+budget_iterations = 2000
+acceptance = "greedy"
+target_violations = 0
+early_target = true
+
+[[fixtures]]
+id = "clustered-rectangles"
+family = "rectangles"
+instance = "clustered"
+order = 12
+lanes = 2
+variables_per_lane = 6
+width = 4
+height = 4
+gap = 2
+stride = 6
+separation = "vertical-disjoint"
+start = "fixed-canonical"
+destroy_size = 5
+budget_iterations = 3000
+acceptance = "greedy"
+target_violations = 0
+early_target = true
+
+[[fixtures]]
+id = "two-week"
+family = "scheduling"
+instance = "two_week"
+start = "random"
+start_fork = "initial-assignment"
+start_seed_source = "scheduling_start_seeds"
+destroy_size = 3
+budget_iterations = 2000
+acceptance = "late-acceptance"
+late_acceptance_history = 50
+early_target = false

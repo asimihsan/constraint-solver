@@ -620,6 +620,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "constraint-solver-example-lns-selector-study"
+version = "0.1.0"
+dependencies = [
+ "bolero",
+ "constraint-solver-example-lns-employee-scheduling",
+ "constraint-solver-example-lns-graph-coloring",
+ "constraint-solver-example-lns-nqueens-declared",
+ "constraint-solver-example-lns-nqueens-permutation",
+ "constraint-solver-lns",
+ "proptest",
+ "rustix",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "toml",
+]
+
+[[package]]
 name = "constraint-solver-example-nqueens"
 version = "0.1.0"
 dependencies = [

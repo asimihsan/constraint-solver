@@ -1,0 +1,37 @@
+# Copyright 2026 Asim Ihsan
+#
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+[package]
+name = "constraint-solver-example-lns-selector-study"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+publish = false
+build = "build.rs"
+
+description = "Matched study of the LNS v2 destroy-set selectors"
+
+[dependencies]
+constraint-solver-example-lns-employee-scheduling.workspace = true
+constraint-solver-example-lns-graph-coloring.workspace = true
+constraint-solver-example-lns-nqueens-declared.workspace = true
+constraint-solver-example-lns-nqueens-permutation.workspace = true
+constraint-solver-lns.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+thiserror.workspace = true
+
+[target.'cfg(any(target_vendor = "apple", target_os = "linux"))'.dependencies]
+rustix = { version = "1.1.4", features = ["fs"] }
+
+[dev-dependencies]
+bolero.workspace = true
+proptest.workspace = true
+
+[lints]
+workspace = true
