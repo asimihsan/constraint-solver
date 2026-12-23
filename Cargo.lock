@@ -433,6 +433,45 @@ dependencies = [
 ]
 
 [[package]]
+name = "constraint-solver-example-lns-employee-scheduling"
+version = "0.1.0"
+dependencies = [
+ "constraint-solver-lns",
+ "constraint-solver-lns-config",
+ "constraint-solver-lns-evidence",
+ "proptest",
+ "thiserror",
+]
+
+[[package]]
+name = "constraint-solver-example-lns-graph-coloring"
+version = "0.1.0"
+dependencies = [
+ "bon",
+ "constraint-solver-lns",
+ "constraint-solver-lns-evidence",
+ "proptest",
+ "thiserror",
+]
+
+[[package]]
+name = "constraint-solver-example-lns-nqueens-hill-climbing"
+version = "0.1.0"
+dependencies = [
+ "constraint-solver-lns",
+ "proptest",
+]
+
+[[package]]
+name = "constraint-solver-example-lns-nqueens-permutation"
+version = "0.1.0"
+dependencies = [
+ "constraint-solver-example-lns-nqueens-hill-climbing",
+ "constraint-solver-lns",
+ "proptest",
+]
+
+[[package]]
 name = "constraint-solver-example-nqueens"
 version = "0.1.0"
 dependencies = [
