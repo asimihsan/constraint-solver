@@ -7,7 +7,7 @@ The workspace provides Rust solver libraries and integration tests.
 - Model defines the types used to describe and evaluate solver problems.
 - Core implements generic reversible search, repair and typed evidence.
 - Policy comparison runs reproducible operator experiments with synthetic inputs.
-- LNS provides the generic large-neighborhood search kernel.
+- LNS provides the generic large-neighborhood search kernel and typed search configuration.
 
 The consumer harness verifies the solver through its public APIs.
 
