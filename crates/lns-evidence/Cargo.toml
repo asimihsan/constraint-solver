@@ -1,0 +1,28 @@
+# Copyright 2026 Asim Ihsan
+#
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+[package]
+name = "constraint-solver-lns-evidence"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+description = "Versioned, serializable evidence mirrors for the LNS kernel"
+homepage = "https://github.com/asimihsan/constraint-solver"
+repository = "https://github.com/asimihsan/constraint-solver"
+keywords = ["constraint-solver", "lns", "evidence"]
+categories = ["algorithms"]
+
+[dependencies]
+constraint-solver-lns.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

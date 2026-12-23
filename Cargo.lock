@@ -367,6 +367,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "constraint-solver-lns-evidence"
+version = "0.1.0"
+dependencies = [
+ "constraint-solver-lns",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "constraint-solver-model"
 version = "0.1.0"
 dependencies = [
