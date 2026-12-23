@@ -1,9 +1,12 @@
 # Constraint Solver
 
-This workspace currently contains finite-search, a Rust library for deterministic traversal of finite assignment domains.
+The workspace contains two Rust libraries.
+
+- Finite-search traverses finite assignment domains deterministically.
+- Fixed-point provides fixed-point operations for solver arithmetic.
 
 ```sh
-cargo test --locked -p constraint-solver-finite-search
+cargo test --locked --workspace
 ```
 
 The visitor receives borrowed tuples in ordinal order, with the last axis varying fastest. An axis of size zero yields no tuples. A zero-axis domain contains one empty tuple.
@@ -22,6 +25,6 @@ assert_eq!(report.outcome, VisitOutcome::Exhausted);
 assert_eq!(tuples, [vec![0, 0], vec![0, 1], vec![1, 0], vec![1, 1]]);
 ```
 
-The crate also exposes prefix pruning, bounded directed acyclic graph operations, and lexicographic selection. Run `bash scripts/check-finite-search-verus` with Mise and rustup to reproduce the pinned proofs and their negative controls.
+The crate also exposes prefix pruning, bounded directed acyclic graph operations, and lexicographic selection. Run `bash scripts/check-finite-search-verus` with Mise, rustup and Python 3.11 or newer to reproduce the pinned proofs and their negative controls. The locked Verus profile provides Linux and macOS ARM64 builds.
 
 The source is licensed under MPL-2.0. See LICENSE and the file headers.

@@ -1,0 +1,27 @@
+# Copyright 2026 Asim Ihsan
+# SPDX-License-Identifier: MPL-2.0
+
+[package]
+name = "constraint-solver-fixed-point"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+description = "Deterministic fixed-point math kernels for the Constraint Solver operator-selection sampler"
+homepage = "https://github.com/asimihsan/constraint-solver"
+repository = "https://github.com/asimihsan/constraint-solver"
+keywords = ["constraint-solver", "fixed-point", "deterministic"]
+categories = ["algorithms", "no-std"]
+
+[dependencies]
+fixed.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[lints]
+workspace = true
