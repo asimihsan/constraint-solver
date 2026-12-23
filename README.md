@@ -1,9 +1,10 @@
 # Constraint Solver
 
-The workspace contains two Rust libraries.
+The workspace contains three Rust libraries.
 
 - Finite-search traverses finite assignment domains deterministically.
 - Fixed-point provides fixed-point operations for solver arithmetic.
+- Model defines the types used to describe and evaluate solver problems.
 
 ```sh
 cargo test --locked --workspace

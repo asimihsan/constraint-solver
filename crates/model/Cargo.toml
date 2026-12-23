@@ -1,0 +1,51 @@
+# Copyright 2026 Asim Ihsan
+#
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+[package]
+name = "constraint-solver-model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+description = "Problem vocabulary and model layer for Constraint Solver"
+homepage = "https://github.com/asimihsan/constraint-solver"
+repository = "https://github.com/asimihsan/constraint-solver"
+readme = "../../README.md"
+keywords = ["constraint-solver", "model"]
+categories = ["development-tools"]
+
+[dependencies]
+bon.workspace = true
+constraint-solver-finite-search.workspace = true
+deterministic-rng.workspace = true
+evidence-operand.workspace = true
+rustc-hash.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[features]
+default = []
+# Turns `EvidenceContributor` into a supertrait of every participation trait,
+# so a participant that cannot account for what it did fails to COMPILE rather
+# than silently contributing nothing. Zero cost when off: the bound is absent.
+# `constraint-solver-core` forwards its feature of the same name here.
+diagnostics = []
+# Enables the one-build retention-mechanism comparison used by the bounded
+# cost study. This is deliberately not part of the default solver surface.
+retention-study = []
+# Enables the retained-cutoff observation used by exact-search studies.
+search-study = []
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[lints]
+workspace = true
