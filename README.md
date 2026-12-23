@@ -12,15 +12,25 @@ The workspace contains solver libraries and integration tests.
   the upstream Pumpkin libraries, licensed under MIT or Apache-2.0.
 - The conflict-graph backend solves finite-domain problems with graph-based propagation.
 
-Run the workspace suite in release mode with Cargo Nextest. Its per-test
-process isolation is required by the native allocation counters. Run doctests
-separately with Cargo.
+## Run a solver
+
+The pinned Rust toolchain is 1.100.1. The synthetic diagram example runs both
+selection lanes and writes a JSON report.
+
+```sh
+cargo run --locked --release -p constraint-solver-example-diagram-synthetic
+```
+
+Run the workspace with Cargo Nextest 0.9.152 to isolate tests that count
+process-wide allocations. Run doctests separately.
 
 ```sh
 cargo install --locked cargo-nextest --version 0.9.152
-cargo nextest run --release --locked --workspace --all-features
-cargo test --release --locked --workspace --all-features --doc
+cargo nextest run --locked --workspace --all-features --cargo-profile test-release
+cargo test --locked --workspace --all-features --profile test-release --doc
 ```
+
+## Finite-search API
 
 The visitor receives borrowed tuples in ordinal order, with the last axis varying fastest. An axis of size zero yields no tuples. A zero-axis domain contains one empty tuple.
 
