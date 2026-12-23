@@ -342,6 +342,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "constraint-solver-lns"
+version = "0.1.0"
+dependencies = [
+ "bolero",
+ "bon",
+ "constraint-solver-model",
+ "deterministic-rng",
+ "proptest",
+ "thiserror",
+]
+
+[[package]]
 name = "constraint-solver-model"
 version = "0.1.0"
 dependencies = [

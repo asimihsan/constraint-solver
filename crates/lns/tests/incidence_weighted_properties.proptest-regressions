@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc d0d64e1af21688fc61fb0d2b48cd79159081a3e456ae6973d954c5c530474ca0 # shrinks to case = SelectionCase { variable_count: 2, scopes: [[VariableId(0)], [VariableId(0), VariableId(1)], [VariableId(1), VariableId(0)], [VariableId(0), VariableId(1)], [VariableId(0), VariableId(1)], [VariableId(0), VariableId(1)], [VariableId(1), VariableId(0)], [VariableId(0), VariableId(1)], [VariableId(0), VariableId(1)], [VariableId(1), VariableId(0)], [VariableId(1), VariableId(0)], [VariableId(0), VariableId(1)]], floor: 3497599592334410061, destroy: DestroySize(3), seed: 5255634363807091144, prefix: [VariableId(2052023976), VariableId(3145734959), VariableId(1366623722)] }

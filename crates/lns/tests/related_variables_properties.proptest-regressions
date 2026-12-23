@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 90836b470a51e88df5e991d1ee1baed6797613f78a59a3ead5911dee9827f969 # shrinks to the anchored five-variable case with arity-3, arity-2, unary, isolated, and prefix obligations

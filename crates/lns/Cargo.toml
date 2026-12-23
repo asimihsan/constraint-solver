@@ -1,0 +1,31 @@
+# Copyright 2026 Asim Ihsan
+#
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+[package]
+name = "constraint-solver-lns"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+description = "Minimal generic LNS kernel for Constraint Solver"
+homepage = "https://github.com/asimihsan/constraint-solver"
+repository = "https://github.com/asimihsan/constraint-solver"
+keywords = ["constraint-solver", "lns", "local-search"]
+categories = ["algorithms"]
+
+[dependencies]
+bon.workspace = true
+constraint-solver-model.workspace = true
+deterministic-rng.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+bolero.workspace = true
+proptest.workspace = true
+
+[lints]
+workspace = true

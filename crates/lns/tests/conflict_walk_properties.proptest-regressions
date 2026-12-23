@@ -1,0 +1,8 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 787452b363b1d2655692f54930943283e179a07a9aa93daf29e0d09275c279f2 # shrinks to seed = 0
+cc d3c4bbee1be7d5d2e777a959f2aa51c75ac48c65c4ce6e0a0b5b2dac433034a1 # shrinks to case = WalkCase { variable_count: 5, scopes: [[VariableId(1), VariableId(0)], [VariableId(2), VariableId(1), VariableId(3), VariableId(4)]], destroy: DestroySize(2), seed: 5032111178591504021, prefix: [] }

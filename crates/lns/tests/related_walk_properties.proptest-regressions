@@ -1,0 +1,9 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 2473aacdbabc24d87418bdf27689f2e56cccbc7d3e42cd1b33446cc3f5197245 # shrinks to count = 4, seed = 0
+cc 344f3b6f9199474de6d53418e136c640694bd73189ed302d8fe333d2662dc885 # shrinks to case = RelatedCase { variable_count: 10, scopes: [[VariableId(0), VariableId(4), VariableId(1), VariableId(5), VariableId(8), VariableId(2), VariableId(9), VariableId(7)], [VariableId(3), VariableId(8), VariableId(7), VariableId(4), VariableId(9)], [VariableId(0), VariableId(5), VariableId(1), VariableId(7), VariableId(8), VariableId(4)], [VariableId(8), VariableId(6), VariableId(5), VariableId(1), VariableId(9), VariableId(2)]], destroy: DestroySize(5), seed: 2983136029407849194, prefix: [VariableId(3438866648)] }
+cc 13eb1e7a0c0217b36e1b46596e75dd0ed0cb0c9d6a21827b7290fa0348627ce3 # shrinks to case = RelatedCase { variable_count: 9, scopes: [], destroy: DestroySize(2), seed: 0, prefix: [] }
