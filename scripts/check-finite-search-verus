@@ -1,0 +1,141 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+crate="$root/crates/finite-search"
+profile="$crate/proofs/toolchain"
+verus_tool=github:verus-lang/verus
+proof_rust=1.99.1
+runtime_rust="$(python3 - "$root/rust-toolchain.toml" <<'PYTHON'
+import sys
+import tomllib
+from pathlib import Path
+
+print(tomllib.loads(Path(sys.argv[1]).read_text())["toolchain"]["channel"])
+PYTHON
+)"
+cargo_bin_dir="$(dirname "$(command -v cargo)")"
+if [[ -x "$cargo_bin_dir/rustup" ]]; then
+    rustup_bin="$cargo_bin_dir/rustup"
+elif command -v rustup >/dev/null 2>&1; then
+    rustup_bin="$(command -v rustup)"
+else
+    echo "rustup not found; install the pinned Rust toolchain via mise first" >&2
+    exit 1
+fi
+
+# Install only the isolated, locked proof profile.
+export MISE_CEILING_PATHS="$crate/proofs" MISE_NO_HOOKS=1 MISE_LOCKED=1
+export MISE_TRUSTED_CONFIG_PATHS="$profile"
+mise -C "$profile" install --locked "$verus_tool"
+verus_dir="$(mise -C "$profile" where "$verus_tool")"
+if ! "$rustup_bin" run "$proof_rust" rustc --version >/dev/null 2>&1; then
+    "$rustup_bin" toolchain install "$proof_rust" --profile minimal
+fi
+
+verify() {
+    env RUSTUP_TOOLCHAIN="$proof_rust" "$verus_dir/verus" --crate-type lib "$1"
+}
+
+env RUSTUP_TOOLCHAIN="$proof_rust" "$verus_dir/verus" --version
+verify "$crate/proofs/carry.rs"
+verify "$crate/proofs/structural.rs"
+
+scratch="$(mktemp -d "${TMPDIR:-/tmp}/finite-search-verus.XXXXXXXX")"
+trap 'rm -r -- "$scratch"' EXIT
+mkdir -p "$scratch/proofs" "$scratch/src"
+cp "$crate/proofs/carry.rs" "$scratch/proofs/"
+python3 - "$crate/src/carry.rs" "$scratch/src/carry.rs" <<'PYTHON'
+import sys
+from pathlib import Path
+
+source_path, mutant_path = map(Path, sys.argv[1:])
+source = source_path.read_text()
+original = "$ordinals[$axis] = 0;"
+if source.count(original) != 1:
+    sys.exit("expected one production reset to mutate")
+mutant_path.write_text(source.replace(original, "$ordinals[$axis] = 1;"))
+PYTHON
+
+# Require the changed production body to compile under ordinary Rust.
+cat > "$scratch/proofs/runtime.rs" <<'RS'
+#[path = "../src/carry.rs"]
+mod carry;
+
+pub fn advance(ordinals: &mut [usize], sizes: &[usize], prefix: usize) -> Option<usize> {
+    macro_rules! rust_expression {
+        ($expression:expr) => {
+            $expression
+        };
+    }
+    carry::carry!(rust_expression, ordinals, sizes, prefix, axis)
+}
+RS
+"$rustup_bin" run "$runtime_rust" rustc --edition=2024 --crate-type lib --emit=metadata \
+    -o "$scratch/mutant.rmeta" "$scratch/proofs/runtime.rs"
+
+if verify "$scratch/proofs/carry.rs" >"$scratch/mutant.log" 2>&1; then
+    printf '%s\n' 'suffix reset mutation unexpectedly verified' >&2
+    exit 1
+fi
+cat "$scratch/mutant.log"
+if ! grep -q 'invariant not satisfied at end of loop body' "$scratch/mutant.log" ||
+    ! grep -qF 'axis <= i < sizes@.len() ==> #[trigger] ordinals@[i] == 0' "$scratch/mutant.log"; then
+    printf '%s\n' 'suffix reset mutation failed outside the intended proof obligation' >&2
+    exit 1
+fi
+printf '%s\n' 'suffix reset mutation compiled and was rejected by the Verus loop invariant'
+
+# Each mutation changes a production macro, compiles normally, then must fail
+# its corresponding local proof. Verification never substitutes a proof copy.
+for mutation in bit-boundary row-boundary lex-order; do
+    mutant="$scratch/$mutation"
+    mkdir -p "$mutant/proofs" "$mutant/src/dag" "$mutant/src/lexicographic"
+    cp "$crate/proofs/structural.rs" "$mutant/proofs/"
+    cp "$crate/src/dag/operations.rs" "$mutant/src/dag/"
+    cp "$crate/src/lexicographic/selection.rs" "$mutant/src/lexicographic/"
+    python3 - "$mutant" "$mutation" <<'PYMUTANT'
+import sys
+from pathlib import Path
+
+root, name = Path(sys.argv[1]), sys.argv[2]
+path, before, after = {
+    "bit-boundary": ("src/dag/operations.rs", "$vertex < 64", "$vertex < 63"),
+    "row-boundary": ("src/dag/operations.rs", "$vertex == $source ||", "$vertex == $source &&"),
+    "lex-order": ("src/lexicographic/selection.rs", "return Some(true);", "return Some(false);"),
+}[name]
+path = root / path
+source = path.read_text()
+if source.count(before) != 1:
+    sys.exit(f"expected exactly one {name} mutation site")
+path.write_text(source.replace(before, after))
+PYMUTANT
+    cat > "$mutant/proofs/runtime.rs" <<'RSSTRUCTURAL'
+#[path = "../src/dag/operations.rs"]
+mod operations;
+#[path = "../src/lexicographic/selection.rs"]
+mod selection;
+macro_rules! rust_expression { ($e:expr) => { $e }; }
+pub fn bit(vertex: u32) -> u64 {
+    operations::vertex_mask!(rust_expression, vertex)
+}
+pub fn row(vertex: usize, source: usize, row: u64, predecessor: u64, successors: u64) -> u64 {
+    operations::update_row!(rust_expression, vertex, source, row, predecessor, successors)
+}
+pub fn lex(left: &[u64], right: &[u64]) -> Option<bool> {
+    selection::compare!(rust_expression, left, right, index)
+}
+RSSTRUCTURAL
+    "$rustup_bin" run "$runtime_rust" rustc --edition=2024 --crate-type lib --emit=metadata \
+        -o "$mutant/mutant.rmeta" "$mutant/proofs/runtime.rs"
+    if verify "$mutant/proofs/structural.rs" >"$mutant/proof.log" 2>&1; then
+        printf '%s\n' "$mutation unexpectedly verified" >&2
+        exit 1
+    fi
+    cat "$mutant/proof.log"
+    if ! grep -qE 'postcondition not satisfied|assertion failed|precondition not satisfied|requires not satisfied' "$mutant/proof.log"; then
+        printf '%s\n' "$mutation failed outside an intended proof obligation" >&2
+        exit 1
+    fi
+    printf '%s\n' "$mutation compiled and was rejected by its Verus contract"
+done

@@ -1,0 +1,27 @@
+# Constraint Solver
+
+This workspace currently contains finite-search, a Rust library for deterministic traversal of finite assignment domains.
+
+```sh
+cargo test --locked -p constraint-solver-finite-search
+```
+
+The visitor receives borrowed tuples in ordinal order, with the last axis varying fastest. An axis of size zero yields no tuples. A zero-axis domain contains one empty tuple.
+
+```rust
+use constraint_solver_finite_search::{VisitOutcome, visit_assignments};
+use std::{convert::Infallible, ops::ControlFlow};
+
+let mut tuples = Vec::new();
+let report = visit_assignments(&[2, 2], None, |tuple, _changed_axis| {
+    tuples.push(tuple.to_vec());
+    Ok::<_, Infallible>(ControlFlow::<()>::Continue(()))
+}).unwrap();
+
+assert_eq!(report.outcome, VisitOutcome::Exhausted);
+assert_eq!(tuples, [vec![0, 0], vec![0, 1], vec![1, 0], vec![1, 1]]);
+```
+
+The crate also exposes prefix pruning, bounded directed acyclic graph operations, and lexicographic selection. Run `bash scripts/check-finite-search-verus` with Mise and rustup to reproduce the pinned proofs and their negative controls.
+
+The source is licensed under MPL-2.0. See LICENSE and the file headers.

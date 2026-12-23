@@ -1,0 +1,18 @@
+[tools."github:verus-lang/verus"]
+version = "0.2026.11.02.8bf68ee"
+version_prefix = "release/"
+strip_components = 1
+bin_path = "."
+
+[tools."github:verus-lang/verus".platforms.macos-arm64]
+url = "https://github.com/verus-lang/verus/releases/download/release/0.2026.11.02.8bf68ee/verus-0.2026.11.02.8bf68ee-arm64-macos.zip"
+checksum = "sha256:3086974d1afebf8b9f6fee2939b626486a12248c0dab528b9262ea652b863326"
+
+[tools."github:verus-lang/verus".platforms.linux-arm64]
+url = "https://github.com/verus-lang/verus/releases/download/release/0.2026.11.02.8bf68ee/verus-0.2026.11.02.8bf68ee-arm64-linux.zip"
+checksum = "sha256:bc28850dd5efd1679a4cf4ffd3309921c3523c69fa4757079e5d12d4122d400d"
+
+[settings]
+experimental = true
+lockfile = true
+lockfile_platforms = ["macos-arm64", "linux-arm64"]
