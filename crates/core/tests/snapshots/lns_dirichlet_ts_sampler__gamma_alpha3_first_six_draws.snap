@@ -1,0 +1,30 @@
+---
+source: crates/core/tests/lns_dirichlet_ts_sampler.rs
+expression: draws
+---
+[
+    (
+        63760984072679623005,
+        Empty,
+    ),
+    (
+        47985930453143603104,
+        Primed,
+    ),
+    (
+        37778346976352612045,
+        Empty,
+    ),
+    (
+        24009933164106945266,
+        Primed,
+    ),
+    (
+        60921001122443430592,
+        Empty,
+    ),
+    (
+        70211134024819697787,
+        Primed,
+    ),
+]

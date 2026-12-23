@@ -1,0 +1,95 @@
+---
+source: crates/core/tests/lns_search_config.rs
+expression: "snapshot_parity_support::pretty_json(&parity::canonical_lns_search_config_json())"
+---
+{
+  "schema_version": 1,
+  "neighborhood": {
+    "phase_exploration": {
+      "startup_iterations": 0,
+      "restart_iterations": 0,
+      "max_sequence_depth": 2,
+      "operator_repeat_attempts": 2
+    },
+    "operator_selection": {
+      "ucb": {
+        "config": {
+          "coefficient_ppm": 3000000,
+          "cold_start_min_pulls": 1
+        }
+      }
+    },
+    "debug_mode": "none"
+  },
+  "trajectory": {
+    "acceptance": {
+      "Late": {
+        "history_len": 4294967295
+      }
+    },
+    "final_state_policy": "last-accepted"
+  },
+  "memory": {
+    "repeat_window": 4294967295,
+    "tabu_tenure": 0,
+    "initial_tabu_keys": []
+  },
+  "restart": {
+    "archive": {
+      "capacity": 4294967295,
+      "restart_after_non_improving_iterations": 4,
+      "insertion_policy": "best-score-then-diversity",
+      "selection_policy": "round-robin-elite"
+    }
+  },
+  "termination": {
+    "limit": {
+      "deterministic-iterations": {
+        "seed": 24301,
+        "max_iterations": 37
+      }
+    }
+  },
+  "checkpoint": {
+    "completed_iterations": 11
+  },
+  "evidence": {
+    "kind": "SyntheticFixture",
+    "max_final_violations": 4294967295,
+    "max_referenced_payload_bytes_per_visit": 65536,
+    "max_referenced_subjects_per_visit": 256
+  },
+  "pre_lns_operators": {
+    "entries": [
+      {
+        "operator_id": "seed:greedy",
+        "enabled": true,
+        "max_drafts_per_visit": 2,
+        "max_draft_attempts_per_invocation": 3,
+        "draft_attempt_reset_scope": "per-visit",
+        "outcomes": {
+          "unsupported": "continue-schedule",
+          "work_exhausted": "continue-schedule",
+          "failed": "terminate-run"
+        }
+      }
+    ],
+    "max_retained_snapshot_bytes": 0
+  },
+  "proposal_refiners": {
+    "entries": [
+      {
+        "operator_id": "refine:continuous",
+        "enabled": true,
+        "max_outputs_per_input": 3,
+        "max_draft_attempts_per_invocation": 5,
+        "draft_attempt_reset_scope": "per-input",
+        "outcomes": {
+          "unsupported": "pass-through-input",
+          "work_exhausted": "pass-through-input",
+          "failed": "rollback-layer-and-pass-through"
+        }
+      }
+    ]
+  }
+}

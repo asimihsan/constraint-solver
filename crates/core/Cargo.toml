@@ -1,0 +1,69 @@
+[package]
+name = "constraint-solver-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+description = "Core library for Constraint Solver"
+homepage = "https://github.com/asimihsan/constraint-solver"
+repository = "https://github.com/asimihsan/constraint-solver"
+readme = "../../README.md"
+keywords = ["constraint-solver", "core"]
+categories = ["development-tools"]
+
+[dependencies]
+bon.workspace = true
+blake3.workspace = true
+constraint-solver-fixed-point.workspace = true
+constraint-solver-model.workspace = true
+deterministic-rng.workspace = true
+evidence-operand.workspace = true
+evidence-schema.workspace = true
+evidence-sink.workspace = true
+evidence-stream.workspace = true
+itertools.workspace = true
+rustc-hash.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tracing = { workspace = true, optional = true }
+
+[features]
+default = []
+tracing = ["dep:tracing"]
+# Turns `EvidenceContributor` into a supertrait of every participation trait,
+# so a participant that cannot account for what it did fails to COMPILE rather
+# than silently contributing nothing. Zero cost when off: the bound is absent.
+diagnostics = ["constraint-solver-model/diagnostics"]
+
+[dev-dependencies]
+proptest.workspace = true
+rand_core.workspace = true
+rand_distr = "0.6.0"
+toml.workspace = true
+tracing-subscriber = { workspace = true, features = ["fmt"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+insta.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dev-dependencies]
+# proptest reaches the OS RNG through rand -> rand_core -> getrandom to seed a
+# run, and getrandom refuses to build for wasm32-unknown-unknown unless a
+# backend is named explicitly. Declared here only so the `wasm_js` feature is
+# unified in; the matching `--cfg getrandom_backend="wasm_js"` lives in
+# `.cargo/config.toml`, since getrandom needs both and either alone still fails
+# the build.
+#
+# Dev-only by construction: `cargo tree --target wasm32-unknown-unknown -e
+# normal -p constraint-solver-core -i getrandom@0.4.3` prints nothing, so no shipped wasm artifact links
+# getrandom and this cannot pull a JS shim into a release build.
+getrandom = { version = "0.4.3", features = ["wasm_js"] }
+wasm-bindgen-test.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[lints]
+workspace = true

@@ -1,0 +1,489 @@
+---
+source: crates/core/tests/pre_lns_seed_parity.rs
+expression: "snapshot_parity_support::pretty_json(&fixture::canonical_bytes())"
+---
+{
+  "stream": {
+    "schema_version": 20,
+    "run_id": "run:pre-lns-parity",
+    "effective_config_id": "config:pre-lns-parity",
+    "evidence_policy": {
+      "kind": "SyntheticFixture",
+      "max_final_violations": 5,
+      "max_referenced_payload_bytes_per_visit": 65536,
+      "max_referenced_subjects_per_visit": 256
+    },
+    "events": [
+      {
+        "event": "search-run-started-transition",
+        "record": {
+          "record_ordinal": 0,
+          "visit": {
+            "run_id": "run:pre-lns-parity",
+            "ordinal": 0
+          },
+          "initial_score": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                10,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "initial_fingerprint": "focus:10"
+        }
+      },
+      {
+        "event": "operator-visit",
+        "record": {
+          "record_ordinal": 1,
+          "schema_version": 4,
+          "id": {
+            "run_id": "run:pre-lns-parity",
+            "parent": {
+              "kind": "pre-lns",
+              "operator_id": "seed:parity",
+              "semantic_ordinal": 0
+            },
+            "parent_visit_ordinal": 0
+          },
+          "role": "pre-lns-heuristic",
+          "parent": {
+            "kind": "pre-lns",
+            "schedule_slot": 0,
+            "operator_id": "seed:parity",
+            "semantic_ordinal": 0,
+            "source_visit": {
+              "run_id": "run:pre-lns-parity",
+              "ordinal": 0
+            }
+          },
+          "outcome": {
+            "kind": "candidates-realized",
+            "proposal_count": 1
+          },
+          "domain_evidence": [],
+          "pre_lns_work": {
+            "rng": {
+              "algorithm": "constraint-solver-pcg64dxsm-blake3-v2",
+              "seed": "71",
+              "stream_id": "pre-lns:3235eba83a6856f3c33fadbf02dad84496775565220ec75cc520fc4dc49f3bd1",
+              "draws": "1"
+            },
+            "rng_draws": "1",
+            "draft_attempts": {
+              "reset_identity": "pre-lns:3235eba83a6856f3c33fadbf02dad84496775565220ec75cc520fc4dc49f3bd1",
+              "maximum": 3,
+              "requested": 3,
+              "reserved": 3,
+              "returned": 3,
+              "discarded": 0,
+              "remaining": 0,
+              "exhausted": true
+            }
+          }
+        }
+      },
+      {
+        "event": "pre-lns-selection-transition",
+        "record": {
+          "record_ordinal": 2,
+          "schema_version": 1,
+          "selection": {
+            "outcome": "selected",
+            "schema_version": 2,
+            "source_visit": {
+              "run_id": "run:pre-lns-parity",
+              "ordinal": 0
+            },
+            "origin": {
+              "run_id": "run:pre-lns-parity",
+              "schedule_slot": 0,
+              "producing_operator_visit": {
+                "run_id": "run:pre-lns-parity",
+                "parent": {
+                  "kind": "pre-lns",
+                  "operator_id": "seed:parity",
+                  "semantic_ordinal": 0
+                },
+                "parent_visit_ordinal": 0
+              },
+              "candidate_rank": 1,
+              "candidate_id": "pre-lns:seed:parity:1:finite-domain|12:entity:focus=4;",
+              "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+              "domain_evidence": []
+            },
+            "score": {
+              "score": {
+                "schema": {
+                  "identity": {
+                    "name": "constraint-solver:test-normalized-score",
+                    "version": 1,
+                    "levels": [
+                      "hard",
+                      "soft"
+                    ]
+                  }
+                },
+                "values": [
+                  4,
+                  0
+                ],
+                "terms": []
+              },
+              "status": "model_feasible"
+            },
+            "ledger": {
+              "normalized_draft_count": 3,
+              "trial_apply_count": 3,
+              "entries": [
+                {
+                  "candidate_rank": 0,
+                  "candidate_id": "pre-lns:seed:parity:0:finite-domain|12:entity:focus=8;",
+                  "assignment_fingerprint": "finite-domain|12:entity:focus=8;",
+                  "source_label": "pre-lns:parity",
+                  "domain_evidence": [],
+                  "outcome": {
+                    "outcome": "trial",
+                    "score": {
+                      "score": {
+                        "schema": {
+                          "identity": {
+                            "name": "constraint-solver:test-normalized-score",
+                            "version": 1,
+                            "levels": [
+                              "hard",
+                              "soft"
+                            ]
+                          }
+                        },
+                        "values": [
+                          8,
+                          0
+                        ],
+                        "terms": []
+                      },
+                      "status": "model_feasible"
+                    },
+                    "strict_improvement": true,
+                    "selected": false
+                  }
+                },
+                {
+                  "candidate_rank": 1,
+                  "candidate_id": "pre-lns:seed:parity:1:finite-domain|12:entity:focus=4;",
+                  "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+                  "source_label": "pre-lns:parity",
+                  "domain_evidence": [],
+                  "outcome": {
+                    "outcome": "trial",
+                    "score": {
+                      "score": {
+                        "schema": {
+                          "identity": {
+                            "name": "constraint-solver:test-normalized-score",
+                            "version": 1,
+                            "levels": [
+                              "hard",
+                              "soft"
+                            ]
+                          }
+                        },
+                        "values": [
+                          4,
+                          0
+                        ],
+                        "terms": []
+                      },
+                      "status": "model_feasible"
+                    },
+                    "strict_improvement": true,
+                    "selected": true
+                  }
+                },
+                {
+                  "candidate_rank": 2,
+                  "candidate_id": "pre-lns:seed:parity:2:finite-domain|12:entity:focus=6;",
+                  "assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                  "source_label": "pre-lns:parity",
+                  "domain_evidence": [],
+                  "outcome": {
+                    "outcome": "trial",
+                    "score": {
+                      "score": {
+                        "schema": {
+                          "identity": {
+                            "name": "constraint-solver:test-normalized-score",
+                            "version": 1,
+                            "levels": [
+                              "hard",
+                              "soft"
+                            ]
+                          }
+                        },
+                        "values": [
+                          6,
+                          0
+                        ],
+                        "terms": []
+                      },
+                      "status": "model_feasible"
+                    },
+                    "strict_improvement": true,
+                    "selected": false
+                  }
+                }
+              ]
+            }
+          },
+          "resulting_visit": {
+            "run_id": "run:pre-lns-parity",
+            "ordinal": 1
+          },
+          "resulting_score": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                4,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "resulting_fingerprint": "focus:4"
+        }
+      },
+      {
+        "event": "terminal-returned-state-transition",
+        "record": {
+          "record_ordinal": 3,
+          "last_searchable_visit": {
+            "run_id": "run:pre-lns-parity",
+            "ordinal": 1
+          },
+          "source": "pre-lns-seed",
+          "requested_restore_outcome": null,
+          "compensation_outcome": null,
+          "returned_score": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                4,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "returned_fingerprint": "focus:4"
+        }
+      }
+    ]
+  },
+  "selections": [
+    {
+      "outcome": "selected",
+      "schema_version": 2,
+      "source_visit": {
+        "run_id": "run:pre-lns-parity",
+        "ordinal": 0
+      },
+      "origin": {
+        "run_id": "run:pre-lns-parity",
+        "schedule_slot": 0,
+        "producing_operator_visit": {
+          "run_id": "run:pre-lns-parity",
+          "parent": {
+            "kind": "pre-lns",
+            "operator_id": "seed:parity",
+            "semantic_ordinal": 0
+          },
+          "parent_visit_ordinal": 0
+        },
+        "candidate_rank": 1,
+        "candidate_id": "pre-lns:seed:parity:1:finite-domain|12:entity:focus=4;",
+        "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+        "domain_evidence": []
+      },
+      "score": {
+        "score": {
+          "schema": {
+            "identity": {
+              "name": "constraint-solver:test-normalized-score",
+              "version": 1,
+              "levels": [
+                "hard",
+                "soft"
+              ]
+            }
+          },
+          "values": [
+            4,
+            0
+          ],
+          "terms": []
+        },
+        "status": "model_feasible"
+      },
+      "ledger": {
+        "normalized_draft_count": 3,
+        "trial_apply_count": 3,
+        "entries": [
+          {
+            "candidate_rank": 0,
+            "candidate_id": "pre-lns:seed:parity:0:finite-domain|12:entity:focus=8;",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=8;",
+            "source_label": "pre-lns:parity",
+            "domain_evidence": [],
+            "outcome": {
+              "outcome": "trial",
+              "score": {
+                "score": {
+                  "schema": {
+                    "identity": {
+                      "name": "constraint-solver:test-normalized-score",
+                      "version": 1,
+                      "levels": [
+                        "hard",
+                        "soft"
+                      ]
+                    }
+                  },
+                  "values": [
+                    8,
+                    0
+                  ],
+                  "terms": []
+                },
+                "status": "model_feasible"
+              },
+              "strict_improvement": true,
+              "selected": false
+            }
+          },
+          {
+            "candidate_rank": 1,
+            "candidate_id": "pre-lns:seed:parity:1:finite-domain|12:entity:focus=4;",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+            "source_label": "pre-lns:parity",
+            "domain_evidence": [],
+            "outcome": {
+              "outcome": "trial",
+              "score": {
+                "score": {
+                  "schema": {
+                    "identity": {
+                      "name": "constraint-solver:test-normalized-score",
+                      "version": 1,
+                      "levels": [
+                        "hard",
+                        "soft"
+                      ]
+                    }
+                  },
+                  "values": [
+                    4,
+                    0
+                  ],
+                  "terms": []
+                },
+                "status": "model_feasible"
+              },
+              "strict_improvement": true,
+              "selected": true
+            }
+          },
+          {
+            "candidate_rank": 2,
+            "candidate_id": "pre-lns:seed:parity:2:finite-domain|12:entity:focus=6;",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+            "source_label": "pre-lns:parity",
+            "domain_evidence": [],
+            "outcome": {
+              "outcome": "trial",
+              "score": {
+                "score": {
+                  "schema": {
+                    "identity": {
+                      "name": "constraint-solver:test-normalized-score",
+                      "version": 1,
+                      "levels": [
+                        "hard",
+                        "soft"
+                      ]
+                    }
+                  },
+                  "values": [
+                    6,
+                    0
+                  ],
+                  "terms": []
+                },
+                "status": "model_feasible"
+              },
+              "strict_improvement": true,
+              "selected": false
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "resources": {
+    "schema_version": 1,
+    "max_configured_visits": 1,
+    "max_normalized_drafts": 3,
+    "max_trial_applies": 3,
+    "max_selected_applies": 1,
+    "max_undo_calls": 4,
+    "max_retained_selection_records": 1,
+    "max_canonical_evidence_bytes": 65536,
+    "max_retained_snapshot_bytes": 1048576,
+    "observed": {
+      "visits": 1,
+      "normalized_drafts": 3,
+      "trial_applies": 3,
+      "selected_applies": 1,
+      "undo_calls": 3,
+      "retained_selection_records": 1,
+      "canonical_evidence_bytes": 2130,
+      "retained_snapshot_bytes": {
+        "availability": "measured",
+        "value": 16
+      },
+      "retained_snapshot_observations": 2
+    }
+  },
+  "final_focus": 4
+}

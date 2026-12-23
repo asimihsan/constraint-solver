@@ -1,0 +1,17 @@
+---
+source: crates/core/tests/lns_dirichlet_ts_sampler.rs
+expression: selected_a
+---
+DirichletSelection {
+    selected: 0,
+    samples: [
+        DirichletArmSample {
+            num: 7438662503139709579910,
+            den: 252939985912354744155,
+        },
+        DirichletArmSample {
+            num: 275867761657354736060,
+            den: 50032565521291586416,
+        },
+    ],
+}

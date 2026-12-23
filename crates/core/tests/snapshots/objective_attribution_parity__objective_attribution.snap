@@ -1,0 +1,561 @@
+---
+source: crates/core/tests/objective_attribution_parity.rs
+assertion_line: 13
+expression: "snapshot_parity_support::pretty_json(&fixture::canonical_bytes())"
+---
+{
+  "contract": {
+    "schema_version": 1,
+    "score_schema": {
+      "name": "objective-parity",
+      "version": 1,
+      "levels": [
+        "hard",
+        "soft"
+      ]
+    },
+    "components": [
+      {
+        "identity": {
+          "id": "diagnostic-bends",
+          "semantic_version": 2,
+          "semantic_ref": "semantics:diagnostic-bends:v2",
+          "numeric_unit": "normalized-points"
+        },
+        "participation": "diagnostic_only"
+      },
+      {
+        "identity": {
+          "id": "hard-overlap",
+          "semantic_version": 2,
+          "semantic_ref": "semantics:hard-overlap:v2",
+          "numeric_unit": "normalized-points"
+        },
+        "participation": {
+          "score_level": "hard"
+        }
+      },
+      {
+        "identity": {
+          "id": "soft-length",
+          "semantic_version": 2,
+          "semantic_ref": "semantics:soft-length:v2",
+          "numeric_unit": "normalized-points"
+        },
+        "participation": {
+          "score_level": "soft"
+        }
+      }
+    ],
+    "ownership": [
+      {
+        "owner": {
+          "canonical_action": "operator:route"
+        },
+        "component_id": "hard-overlap"
+      },
+      {
+        "owner": {
+          "destroy_family": {
+            "domain": {
+              "family_id": "destroy:route"
+            }
+          }
+        },
+        "component_id": "hard-overlap"
+      },
+      {
+        "owner": {
+          "repair_operator": "repair:route"
+        },
+        "component_id": "soft-length"
+      }
+    ]
+  },
+  "bindings": [
+    {
+      "role": "current",
+      "snapshot": {
+        "schema_version": 1,
+        "contract_digest": "d8a4acd3a63edbb4be499c3cf6efc2d2cf77952797a2420c4f1051a10c5af5e0",
+        "observations": [
+          {
+            "component_id": "diagnostic-bends",
+            "normalized_value": 7,
+            "subjects": [
+              {
+                "kind_id": "diagram-node",
+                "subject_id": "node:a"
+              }
+            ]
+          },
+          {
+            "component_id": "hard-overlap",
+            "normalized_value": 10,
+            "subjects": [
+              {
+                "kind_id": "diagram-node",
+                "subject_id": "node:a"
+              }
+            ]
+          },
+          {
+            "component_id": "soft-length",
+            "normalized_value": 3,
+            "subjects": [
+              {
+                "kind_id": "diagram-node",
+                "subject_id": "node:a"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "role": "candidate",
+      "snapshot": {
+        "schema_version": 1,
+        "contract_digest": "d8a4acd3a63edbb4be499c3cf6efc2d2cf77952797a2420c4f1051a10c5af5e0",
+        "observations": [
+          {
+            "component_id": "diagnostic-bends",
+            "normalized_value": 9,
+            "subjects": [
+              {
+                "kind_id": "diagram-node",
+                "subject_id": "node:a"
+              }
+            ]
+          },
+          {
+            "component_id": "hard-overlap",
+            "normalized_value": 6,
+            "subjects": [
+              {
+                "kind_id": "diagram-node",
+                "subject_id": "node:a"
+              }
+            ]
+          },
+          {
+            "component_id": "soft-length",
+            "normalized_value": 4,
+            "subjects": [
+              {
+                "kind_id": "diagram-node",
+                "subject_id": "node:a"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "role": "best_so_far",
+      "snapshot": {
+        "schema_version": 1,
+        "contract_digest": "d8a4acd3a63edbb4be499c3cf6efc2d2cf77952797a2420c4f1051a10c5af5e0",
+        "observations": [
+          {
+            "component_id": "diagnostic-bends",
+            "normalized_value": 5,
+            "subjects": [
+              {
+                "kind_id": "diagram-node",
+                "subject_id": "node:a"
+              }
+            ]
+          },
+          {
+            "component_id": "hard-overlap",
+            "normalized_value": 4,
+            "subjects": [
+              {
+                "kind_id": "diagram-node",
+                "subject_id": "node:a"
+              }
+            ]
+          },
+          {
+            "component_id": "soft-length",
+            "normalized_value": 2,
+            "subjects": [
+              {
+                "kind_id": "diagram-node",
+                "subject_id": "node:a"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "multi_owner_deltas": [
+    {
+      "component_id": "hard-overlap",
+      "delta": -4,
+      "matched_owners": [
+        {
+          "canonical_action": "operator:route"
+        },
+        {
+          "destroy_family": {
+            "domain": {
+              "family_id": "destroy:route"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "component_id": "soft-length",
+      "delta": 1,
+      "matched_owners": [
+        {
+          "repair_operator": "repair:route"
+        }
+      ]
+    }
+  ],
+  "no_owner_deltas": [],
+  "proposal": {
+    "identity": {
+      "step": {
+        "run_id": "run:objective-parity",
+        "outer_iteration": 2,
+        "execution": "ordinary",
+        "phase_instance_ordinal": null,
+        "trajectory_ordinal": null,
+        "step_decision_ordinal": 0
+      },
+      "proposal_ordinal": 1,
+      "repair_pool_rank": 1,
+      "candidate_id": "candidate:route",
+      "assignment_fingerprint": "assignment:route",
+      "neighborhood_candidate_id": "neighborhood:route"
+    },
+    "bindings": [
+      {
+        "role": "current",
+        "snapshot": {
+          "schema_version": 1,
+          "contract_digest": "d8a4acd3a63edbb4be499c3cf6efc2d2cf77952797a2420c4f1051a10c5af5e0",
+          "observations": [
+            {
+              "component_id": "diagnostic-bends",
+              "normalized_value": 7,
+              "subjects": [
+                {
+                  "kind_id": "diagram-node",
+                  "subject_id": "node:a"
+                }
+              ]
+            },
+            {
+              "component_id": "hard-overlap",
+              "normalized_value": 10,
+              "subjects": [
+                {
+                  "kind_id": "diagram-node",
+                  "subject_id": "node:a"
+                }
+              ]
+            },
+            {
+              "component_id": "soft-length",
+              "normalized_value": 3,
+              "subjects": [
+                {
+                  "kind_id": "diagram-node",
+                  "subject_id": "node:a"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "role": "candidate",
+        "snapshot": {
+          "schema_version": 1,
+          "contract_digest": "d8a4acd3a63edbb4be499c3cf6efc2d2cf77952797a2420c4f1051a10c5af5e0",
+          "observations": [
+            {
+              "component_id": "diagnostic-bends",
+              "normalized_value": 9,
+              "subjects": [
+                {
+                  "kind_id": "diagram-node",
+                  "subject_id": "node:a"
+                }
+              ]
+            },
+            {
+              "component_id": "hard-overlap",
+              "normalized_value": 6,
+              "subjects": [
+                {
+                  "kind_id": "diagram-node",
+                  "subject_id": "node:a"
+                }
+              ]
+            },
+            {
+              "component_id": "soft-length",
+              "normalized_value": 4,
+              "subjects": [
+                {
+                  "kind_id": "diagram-node",
+                  "subject_id": "node:a"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "role": "best_so_far",
+        "snapshot": {
+          "schema_version": 1,
+          "contract_digest": "d8a4acd3a63edbb4be499c3cf6efc2d2cf77952797a2420c4f1051a10c5af5e0",
+          "observations": [
+            {
+              "component_id": "diagnostic-bends",
+              "normalized_value": 5,
+              "subjects": [
+                {
+                  "kind_id": "diagram-node",
+                  "subject_id": "node:a"
+                }
+              ]
+            },
+            {
+              "component_id": "hard-overlap",
+              "normalized_value": 4,
+              "subjects": [
+                {
+                  "kind_id": "diagram-node",
+                  "subject_id": "node:a"
+                }
+              ]
+            },
+            {
+              "component_id": "soft-length",
+              "normalized_value": 2,
+              "subjects": [
+                {
+                  "kind_id": "diagram-node",
+                  "subject_id": "node:a"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "owned_deltas": [
+      {
+        "component_id": "hard-overlap",
+        "delta": -4,
+        "matched_owners": [
+          {
+            "canonical_action": "operator:route"
+          },
+          {
+            "destroy_family": {
+              "domain": {
+                "family_id": "destroy:route"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "component_id": "soft-length",
+        "delta": 1,
+        "matched_owners": [
+          {
+            "repair_operator": "repair:route"
+          }
+        ]
+      }
+    ]
+  },
+  "restore": {
+    "transition": {
+      "record_ordinal": 9,
+      "attempt_ordinal": 1,
+      "kind": "archive",
+      "authority": "live-current",
+      "before_visit": {
+        "run_id": "run:objective-parity",
+        "ordinal": 3
+      },
+      "source_visit": {
+        "run_id": "run:objective-parity",
+        "ordinal": 1
+      },
+      "compensates_attempt_ordinal": null,
+      "outcome": "restored",
+      "result_visit": {
+        "run_id": "run:objective-parity",
+        "ordinal": 4
+      }
+    },
+    "restored_binding": {
+      "role": "current",
+      "snapshot": {
+        "schema_version": 1,
+        "contract_digest": "d8a4acd3a63edbb4be499c3cf6efc2d2cf77952797a2420c4f1051a10c5af5e0",
+        "observations": [
+          {
+            "component_id": "diagnostic-bends",
+            "normalized_value": 9,
+            "subjects": [
+              {
+                "kind_id": "diagram-node",
+                "subject_id": "node:a"
+              }
+            ]
+          },
+          {
+            "component_id": "hard-overlap",
+            "normalized_value": 6,
+            "subjects": [
+              {
+                "kind_id": "diagram-node",
+                "subject_id": "node:a"
+              }
+            ]
+          },
+          {
+            "component_id": "soft-length",
+            "normalized_value": 4,
+            "subjects": [
+              {
+                "kind_id": "diagram-node",
+                "subject_id": "node:a"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "reward": {
+    "schema_version": 5,
+    "reward_class": "new-global-best",
+    "reward_points": {
+      "quality": 8,
+      "reliability": 3
+    },
+    "selected_proposal": {
+      "step": {
+        "run_id": "run:objective-parity",
+        "outer_iteration": 2,
+        "execution": "ordinary",
+        "phase_instance_ordinal": null,
+        "trajectory_ordinal": null,
+        "step_decision_ordinal": 0
+      },
+      "proposal_ordinal": 1,
+      "repair_pool_rank": 1,
+      "candidate_id": "candidate:route",
+      "assignment_fingerprint": "assignment:route",
+      "neighborhood_candidate_id": "neighborhood:route"
+    },
+    "owned_deltas": [
+      {
+        "component_id": "hard-overlap",
+        "delta": -4,
+        "matched_owners": [
+          {
+            "canonical_action": "operator:route"
+          },
+          {
+            "destroy_family": {
+              "domain": {
+                "family_id": "destroy:route"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "component_id": "soft-length",
+        "delta": 1,
+        "matched_owners": [
+          {
+            "repair_operator": "repair:route"
+          }
+        ]
+      }
+    ]
+  },
+  "ablation": [
+    {
+      "run_id": "run:objective-parity",
+      "proposal": {
+        "step": {
+          "run_id": "run:objective-parity",
+          "outer_iteration": 2,
+          "execution": "ordinary",
+          "phase_instance_ordinal": null,
+          "trajectory_ordinal": null,
+          "step_decision_ordinal": 0
+        },
+        "proposal_ordinal": 1,
+        "repair_pool_rank": 1,
+        "candidate_id": "candidate:route",
+        "assignment_fingerprint": "assignment:route",
+        "neighborhood_candidate_id": "neighborhood:route"
+      },
+      "component_id": "hard-overlap",
+      "delta": -4,
+      "matched_owners": [
+        {
+          "canonical_action": "operator:route"
+        },
+        {
+          "destroy_family": {
+            "domain": {
+              "family_id": "destroy:route"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "run:objective-parity",
+      "proposal": {
+        "step": {
+          "run_id": "run:objective-parity",
+          "outer_iteration": 2,
+          "execution": "ordinary",
+          "phase_instance_ordinal": null,
+          "trajectory_ordinal": null,
+          "step_decision_ordinal": 0
+        },
+        "proposal_ordinal": 1,
+        "repair_pool_rank": 1,
+        "candidate_id": "candidate:route",
+        "assignment_fingerprint": "assignment:route",
+        "neighborhood_candidate_id": "neighborhood:route"
+      },
+      "component_id": "soft-length",
+      "delta": 1,
+      "matched_owners": [
+        {
+          "repair_operator": "repair:route"
+        }
+      ]
+    }
+  ],
+  "errors": {
+    "stale_catalog": "UnsupportedSchemaVersion { expected: 1, actual: 2 }",
+    "changed_subjects": "SubjectSetMismatch { component_id: ObjectiveComponentId(\"diagnostic-bends\") }",
+    "overflow": "DeltaOverflow { component_id: ObjectiveComponentId(\"hard-overlap\") }",
+    "role_rebind": "InvalidObjectiveEvidence(Current,Candidate,BestSoFar required)"
+  }
+}

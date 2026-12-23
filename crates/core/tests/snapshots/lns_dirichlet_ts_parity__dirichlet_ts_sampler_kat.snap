@@ -1,0 +1,42 @@
+---
+source: crates/core/tests/lns_dirichlet_ts_parity.rs
+expression: rendered
+---
+{
+  "scheme": "dirichlet-ts/v1",
+  "gamma_alpha3": [
+    {
+      "sample_raw": "63760984072679623005",
+      "cache": "empty"
+    },
+    {
+      "sample_raw": "47985930453143603104",
+      "cache": "primed"
+    },
+    {
+      "sample_raw": "37778346976352612045",
+      "cache": "empty"
+    },
+    {
+      "sample_raw": "24009933164106945266",
+      "cache": "primed"
+    },
+    {
+      "sample_raw": "60921001122443430592",
+      "cache": "empty"
+    },
+    {
+      "sample_raw": "70211134024819697787",
+      "cache": "primed"
+    }
+  ],
+  "counters": {
+    "words_consumed": "14",
+    "polar_rejections": "1",
+    "gamma_rejections": "0",
+    "cache_primed": false
+  },
+  "selection": {
+    "selected_arm": "0"
+  }
+}

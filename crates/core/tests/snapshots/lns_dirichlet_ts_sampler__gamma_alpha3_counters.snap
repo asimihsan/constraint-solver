@@ -1,0 +1,10 @@
+---
+source: crates/core/tests/lns_dirichlet_ts_sampler.rs
+expression: "(sampler.words_consumed(), sampler.polar_rejections(),\nsampler.gamma_rejections(), sampler.cache_primed(),)"
+---
+(
+    14,
+    1,
+    0,
+    false,
+)

@@ -1,0 +1,114 @@
+---
+source: crates/core/tests/lns_decision_stream.rs
+expression: "snapshot_parity_support::pretty_json(&parity_fixture::canonical_application_callback_bytes())"
+---
+[
+  [
+    "lns-trial",
+    {
+      "outer_iteration": 0,
+      "execution": "ordinary",
+      "phase_instance_ordinal": null,
+      "trajectory_ordinal": null,
+      "step_decision_ordinal": 0,
+      "proposal_ordinal": 0,
+      "candidate_id": "candidate:unselected",
+      "assignment_fingerprint": "finite-domain|12:entity:focus=5;",
+      "repair_pool_rank": 0,
+      "neighborhood_candidate_id": "pool",
+      "producing_operator_visit": {
+        "run_id": "run:application-parity",
+        "parent": {
+          "kind": "neighborhood",
+          "step": {
+            "run_id": "run:application-parity",
+            "outer_iteration": 0,
+            "execution": "ordinary",
+            "phase_instance_ordinal": null,
+            "trajectory_ordinal": null,
+            "step_decision_ordinal": 0
+          },
+          "occurrence": {
+            "kind": "selected",
+            "selection_ordinal": 0,
+            "sweep_round": null,
+            "record_index": 0
+          }
+        },
+        "parent_visit_ordinal": 0
+      }
+    }
+  ],
+  [
+    "lns-trial",
+    {
+      "outer_iteration": 0,
+      "execution": "ordinary",
+      "phase_instance_ordinal": null,
+      "trajectory_ordinal": null,
+      "step_decision_ordinal": 0,
+      "proposal_ordinal": 1,
+      "candidate_id": "candidate:selected",
+      "assignment_fingerprint": "finite-domain|12:entity:focus=0;",
+      "repair_pool_rank": 1,
+      "neighborhood_candidate_id": "pool",
+      "producing_operator_visit": {
+        "run_id": "run:application-parity",
+        "parent": {
+          "kind": "neighborhood",
+          "step": {
+            "run_id": "run:application-parity",
+            "outer_iteration": 0,
+            "execution": "ordinary",
+            "phase_instance_ordinal": null,
+            "trajectory_ordinal": null,
+            "step_decision_ordinal": 0
+          },
+          "occurrence": {
+            "kind": "selected",
+            "selection_ordinal": 0,
+            "sweep_round": null,
+            "record_index": 0
+          }
+        },
+        "parent_visit_ordinal": 0
+      }
+    }
+  ],
+  [
+    "lns-selected",
+    {
+      "outer_iteration": 0,
+      "execution": "ordinary",
+      "phase_instance_ordinal": null,
+      "trajectory_ordinal": null,
+      "step_decision_ordinal": 0,
+      "proposal_ordinal": 1,
+      "candidate_id": "candidate:selected",
+      "assignment_fingerprint": "finite-domain|12:entity:focus=0;",
+      "repair_pool_rank": 1,
+      "neighborhood_candidate_id": "pool",
+      "producing_operator_visit": {
+        "run_id": "run:application-parity",
+        "parent": {
+          "kind": "neighborhood",
+          "step": {
+            "run_id": "run:application-parity",
+            "outer_iteration": 0,
+            "execution": "ordinary",
+            "phase_instance_ordinal": null,
+            "trajectory_ordinal": null,
+            "step_decision_ordinal": 0
+          },
+          "occurrence": {
+            "kind": "selected",
+            "selection_ordinal": 0,
+            "sweep_round": null,
+            "record_index": 0
+          }
+        },
+        "parent_visit_ordinal": 0
+      }
+    }
+  ]
+]

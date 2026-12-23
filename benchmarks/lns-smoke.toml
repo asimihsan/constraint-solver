@@ -1,0 +1,67 @@
+# Quick large-neighborhood search baseline.
+
+seed_set = [17, 29, 41]
+tier = "quick"
+
+[[cases]]
+id = "diagram-synthetic/shared-lane"
+family = "diagram-synthetic"
+fixture = "diagram-ablation-shared-lane"
+modes = ["exact-cp-only", "local-search-only", "cp-lns-one", "cp-lns-all", "cp-lns-fixed-destroy-size"]
+checker = "independent-cp-checker-and-domain-score"
+metrics = ["valid", "time-to-first-feasible", "time-to-best", "objective-over-time", "improvement-per-second", "repair-feasibility-rate", "neighborhood-hit-rate", "accepted-improvement-rate", "score-throughput", "move-throughput"]
+neighborhoods = ["shared-lane-conflict", "all-lanes", "fixed-destroy-size"]
+
+[[cases]]
+id = "diagram-synthetic/candidate-selection-repair"
+family = "diagram-synthetic"
+fixture = "diagram-ablation-label-repair"
+modes = ["cp-lns-one"]
+checker = "candidate-selection-assignment-checker-and-domain-score"
+metrics = ["valid", "objective-over-time", "repair-feasibility-rate", "neighborhood-hit-rate", "accepted-improvement-rate", "score-throughput"]
+neighborhoods = ["label-overlap", "placement-options"]
+
+[[cases]]
+id = "employee-scheduling/week"
+family = "scheduling"
+fixture = "employee-scheduling-week"
+modes = ["exact-cp-only", "local-search-only"]
+checker = "cp-assignment-checker-and-domain-score"
+metrics = ["valid", "time-to-first-feasible", "time-to-best", "objective-over-time", "improvement-per-second", "move-throughput"]
+neighborhoods = ["daily-assignment"]
+
+[[cases]]
+id = "network-allocation/circuit-allocation-candidate-paths"
+family = "network-allocation"
+fixture = "circuit_allocation_candidate_paths/tiny-profit-cost"
+modes = ["candidate-selection-exact", "cp-lns-one", "cp-lns-all"]
+checker = "network-allocation-checker"
+metrics = ["valid", "objective-over-time", "repair-feasibility-rate", "neighborhood-hit-rate", "accepted-improvement-rate"]
+neighborhoods = ["congested-edge", "rejected-demand-plus-nearby-accepted", "overlapping-candidate-paths"]
+
+[[cases]]
+id = "network-allocation/routing-wavelength-assignment"
+family = "network-allocation"
+fixture = "routing_wavelength_assignment/two-demands-two-wavelengths"
+modes = ["candidate-selection-exact", "cp-lns-one", "cp-lns-all"]
+checker = "network-allocation-checker"
+metrics = ["valid", "objective-over-time", "repair-feasibility-rate", "neighborhood-hit-rate", "accepted-improvement-rate"]
+neighborhoods = ["wavelength-contention", "congested-edge", "overlapping-candidate-paths"]
+
+[[cases]]
+id = "diagram-layout/label-placement"
+family = "diagram-layout"
+fixture = "label-placement/non-overlap"
+modes = ["candidate-selection-exact", "cp-lns-one", "cp-lns-all"]
+checker = "diagram-layout-checker"
+metrics = ["valid", "layout-quality", "objective-over-time", "repair-feasibility-rate", "neighborhood-hit-rate", "accepted-improvement-rate"]
+neighborhoods = ["overlapping-boxes", "labels", "pinned-elements"]
+
+[[cases]]
+id = "diagram-layout/orthogonal-routing"
+family = "diagram-layout"
+fixture = "orthogonal-routing/avoid-obstacle"
+modes = ["candidate-selection-exact", "cp-lns-one", "cp-lns-all"]
+checker = "diagram-layout-checker"
+metrics = ["valid", "layout-quality", "objective-over-time", "repair-feasibility-rate", "neighborhood-hit-rate", "accepted-improvement-rate"]
+neighborhoods = ["route-obstacles", "ports", "compound-or-swimlane-boundaries"]

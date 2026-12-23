@@ -1,0 +1,2106 @@
+---
+source: crates/core/tests/lns_decision_stream.rs
+expression: "snapshot_parity_support::pretty_json(&parity_fixture::canonical_lns_report_bytes())"
+---
+{
+  "schema_version": 19,
+  "fixture": "multi-repair",
+  "seed": 17,
+  "budget_iterations": 1,
+  "evidence_kind": "SyntheticFixture",
+  "seed_score": {
+    "score": {
+      "schema": {
+        "identity": {
+          "name": "constraint-solver:test-normalized-score",
+          "version": 1,
+          "levels": [
+            "hard",
+            "soft"
+          ]
+        }
+      },
+      "values": [
+        10,
+        0
+      ],
+      "terms": []
+    },
+    "status": "model_feasible"
+  },
+  "latest_accepted_score": {
+    "score": {
+      "schema": {
+        "identity": {
+          "name": "constraint-solver:test-normalized-score",
+          "version": 1,
+          "levels": [
+            "hard",
+            "soft"
+          ]
+        }
+      },
+      "values": [
+        0,
+        0
+      ],
+      "terms": []
+    },
+    "status": "model_feasible"
+  },
+  "returned_score": {
+    "score": {
+      "schema": {
+        "identity": {
+          "name": "constraint-solver:test-normalized-score",
+          "version": 1,
+          "levels": [
+            "hard",
+            "soft"
+          ]
+        }
+      },
+      "values": [
+        0,
+        0
+      ],
+      "terms": []
+    },
+    "status": "model_feasible"
+  },
+  "returned_state_origin": {
+    "origin": "proposal",
+    "occurrence": {
+      "outer_iteration": 0,
+      "execution": "ordinary",
+      "phase_instance_ordinal": null,
+      "trajectory_ordinal": null,
+      "step_decision_ordinal": 0,
+      "proposal_ordinal": 1
+    }
+  },
+  "best_score": {
+    "score": {
+      "schema": {
+        "identity": {
+          "name": "constraint-solver:test-normalized-score",
+          "version": 1,
+          "levels": [
+            "hard",
+            "soft"
+          ]
+        }
+      },
+      "values": [
+        0,
+        0
+      ],
+      "terms": []
+    },
+    "status": "model_feasible"
+  },
+  "best_origin": null,
+  "final_state": {
+    "policy": "last-accepted",
+    "snapshot_status": "not-requested",
+    "outcome": "latest-accepted"
+  },
+  "archive": {
+    "schema_version": 5,
+    "status": "enabled",
+    "capacity": 16,
+    "restart_after_non_improving_iterations": 4,
+    "insertion_policy": "best-score-then-diversity",
+    "selection_policy": "round-robin-elite",
+    "entries": [
+      {
+        "fingerprint": "focus:0",
+        "score": {
+          "score": {
+            "schema": {
+              "identity": {
+                "name": "constraint-solver:test-normalized-score",
+                "version": 1,
+                "levels": [
+                  "hard",
+                  "soft"
+                ]
+              }
+            },
+            "values": [
+              0,
+              0
+            ],
+            "terms": []
+          },
+          "status": "model_feasible"
+        },
+        "accepted_iteration": 0,
+        "originating_proposal": {
+          "outer_iteration": 0,
+          "execution": "ordinary",
+          "phase_instance_ordinal": null,
+          "trajectory_ordinal": null,
+          "step_decision_ordinal": 0,
+          "proposal_ordinal": 1,
+          "candidate_id": "candidate:selected",
+          "assignment_fingerprint": "finite-domain|12:entity:focus=0;",
+          "repair_pool_rank": 1,
+          "neighborhood_candidate_id": "pool",
+          "producing_operator_visit": {
+            "run_id": "run:parity",
+            "parent": {
+              "kind": "neighborhood",
+              "step": {
+                "run_id": "run:parity",
+                "outer_iteration": 0,
+                "execution": "ordinary",
+                "phase_instance_ordinal": null,
+                "trajectory_ordinal": null,
+                "step_decision_ordinal": 0
+              },
+              "occurrence": {
+                "kind": "selected",
+                "selection_ordinal": 0,
+                "sweep_round": null,
+                "record_index": 0
+              }
+            },
+            "parent_visit_ordinal": 0
+          }
+        },
+        "last_selected_iteration": null,
+        "source_selector": "multi-repair-selector",
+        "source_neighborhood": "pool",
+        "diversity_key": null
+      }
+    ]
+  },
+  "exploration_phases": [],
+  "accepted_count": 1,
+  "rejected_count": 0,
+  "outcome": "BestKnown",
+  "stop_reason": "IterationLimit",
+  "top_violations": [],
+  "iterations": [
+    {
+      "schema_version": 9,
+      "iteration": 0,
+      "neighborhood": {
+        "name": "pool",
+        "selector_id": "multi-repair-selector",
+        "free_entities": [
+          "entity:focus"
+        ],
+        "frozen_entities": [],
+        "dirty_regions": [],
+        "reason": "",
+        "source_labels": [],
+        "expansions": [],
+        "difficulty_decision": null,
+        "sampling_decision": null,
+        "operator_selection": null
+      },
+      "backend": "multi-repair-batch",
+      "backend_capabilities": {
+        "finite_domain_variables": true,
+        "candidate_selection_variables": false,
+        "hard_constraints": false,
+        "weighted_objective": false,
+        "candidate_tuple_costs": false,
+        "assumptions": false,
+        "unsat_cores": false,
+        "warm_starts": false,
+        "evidence": true,
+        "deterministic_limits": false
+      },
+      "pre_repair_score": {
+        "score": {
+          "schema": {
+            "identity": {
+              "name": "constraint-solver:test-normalized-score",
+              "version": 1,
+              "levels": [
+                "hard",
+                "soft"
+              ]
+            }
+          },
+          "values": [
+            10,
+            0
+          ],
+          "terms": []
+        },
+        "status": "model_feasible"
+      },
+      "repair_status": {
+        "Built": {
+          "scope": {
+            "free_entities": [
+              "entity:focus"
+            ],
+            "decision_entities": [
+              "entity:focus"
+            ],
+            "frozen_entities": [],
+            "has_frozen_assignment": false
+          },
+          "outcome": "Repaired"
+        }
+      },
+      "backend_evidence": [
+        {
+          "BackendDiagnostic": {
+            "label": "candidate:candidate:selected"
+          }
+        },
+        {
+          "RepairPoolAssignmentFingerprint": {
+            "candidate": "candidate:selected",
+            "fingerprint": "finite-domain|12:entity:focus=0;"
+          }
+        },
+        {
+          "RepairPoolCandidateRank": {
+            "candidate": "candidate:selected",
+            "rank": 1
+          }
+        },
+        {
+          "RepairPoolDeduplicatedCandidateCount": {
+            "count": 0
+          }
+        },
+        {
+          "RepairPoolEvaluatedCandidateCount": {
+            "count": 2
+          }
+        },
+        {
+          "RepairPoolRequestedCandidateCount": {
+            "count": 8
+          }
+        },
+        {
+          "RepairPoolReturnedCandidateCount": {
+            "count": 2
+          }
+        },
+        {
+          "RepairPoolStatus": {
+            "status": "exhausted"
+          }
+        }
+      ],
+      "failure_explanation": null,
+      "repair_score_estimate": {
+        "schema": {
+          "identity": {
+            "name": "constraint-solver:test-normalized-score",
+            "version": 1,
+            "levels": [
+              "hard",
+              "soft"
+            ]
+          }
+        },
+        "values": [
+          10,
+          0
+        ],
+        "terms": []
+      },
+      "post_apply_score": {
+        "score": {
+          "schema": {
+            "identity": {
+              "name": "constraint-solver:test-normalized-score",
+              "version": 1,
+              "levels": [
+                "hard",
+                "soft"
+              ]
+            }
+          },
+          "values": [
+            0,
+            0
+          ],
+          "terms": []
+        },
+        "status": "model_feasible"
+      },
+      "score_delta": {
+        "schema_version": 2,
+        "schema": {
+          "name": "constraint-solver:test-normalized-score",
+          "version": 1,
+          "levels": [
+            "hard",
+            "soft"
+          ]
+        },
+        "values": [
+          -10,
+          0
+        ]
+      },
+      "memory": null,
+      "accepted": true,
+      "acceptance": {
+        "schema_version": 1,
+        "policy": "greedy",
+        "parameters": "greedy",
+        "current": {
+          "score": {
+            "schema": {
+              "identity": {
+                "name": "constraint-solver:test-normalized-score",
+                "version": 1,
+                "levels": [
+                  "hard",
+                  "soft"
+                ]
+              }
+            },
+            "values": [
+              10,
+              0
+            ],
+            "terms": []
+          },
+          "status": "model_feasible"
+        },
+        "candidate": {
+          "score": {
+            "schema": {
+              "identity": {
+                "name": "constraint-solver:test-normalized-score",
+                "version": 1,
+                "levels": [
+                  "hard",
+                  "soft"
+                ]
+              }
+            },
+            "values": [
+              0,
+              0
+            ],
+            "terms": []
+          },
+          "status": "model_feasible"
+        },
+        "best": {
+          "score": {
+            "schema": {
+              "identity": {
+                "name": "constraint-solver:test-normalized-score",
+                "version": 1,
+                "levels": [
+                  "hard",
+                  "soft"
+                ]
+              }
+            },
+            "values": [
+              10,
+              0
+            ],
+            "terms": []
+          },
+          "status": "model_feasible"
+        },
+        "outcome": "AcceptedImprovement",
+        "reason": "improves-current"
+      },
+      "selected_candidate_id": "candidate:selected",
+      "representative_candidate_id": "candidate:selected",
+      "candidate_evaluations": [
+        {
+          "proposal_origin": {
+            "outer_iteration": 0,
+            "execution": "ordinary",
+            "phase_instance_ordinal": null,
+            "trajectory_ordinal": null,
+            "step_decision_ordinal": 0,
+            "proposal_ordinal": 0,
+            "candidate_id": "candidate:unselected",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=5;",
+            "repair_pool_rank": 0,
+            "neighborhood_candidate_id": "pool",
+            "producing_operator_visit": {
+              "run_id": "run:parity",
+              "parent": {
+                "kind": "neighborhood",
+                "step": {
+                  "run_id": "run:parity",
+                  "outer_iteration": 0,
+                  "execution": "ordinary",
+                  "phase_instance_ordinal": null,
+                  "trajectory_ordinal": null,
+                  "step_decision_ordinal": 0
+                },
+                "occurrence": {
+                  "kind": "selected",
+                  "selection_ordinal": 0,
+                  "sweep_round": null,
+                  "record_index": 0
+                }
+              },
+              "parent_visit_ordinal": 0
+            }
+          },
+          "candidate_id": "candidate:unselected",
+          "assignment_fingerprint": "finite-domain|12:entity:focus=5;",
+          "source": {
+            "label": "test-batch-source",
+            "fingerprint": null
+          },
+          "repair_pool_rank": 0,
+          "backend_evidence": [
+            {
+              "BackendDiagnostic": {
+                "label": "candidate:candidate:unselected"
+              }
+            },
+            {
+              "RepairPoolCandidateRank": {
+                "candidate": "candidate:unselected",
+                "rank": 0
+              }
+            },
+            {
+              "RepairPoolAssignmentFingerprint": {
+                "candidate": "candidate:unselected",
+                "fingerprint": "finite-domain|12:entity:focus=5;"
+              }
+            }
+          ],
+          "repair_score_estimate": {
+            "schema": {
+              "identity": {
+                "name": "constraint-solver:test-normalized-score",
+                "version": 1,
+                "levels": [
+                  "hard",
+                  "soft"
+                ]
+              }
+            },
+            "values": [
+              0,
+              0
+            ],
+            "terms": []
+          },
+          "ignored_assignment_count": 0,
+          "scoped_assignment_size": 1,
+          "fingerprint_status": {
+            "Missing": {
+              "candidate_present": false,
+              "current_present": false
+            }
+          },
+          "pre_fingerprint": null,
+          "evaluation": {
+            "evaluated": {
+              "post_fingerprint": null,
+              "post_apply_score": {
+                "score": {
+                  "schema": {
+                    "identity": {
+                      "name": "constraint-solver:test-normalized-score",
+                      "version": 1,
+                      "levels": [
+                        "hard",
+                        "soft"
+                      ]
+                    }
+                  },
+                  "values": [
+                    5,
+                    0
+                  ],
+                  "terms": []
+                },
+                "status": "model_feasible"
+              },
+              "score_delta": {
+                "schema_version": 2,
+                "schema": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                },
+                "values": [
+                  -5,
+                  0
+                ]
+              },
+              "memory": null,
+              "acceptance": {
+                "schema_version": 1,
+                "policy": "greedy",
+                "parameters": "greedy",
+                "current": {
+                  "score": {
+                    "schema": {
+                      "identity": {
+                        "name": "constraint-solver:test-normalized-score",
+                        "version": 1,
+                        "levels": [
+                          "hard",
+                          "soft"
+                        ]
+                      }
+                    },
+                    "values": [
+                      10,
+                      0
+                    ],
+                    "terms": []
+                  },
+                  "status": "model_feasible"
+                },
+                "candidate": {
+                  "score": {
+                    "schema": {
+                      "identity": {
+                        "name": "constraint-solver:test-normalized-score",
+                        "version": 1,
+                        "levels": [
+                          "hard",
+                          "soft"
+                        ]
+                      }
+                    },
+                    "values": [
+                      5,
+                      0
+                    ],
+                    "terms": []
+                  },
+                  "status": "model_feasible"
+                },
+                "best": {
+                  "score": {
+                    "schema": {
+                      "identity": {
+                        "name": "constraint-solver:test-normalized-score",
+                        "version": 1,
+                        "levels": [
+                          "hard",
+                          "soft"
+                        ]
+                      }
+                    },
+                    "values": [
+                      10,
+                      0
+                    ],
+                    "terms": []
+                  },
+                  "status": "model_feasible"
+                },
+                "outcome": "AcceptedImprovement",
+                "reason": "improves-current"
+              },
+              "outcome": "viable",
+              "selected": false
+            }
+          }
+        },
+        {
+          "proposal_origin": {
+            "outer_iteration": 0,
+            "execution": "ordinary",
+            "phase_instance_ordinal": null,
+            "trajectory_ordinal": null,
+            "step_decision_ordinal": 0,
+            "proposal_ordinal": 1,
+            "candidate_id": "candidate:selected",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=0;",
+            "repair_pool_rank": 1,
+            "neighborhood_candidate_id": "pool",
+            "producing_operator_visit": {
+              "run_id": "run:parity",
+              "parent": {
+                "kind": "neighborhood",
+                "step": {
+                  "run_id": "run:parity",
+                  "outer_iteration": 0,
+                  "execution": "ordinary",
+                  "phase_instance_ordinal": null,
+                  "trajectory_ordinal": null,
+                  "step_decision_ordinal": 0
+                },
+                "occurrence": {
+                  "kind": "selected",
+                  "selection_ordinal": 0,
+                  "sweep_round": null,
+                  "record_index": 0
+                }
+              },
+              "parent_visit_ordinal": 0
+            }
+          },
+          "candidate_id": "candidate:selected",
+          "assignment_fingerprint": "finite-domain|12:entity:focus=0;",
+          "source": {
+            "label": "test-batch-source",
+            "fingerprint": null
+          },
+          "repair_pool_rank": 1,
+          "backend_evidence": [
+            {
+              "BackendDiagnostic": {
+                "label": "candidate:candidate:selected"
+              }
+            },
+            {
+              "RepairPoolCandidateRank": {
+                "candidate": "candidate:selected",
+                "rank": 1
+              }
+            },
+            {
+              "RepairPoolAssignmentFingerprint": {
+                "candidate": "candidate:selected",
+                "fingerprint": "finite-domain|12:entity:focus=0;"
+              }
+            }
+          ],
+          "repair_score_estimate": {
+            "schema": {
+              "identity": {
+                "name": "constraint-solver:test-normalized-score",
+                "version": 1,
+                "levels": [
+                  "hard",
+                  "soft"
+                ]
+              }
+            },
+            "values": [
+              10,
+              0
+            ],
+            "terms": []
+          },
+          "ignored_assignment_count": 0,
+          "scoped_assignment_size": 1,
+          "fingerprint_status": {
+            "Missing": {
+              "candidate_present": false,
+              "current_present": false
+            }
+          },
+          "pre_fingerprint": null,
+          "evaluation": {
+            "evaluated": {
+              "post_fingerprint": null,
+              "post_apply_score": {
+                "score": {
+                  "schema": {
+                    "identity": {
+                      "name": "constraint-solver:test-normalized-score",
+                      "version": 1,
+                      "levels": [
+                        "hard",
+                        "soft"
+                      ]
+                    }
+                  },
+                  "values": [
+                    0,
+                    0
+                  ],
+                  "terms": []
+                },
+                "status": "model_feasible"
+              },
+              "score_delta": {
+                "schema_version": 2,
+                "schema": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                },
+                "values": [
+                  -10,
+                  0
+                ]
+              },
+              "memory": null,
+              "acceptance": {
+                "schema_version": 1,
+                "policy": "greedy",
+                "parameters": "greedy",
+                "current": {
+                  "score": {
+                    "schema": {
+                      "identity": {
+                        "name": "constraint-solver:test-normalized-score",
+                        "version": 1,
+                        "levels": [
+                          "hard",
+                          "soft"
+                        ]
+                      }
+                    },
+                    "values": [
+                      10,
+                      0
+                    ],
+                    "terms": []
+                  },
+                  "status": "model_feasible"
+                },
+                "candidate": {
+                  "score": {
+                    "schema": {
+                      "identity": {
+                        "name": "constraint-solver:test-normalized-score",
+                        "version": 1,
+                        "levels": [
+                          "hard",
+                          "soft"
+                        ]
+                      }
+                    },
+                    "values": [
+                      0,
+                      0
+                    ],
+                    "terms": []
+                  },
+                  "status": "model_feasible"
+                },
+                "best": {
+                  "score": {
+                    "schema": {
+                      "identity": {
+                        "name": "constraint-solver:test-normalized-score",
+                        "version": 1,
+                        "levels": [
+                          "hard",
+                          "soft"
+                        ]
+                      }
+                    },
+                    "values": [
+                      10,
+                      0
+                    ],
+                    "terms": []
+                  },
+                  "status": "model_feasible"
+                },
+                "outcome": "AcceptedImprovement",
+                "reason": "improves-current"
+              },
+              "outcome": "viable",
+              "selected": true
+            }
+          }
+        }
+      ],
+      "best_promotion_origin": {
+        "outer_iteration": 0,
+        "execution": "ordinary",
+        "phase_instance_ordinal": null,
+        "trajectory_ordinal": null,
+        "step_decision_ordinal": 0,
+        "proposal_ordinal": 1,
+        "candidate_id": "candidate:selected",
+        "assignment_fingerprint": "finite-domain|12:entity:focus=0;",
+        "repair_pool_rank": 1,
+        "neighborhood_candidate_id": "pool",
+        "producing_operator_visit": {
+          "run_id": "run:parity",
+          "parent": {
+            "kind": "neighborhood",
+            "step": {
+              "run_id": "run:parity",
+              "outer_iteration": 0,
+              "execution": "ordinary",
+              "phase_instance_ordinal": null,
+              "trajectory_ordinal": null,
+              "step_decision_ordinal": 0
+            },
+            "occurrence": {
+              "kind": "selected",
+              "selection_ordinal": 0,
+              "sweep_round": null,
+              "record_index": 0
+            }
+          },
+          "parent_visit_ordinal": 0
+        }
+      },
+      "best_improved": true,
+      "archive_events": [
+        {
+          "iteration": 0,
+          "kind": "inserted",
+          "fingerprint": "focus:0",
+          "source_accepted_iteration": 0,
+          "entry_originating_proposal": {
+            "outer_iteration": 0,
+            "execution": "ordinary",
+            "phase_instance_ordinal": null,
+            "trajectory_ordinal": null,
+            "step_decision_ordinal": 0,
+            "proposal_ordinal": 1,
+            "candidate_id": "candidate:selected",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=0;",
+            "repair_pool_rank": 1,
+            "neighborhood_candidate_id": "pool",
+            "producing_operator_visit": {
+              "run_id": "run:parity",
+              "parent": {
+                "kind": "neighborhood",
+                "step": {
+                  "run_id": "run:parity",
+                  "outer_iteration": 0,
+                  "execution": "ordinary",
+                  "phase_instance_ordinal": null,
+                  "trajectory_ordinal": null,
+                  "step_decision_ordinal": 0
+                },
+                "occurrence": {
+                  "kind": "selected",
+                  "selection_ordinal": 0,
+                  "sweep_round": null,
+                  "record_index": 0
+                }
+              },
+              "parent_visit_ordinal": 0
+            }
+          },
+          "causing_proposal": {
+            "outer_iteration": 0,
+            "execution": "ordinary",
+            "phase_instance_ordinal": null,
+            "trajectory_ordinal": null,
+            "step_decision_ordinal": 0,
+            "proposal_ordinal": 1,
+            "candidate_id": "candidate:selected",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=0;",
+            "repair_pool_rank": 1,
+            "neighborhood_candidate_id": "pool",
+            "producing_operator_visit": {
+              "run_id": "run:parity",
+              "parent": {
+                "kind": "neighborhood",
+                "step": {
+                  "run_id": "run:parity",
+                  "outer_iteration": 0,
+                  "execution": "ordinary",
+                  "phase_instance_ordinal": null,
+                  "trajectory_ordinal": null,
+                  "step_decision_ordinal": 0
+                },
+                "occurrence": {
+                  "kind": "selected",
+                  "selection_ordinal": 0,
+                  "sweep_round": null,
+                  "record_index": 0
+                }
+              },
+              "parent_visit_ordinal": 0
+            }
+          },
+          "score": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                0,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "archive_size": 1,
+          "capacity": 16,
+          "retention": "score-only-fallback",
+          "selection_reason": null,
+          "restore_outcome": null
+        }
+      ],
+      "best_score": {
+        "score": {
+          "schema": {
+            "identity": {
+              "name": "constraint-solver:test-normalized-score",
+              "version": 1,
+              "levels": [
+                "hard",
+                "soft"
+              ]
+            }
+          },
+          "values": [
+            0,
+            0
+          ],
+          "terms": []
+        },
+        "status": "model_feasible"
+      }
+    }
+  ],
+  "decision_stream": {
+    "schema_version": 20,
+    "run_id": "run:parity",
+    "effective_config_id": "config:parity",
+    "evidence_policy": {
+      "kind": "SyntheticFixture",
+      "max_final_violations": 5,
+      "max_referenced_payload_bytes_per_visit": 65536,
+      "max_referenced_subjects_per_visit": 256
+    },
+    "events": [
+      {
+        "event": "search-run-started-transition",
+        "record": {
+          "record_ordinal": 0,
+          "visit": {
+            "run_id": "run:parity",
+            "ordinal": 0
+          },
+          "initial_score": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                10,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "initial_fingerprint": "focus:10"
+        }
+      },
+      {
+        "event": "step-decision",
+        "record": {
+          "record_ordinal": 1,
+          "identity": {
+            "run_id": "run:parity",
+            "outer_iteration": 0,
+            "execution": "ordinary",
+            "phase_instance_ordinal": null,
+            "trajectory_ordinal": null,
+            "step_decision_ordinal": 0
+          },
+          "neighborhood": {
+            "name": "pool",
+            "selector_id": "multi-repair-selector",
+            "free_entities": [
+              "entity:focus"
+            ],
+            "frozen_entities": [],
+            "dirty_regions": [],
+            "reason": "",
+            "source_labels": [],
+            "expansions": [],
+            "difficulty_decision": null,
+            "sampling_decision": null,
+            "operator_selection": null
+          },
+          "outcome": "proposals-evaluated"
+        }
+      },
+      {
+        "event": "operator-visit",
+        "record": {
+          "record_ordinal": 2,
+          "schema_version": 4,
+          "id": {
+            "run_id": "run:parity",
+            "parent": {
+              "kind": "neighborhood",
+              "step": {
+                "run_id": "run:parity",
+                "outer_iteration": 0,
+                "execution": "ordinary",
+                "phase_instance_ordinal": null,
+                "trajectory_ordinal": null,
+                "step_decision_ordinal": 0
+              },
+              "occurrence": {
+                "kind": "selected",
+                "selection_ordinal": 0,
+                "sweep_round": null,
+                "record_index": 0
+              }
+            },
+            "parent_visit_ordinal": 0
+          },
+          "role": "neighborhood-repair",
+          "parent": {
+            "kind": "neighborhood",
+            "step": {
+              "run_id": "run:parity",
+              "outer_iteration": 0,
+              "execution": "ordinary",
+              "phase_instance_ordinal": null,
+              "trajectory_ordinal": null,
+              "step_decision_ordinal": 0
+            },
+            "occurrence": {
+              "kind": "selected",
+              "selection_ordinal": 0,
+              "sweep_round": null,
+              "record_index": 0
+            },
+            "selection_record": {
+              "operator_id": "operator:pool",
+              "eligibility": "eligible",
+              "static_weight": 1,
+              "current_weight": 1,
+              "probability_per_mille": 1000,
+              "segment": {
+                "index": 0,
+                "event_count": 0,
+                "quality_reward_sum": 0,
+                "reliability_reward_sum": 0
+              },
+              "latest_reaction": null,
+              "ucb": null,
+              "selected": true
+            },
+            "action": {
+              "operator_id": "operator:pool",
+              "destroy": {
+                "selector": {
+                  "selector_id": "multi-repair-selector"
+                }
+              },
+              "repair_operator_id": "repair:default",
+              "repair_config_id": "repair-config:default",
+              "size_bucket": null,
+              "destroy_severity": null,
+              "repair_mode": null,
+              "repair_budget": null,
+              "repair_pool": null
+            },
+            "source_visit": {
+              "run_id": "run:parity",
+              "ordinal": 0
+            }
+          },
+          "outcome": {
+            "kind": "candidates-realized",
+            "proposal_count": 2
+          },
+          "domain_evidence": []
+        }
+      },
+      {
+        "event": "trial-rollback-transition",
+        "record": {
+          "record_ordinal": 3,
+          "proposal": {
+            "step": {
+              "run_id": "run:parity",
+              "outer_iteration": 0,
+              "execution": "ordinary",
+              "phase_instance_ordinal": null,
+              "trajectory_ordinal": null,
+              "step_decision_ordinal": 0
+            },
+            "proposal_ordinal": 0,
+            "repair_pool_rank": 0,
+            "candidate_id": "candidate:unselected",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=5;",
+            "neighborhood_candidate_id": "pool",
+            "producing_operator_visit": {
+              "run_id": "run:parity",
+              "parent": {
+                "kind": "neighborhood",
+                "step": {
+                  "run_id": "run:parity",
+                  "outer_iteration": 0,
+                  "execution": "ordinary",
+                  "phase_instance_ordinal": null,
+                  "trajectory_ordinal": null,
+                  "step_decision_ordinal": 0
+                },
+                "occurrence": {
+                  "kind": "selected",
+                  "selection_ordinal": 0,
+                  "sweep_round": null,
+                  "record_index": 0
+                }
+              },
+              "parent_visit_ordinal": 0
+            }
+          },
+          "source_visit": {
+            "run_id": "run:parity",
+            "ordinal": 0
+          }
+        }
+      },
+      {
+        "event": "proposal-decision",
+        "record": {
+          "record_ordinal": 4,
+          "source_visit": {
+            "run_id": "run:parity",
+            "ordinal": 0
+          },
+          "identity": {
+            "step": {
+              "run_id": "run:parity",
+              "outer_iteration": 0,
+              "execution": "ordinary",
+              "phase_instance_ordinal": null,
+              "trajectory_ordinal": null,
+              "step_decision_ordinal": 0
+            },
+            "proposal_ordinal": 0,
+            "repair_pool_rank": 0,
+            "candidate_id": "candidate:unselected",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=5;",
+            "neighborhood_candidate_id": "pool",
+            "producing_operator_visit": {
+              "run_id": "run:parity",
+              "parent": {
+                "kind": "neighborhood",
+                "step": {
+                  "run_id": "run:parity",
+                  "outer_iteration": 0,
+                  "execution": "ordinary",
+                  "phase_instance_ordinal": null,
+                  "trajectory_ordinal": null,
+                  "step_decision_ordinal": 0
+                },
+                "occurrence": {
+                  "kind": "selected",
+                  "selection_ordinal": 0,
+                  "sweep_round": null,
+                  "record_index": 0
+                }
+              },
+              "parent_visit_ordinal": 0
+            }
+          },
+          "effective_config_id": "config:parity",
+          "operator_action": {
+            "operator_id": "operator:pool",
+            "destroy": {
+              "selector": {
+                "selector_id": "multi-repair-selector"
+              }
+            },
+            "repair_operator_id": "repair:default",
+            "repair_config_id": "repair-config:default",
+            "size_bucket": null,
+            "destroy_severity": null,
+            "repair_mode": null,
+            "repair_budget": null,
+            "repair_pool": null
+          },
+          "pre_fingerprint": null,
+          "current_score": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                10,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "best_so_far_before_decision": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                10,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "evaluation": {
+            "evaluated": {
+              "post_fingerprint": null,
+              "candidate_score": {
+                "score": {
+                  "schema": {
+                    "identity": {
+                      "name": "constraint-solver:test-normalized-score",
+                      "version": 1,
+                      "levels": [
+                        "hard",
+                        "soft"
+                      ]
+                    }
+                  },
+                  "values": [
+                    5,
+                    0
+                  ],
+                  "terms": []
+                },
+                "status": "model_feasible"
+              },
+              "memory": null,
+              "acceptance": {
+                "schema_version": 1,
+                "policy": "greedy",
+                "parameters": "greedy",
+                "current": {
+                  "score": {
+                    "schema": {
+                      "identity": {
+                        "name": "constraint-solver:test-normalized-score",
+                        "version": 1,
+                        "levels": [
+                          "hard",
+                          "soft"
+                        ]
+                      }
+                    },
+                    "values": [
+                      10,
+                      0
+                    ],
+                    "terms": []
+                  },
+                  "status": "model_feasible"
+                },
+                "candidate": {
+                  "score": {
+                    "schema": {
+                      "identity": {
+                        "name": "constraint-solver:test-normalized-score",
+                        "version": 1,
+                        "levels": [
+                          "hard",
+                          "soft"
+                        ]
+                      }
+                    },
+                    "values": [
+                      5,
+                      0
+                    ],
+                    "terms": []
+                  },
+                  "status": "model_feasible"
+                },
+                "best": {
+                  "score": {
+                    "schema": {
+                      "identity": {
+                        "name": "constraint-solver:test-normalized-score",
+                        "version": 1,
+                        "levels": [
+                          "hard",
+                          "soft"
+                        ]
+                      }
+                    },
+                    "values": [
+                      10,
+                      0
+                    ],
+                    "terms": []
+                  },
+                  "status": "model_feasible"
+                },
+                "outcome": "AcceptedImprovement",
+                "reason": "improves-current"
+              }
+            }
+          },
+          "accepted_set_member": true,
+          "selected": false,
+          "disposition": "accepted-unselected"
+        }
+      },
+      {
+        "event": "trial-rollback-transition",
+        "record": {
+          "record_ordinal": 5,
+          "proposal": {
+            "step": {
+              "run_id": "run:parity",
+              "outer_iteration": 0,
+              "execution": "ordinary",
+              "phase_instance_ordinal": null,
+              "trajectory_ordinal": null,
+              "step_decision_ordinal": 0
+            },
+            "proposal_ordinal": 1,
+            "repair_pool_rank": 1,
+            "candidate_id": "candidate:selected",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=0;",
+            "neighborhood_candidate_id": "pool",
+            "producing_operator_visit": {
+              "run_id": "run:parity",
+              "parent": {
+                "kind": "neighborhood",
+                "step": {
+                  "run_id": "run:parity",
+                  "outer_iteration": 0,
+                  "execution": "ordinary",
+                  "phase_instance_ordinal": null,
+                  "trajectory_ordinal": null,
+                  "step_decision_ordinal": 0
+                },
+                "occurrence": {
+                  "kind": "selected",
+                  "selection_ordinal": 0,
+                  "sweep_round": null,
+                  "record_index": 0
+                }
+              },
+              "parent_visit_ordinal": 0
+            }
+          },
+          "source_visit": {
+            "run_id": "run:parity",
+            "ordinal": 0
+          }
+        }
+      },
+      {
+        "event": "proposal-decision",
+        "record": {
+          "record_ordinal": 6,
+          "source_visit": {
+            "run_id": "run:parity",
+            "ordinal": 0
+          },
+          "identity": {
+            "step": {
+              "run_id": "run:parity",
+              "outer_iteration": 0,
+              "execution": "ordinary",
+              "phase_instance_ordinal": null,
+              "trajectory_ordinal": null,
+              "step_decision_ordinal": 0
+            },
+            "proposal_ordinal": 1,
+            "repair_pool_rank": 1,
+            "candidate_id": "candidate:selected",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=0;",
+            "neighborhood_candidate_id": "pool",
+            "producing_operator_visit": {
+              "run_id": "run:parity",
+              "parent": {
+                "kind": "neighborhood",
+                "step": {
+                  "run_id": "run:parity",
+                  "outer_iteration": 0,
+                  "execution": "ordinary",
+                  "phase_instance_ordinal": null,
+                  "trajectory_ordinal": null,
+                  "step_decision_ordinal": 0
+                },
+                "occurrence": {
+                  "kind": "selected",
+                  "selection_ordinal": 0,
+                  "sweep_round": null,
+                  "record_index": 0
+                }
+              },
+              "parent_visit_ordinal": 0
+            }
+          },
+          "effective_config_id": "config:parity",
+          "operator_action": {
+            "operator_id": "operator:pool",
+            "destroy": {
+              "selector": {
+                "selector_id": "multi-repair-selector"
+              }
+            },
+            "repair_operator_id": "repair:default",
+            "repair_config_id": "repair-config:default",
+            "size_bucket": null,
+            "destroy_severity": null,
+            "repair_mode": null,
+            "repair_budget": null,
+            "repair_pool": null
+          },
+          "pre_fingerprint": null,
+          "current_score": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                10,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "best_so_far_before_decision": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                10,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "evaluation": {
+            "evaluated": {
+              "post_fingerprint": null,
+              "candidate_score": {
+                "score": {
+                  "schema": {
+                    "identity": {
+                      "name": "constraint-solver:test-normalized-score",
+                      "version": 1,
+                      "levels": [
+                        "hard",
+                        "soft"
+                      ]
+                    }
+                  },
+                  "values": [
+                    0,
+                    0
+                  ],
+                  "terms": []
+                },
+                "status": "model_feasible"
+              },
+              "memory": null,
+              "acceptance": {
+                "schema_version": 1,
+                "policy": "greedy",
+                "parameters": "greedy",
+                "current": {
+                  "score": {
+                    "schema": {
+                      "identity": {
+                        "name": "constraint-solver:test-normalized-score",
+                        "version": 1,
+                        "levels": [
+                          "hard",
+                          "soft"
+                        ]
+                      }
+                    },
+                    "values": [
+                      10,
+                      0
+                    ],
+                    "terms": []
+                  },
+                  "status": "model_feasible"
+                },
+                "candidate": {
+                  "score": {
+                    "schema": {
+                      "identity": {
+                        "name": "constraint-solver:test-normalized-score",
+                        "version": 1,
+                        "levels": [
+                          "hard",
+                          "soft"
+                        ]
+                      }
+                    },
+                    "values": [
+                      0,
+                      0
+                    ],
+                    "terms": []
+                  },
+                  "status": "model_feasible"
+                },
+                "best": {
+                  "score": {
+                    "schema": {
+                      "identity": {
+                        "name": "constraint-solver:test-normalized-score",
+                        "version": 1,
+                        "levels": [
+                          "hard",
+                          "soft"
+                        ]
+                      }
+                    },
+                    "values": [
+                      10,
+                      0
+                    ],
+                    "terms": []
+                  },
+                  "status": "model_feasible"
+                },
+                "outcome": "AcceptedImprovement",
+                "reason": "improves-current"
+              }
+            }
+          },
+          "accepted_set_member": true,
+          "selected": true,
+          "disposition": "selected-applied"
+        }
+      },
+      {
+        "event": "applied-state-transition",
+        "record": {
+          "record_ordinal": 7,
+          "before_visit": {
+            "run_id": "run:parity",
+            "ordinal": 0
+          },
+          "result_visit": {
+            "run_id": "run:parity",
+            "ordinal": 1
+          },
+          "step": {
+            "run_id": "run:parity",
+            "outer_iteration": 0,
+            "execution": "ordinary",
+            "phase_instance_ordinal": null,
+            "trajectory_ordinal": null,
+            "step_decision_ordinal": 0
+          },
+          "selected_proposal": {
+            "step": {
+              "run_id": "run:parity",
+              "outer_iteration": 0,
+              "execution": "ordinary",
+              "phase_instance_ordinal": null,
+              "trajectory_ordinal": null,
+              "step_decision_ordinal": 0
+            },
+            "proposal_ordinal": 1,
+            "repair_pool_rank": 1,
+            "candidate_id": "candidate:selected",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=0;",
+            "neighborhood_candidate_id": "pool",
+            "producing_operator_visit": {
+              "run_id": "run:parity",
+              "parent": {
+                "kind": "neighborhood",
+                "step": {
+                  "run_id": "run:parity",
+                  "outer_iteration": 0,
+                  "execution": "ordinary",
+                  "phase_instance_ordinal": null,
+                  "trajectory_ordinal": null,
+                  "step_decision_ordinal": 0
+                },
+                "occurrence": {
+                  "kind": "selected",
+                  "selection_ordinal": 0,
+                  "sweep_round": null,
+                  "record_index": 0
+                }
+              },
+              "parent_visit_ordinal": 0
+            }
+          },
+          "accepted_proposals": [
+            {
+              "step": {
+                "run_id": "run:parity",
+                "outer_iteration": 0,
+                "execution": "ordinary",
+                "phase_instance_ordinal": null,
+                "trajectory_ordinal": null,
+                "step_decision_ordinal": 0
+              },
+              "proposal_ordinal": 0,
+              "repair_pool_rank": 0,
+              "candidate_id": "candidate:unselected",
+              "assignment_fingerprint": "finite-domain|12:entity:focus=5;",
+              "neighborhood_candidate_id": "pool",
+              "producing_operator_visit": {
+                "run_id": "run:parity",
+                "parent": {
+                  "kind": "neighborhood",
+                  "step": {
+                    "run_id": "run:parity",
+                    "outer_iteration": 0,
+                    "execution": "ordinary",
+                    "phase_instance_ordinal": null,
+                    "trajectory_ordinal": null,
+                    "step_decision_ordinal": 0
+                  },
+                  "occurrence": {
+                    "kind": "selected",
+                    "selection_ordinal": 0,
+                    "sweep_round": null,
+                    "record_index": 0
+                  }
+                },
+                "parent_visit_ordinal": 0
+              }
+            },
+            {
+              "step": {
+                "run_id": "run:parity",
+                "outer_iteration": 0,
+                "execution": "ordinary",
+                "phase_instance_ordinal": null,
+                "trajectory_ordinal": null,
+                "step_decision_ordinal": 0
+              },
+              "proposal_ordinal": 1,
+              "repair_pool_rank": 1,
+              "candidate_id": "candidate:selected",
+              "assignment_fingerprint": "finite-domain|12:entity:focus=0;",
+              "neighborhood_candidate_id": "pool",
+              "producing_operator_visit": {
+                "run_id": "run:parity",
+                "parent": {
+                  "kind": "neighborhood",
+                  "step": {
+                    "run_id": "run:parity",
+                    "outer_iteration": 0,
+                    "execution": "ordinary",
+                    "phase_instance_ordinal": null,
+                    "trajectory_ordinal": null,
+                    "step_decision_ordinal": 0
+                  },
+                  "occurrence": {
+                    "kind": "selected",
+                    "selection_ordinal": 0,
+                    "sweep_round": null,
+                    "record_index": 0
+                  }
+                },
+                "parent_visit_ordinal": 0
+              }
+            }
+          ],
+          "selection_reason": "best-accepted-repair-pool-rank",
+          "from_fingerprint": null,
+          "to_fingerprint": null,
+          "current_score_before": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                10,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "current_score_after": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                0,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "applied_trajectory_length": 1,
+          "disposition": "live-committed"
+        }
+      },
+      {
+        "event": "best-promotion",
+        "record": {
+          "record_ordinal": 8,
+          "causing_visit": {
+            "run_id": "run:parity",
+            "ordinal": 1
+          },
+          "step": {
+            "run_id": "run:parity",
+            "outer_iteration": 0,
+            "execution": "ordinary",
+            "phase_instance_ordinal": null,
+            "trajectory_ordinal": null,
+            "step_decision_ordinal": 0
+          },
+          "causing_proposal": {
+            "step": {
+              "run_id": "run:parity",
+              "outer_iteration": 0,
+              "execution": "ordinary",
+              "phase_instance_ordinal": null,
+              "trajectory_ordinal": null,
+              "step_decision_ordinal": 0
+            },
+            "proposal_ordinal": 1,
+            "repair_pool_rank": 1,
+            "candidate_id": "candidate:selected",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=0;",
+            "neighborhood_candidate_id": "pool",
+            "producing_operator_visit": {
+              "run_id": "run:parity",
+              "parent": {
+                "kind": "neighborhood",
+                "step": {
+                  "run_id": "run:parity",
+                  "outer_iteration": 0,
+                  "execution": "ordinary",
+                  "phase_instance_ordinal": null,
+                  "trajectory_ordinal": null,
+                  "step_decision_ordinal": 0
+                },
+                "occurrence": {
+                  "kind": "selected",
+                  "selection_ordinal": 0,
+                  "sweep_round": null,
+                  "record_index": 0
+                }
+              },
+              "parent_visit_ordinal": 0
+            }
+          },
+          "previous_best": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                10,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "promoted_best": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                0,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          }
+        }
+      },
+      {
+        "event": "archive-action",
+        "record": {
+          "record_ordinal": 9,
+          "origin_visit": {
+            "run_id": "run:parity",
+            "ordinal": 1
+          },
+          "action": {
+            "iteration": 0,
+            "kind": "inserted",
+            "fingerprint": "focus:0",
+            "source_accepted_iteration": 0,
+            "entry_originating_proposal": {
+              "outer_iteration": 0,
+              "execution": "ordinary",
+              "phase_instance_ordinal": null,
+              "trajectory_ordinal": null,
+              "step_decision_ordinal": 0,
+              "proposal_ordinal": 1,
+              "candidate_id": "candidate:selected",
+              "assignment_fingerprint": "finite-domain|12:entity:focus=0;",
+              "repair_pool_rank": 1,
+              "neighborhood_candidate_id": "pool",
+              "producing_operator_visit": {
+                "run_id": "run:parity",
+                "parent": {
+                  "kind": "neighborhood",
+                  "step": {
+                    "run_id": "run:parity",
+                    "outer_iteration": 0,
+                    "execution": "ordinary",
+                    "phase_instance_ordinal": null,
+                    "trajectory_ordinal": null,
+                    "step_decision_ordinal": 0
+                  },
+                  "occurrence": {
+                    "kind": "selected",
+                    "selection_ordinal": 0,
+                    "sweep_round": null,
+                    "record_index": 0
+                  }
+                },
+                "parent_visit_ordinal": 0
+              }
+            },
+            "causing_proposal": {
+              "outer_iteration": 0,
+              "execution": "ordinary",
+              "phase_instance_ordinal": null,
+              "trajectory_ordinal": null,
+              "step_decision_ordinal": 0,
+              "proposal_ordinal": 1,
+              "candidate_id": "candidate:selected",
+              "assignment_fingerprint": "finite-domain|12:entity:focus=0;",
+              "repair_pool_rank": 1,
+              "neighborhood_candidate_id": "pool",
+              "producing_operator_visit": {
+                "run_id": "run:parity",
+                "parent": {
+                  "kind": "neighborhood",
+                  "step": {
+                    "run_id": "run:parity",
+                    "outer_iteration": 0,
+                    "execution": "ordinary",
+                    "phase_instance_ordinal": null,
+                    "trajectory_ordinal": null,
+                    "step_decision_ordinal": 0
+                  },
+                  "occurrence": {
+                    "kind": "selected",
+                    "selection_ordinal": 0,
+                    "sweep_round": null,
+                    "record_index": 0
+                  }
+                },
+                "parent_visit_ordinal": 0
+              }
+            },
+            "score": {
+              "score": {
+                "schema": {
+                  "identity": {
+                    "name": "constraint-solver:test-normalized-score",
+                    "version": 1,
+                    "levels": [
+                      "hard",
+                      "soft"
+                    ]
+                  }
+                },
+                "values": [
+                  0,
+                  0
+                ],
+                "terms": []
+              },
+              "status": "model_feasible"
+            },
+            "archive_size": 1,
+            "capacity": 16,
+            "retention": "score-only-fallback",
+            "selection_reason": null,
+            "restore_outcome": null
+          },
+          "entry_originating_proposal": {
+            "step": {
+              "run_id": "run:parity",
+              "outer_iteration": 0,
+              "execution": "ordinary",
+              "phase_instance_ordinal": null,
+              "trajectory_ordinal": null,
+              "step_decision_ordinal": 0
+            },
+            "proposal_ordinal": 1,
+            "repair_pool_rank": 1,
+            "candidate_id": "candidate:selected",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=0;",
+            "neighborhood_candidate_id": "pool",
+            "producing_operator_visit": {
+              "run_id": "run:parity",
+              "parent": {
+                "kind": "neighborhood",
+                "step": {
+                  "run_id": "run:parity",
+                  "outer_iteration": 0,
+                  "execution": "ordinary",
+                  "phase_instance_ordinal": null,
+                  "trajectory_ordinal": null,
+                  "step_decision_ordinal": 0
+                },
+                "occurrence": {
+                  "kind": "selected",
+                  "selection_ordinal": 0,
+                  "sweep_round": null,
+                  "record_index": 0
+                }
+              },
+              "parent_visit_ordinal": 0
+            }
+          },
+          "causing_proposal": {
+            "step": {
+              "run_id": "run:parity",
+              "outer_iteration": 0,
+              "execution": "ordinary",
+              "phase_instance_ordinal": null,
+              "trajectory_ordinal": null,
+              "step_decision_ordinal": 0
+            },
+            "proposal_ordinal": 1,
+            "repair_pool_rank": 1,
+            "candidate_id": "candidate:selected",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=0;",
+            "neighborhood_candidate_id": "pool",
+            "producing_operator_visit": {
+              "run_id": "run:parity",
+              "parent": {
+                "kind": "neighborhood",
+                "step": {
+                  "run_id": "run:parity",
+                  "outer_iteration": 0,
+                  "execution": "ordinary",
+                  "phase_instance_ordinal": null,
+                  "trajectory_ordinal": null,
+                  "step_decision_ordinal": 0
+                },
+                "occurrence": {
+                  "kind": "selected",
+                  "selection_ordinal": 0,
+                  "sweep_round": null,
+                  "record_index": 0
+                }
+              },
+              "parent_visit_ordinal": 0
+            }
+          }
+        }
+      },
+      {
+        "event": "terminal-returned-state-transition",
+        "record": {
+          "record_ordinal": 10,
+          "last_searchable_visit": {
+            "run_id": "run:parity",
+            "ordinal": 1
+          },
+          "source": "last-accepted",
+          "requested_restore_outcome": null,
+          "compensation_outcome": null,
+          "returned_score": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                0,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "returned_fingerprint": "focus:0"
+        }
+      }
+    ]
+  },
+  "pre_lns_selections": []
+}

@@ -1,0 +1,3505 @@
+---
+source: crates/core/tests/lns_config_discovery.rs
+expression: "snapshot_parity_support::pretty_json(&fixture::canonical_discovery_schema_json())"
+---
+{
+  "schema_version": 1,
+  "fields": [
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "checkpoint"
+        },
+        {
+          "kind": "field",
+          "name": "completed_iterations"
+        }
+      ],
+      "schema_kind": {
+        "kind": "optional",
+        "value_kind": {
+          "kind": "unsigned-scalar",
+          "inclusive_minimum": 0,
+          "inclusive_maximum": null
+        }
+      },
+      "documented_default": {
+        "kind": "optional",
+        "value": null
+      },
+      "semantics": {
+        "unit": "completed-iterations",
+        "counted_event": "completed-iteration",
+        "reset_scope": "per-run",
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "always"
+      },
+      "constraint_ids": [
+        "lns-config/checkpoint-truncation"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "evidence"
+        },
+        {
+          "kind": "field",
+          "name": "kind"
+        }
+      ],
+      "schema_kind": {
+        "kind": "closed-variant",
+        "allowed_values": [
+          "SyntheticFixture",
+          "RealRuntime"
+        ]
+      },
+      "documented_default": {
+        "kind": "closed-variant",
+        "value": "SyntheticFixture"
+      },
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "always"
+      },
+      "constraint_ids": []
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "evidence"
+        },
+        {
+          "kind": "field",
+          "name": "max_final_violations"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 0,
+        "inclusive_maximum": 4294967295
+      },
+      "documented_default": {
+        "kind": "unsigned-scalar",
+        "value": 5
+      },
+      "semantics": {
+        "unit": "count",
+        "counted_event": "retained-record",
+        "reset_scope": "per-run",
+        "inclusive": true,
+        "zero": "disables",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "always"
+      },
+      "constraint_ids": [
+        "lns-config/platform-stable-count"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "evidence"
+        },
+        {
+          "kind": "field",
+          "name": "max_referenced_payload_bytes_per_visit"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 0,
+        "inclusive_maximum": null
+      },
+      "documented_default": {
+        "kind": "unsigned-scalar",
+        "value": 65536
+      },
+      "semantics": {
+        "unit": "bytes",
+        "counted_event": "retained-record",
+        "reset_scope": "per-run",
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "always"
+      },
+      "constraint_ids": []
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "evidence"
+        },
+        {
+          "kind": "field",
+          "name": "max_referenced_subjects_per_visit"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 0,
+        "inclusive_maximum": null
+      },
+      "documented_default": {
+        "kind": "unsigned-scalar",
+        "value": 256
+      },
+      "semantics": {
+        "unit": "count",
+        "counted_event": "retained-record",
+        "reset_scope": "per-run",
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "always"
+      },
+      "constraint_ids": []
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "memory"
+        },
+        {
+          "kind": "field",
+          "name": "initial_tabu_keys"
+        }
+      ],
+      "schema_kind": {
+        "kind": "ordered-collection",
+        "entry_kind": {
+          "kind": "typed-structured",
+          "type_id": "tabu-key/v1"
+        }
+      },
+      "documented_default": {
+        "kind": "ordered-collection",
+        "value": []
+      },
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "disables",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "always"
+      },
+      "constraint_ids": []
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "memory"
+        },
+        {
+          "kind": "field",
+          "name": "repeat_window"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 0,
+        "inclusive_maximum": 4294967295
+      },
+      "documented_default": {
+        "kind": "unsigned-scalar",
+        "value": 0
+      },
+      "semantics": {
+        "unit": "count",
+        "counted_event": "applied-step",
+        "reset_scope": "per-run",
+        "inclusive": true,
+        "zero": "disables",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "always"
+      },
+      "constraint_ids": [
+        "lns-config/platform-stable-count"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "memory"
+        },
+        {
+          "kind": "field",
+          "name": "tabu_tenure"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 0,
+        "inclusive_maximum": null
+      },
+      "documented_default": {
+        "kind": "unsigned-scalar",
+        "value": 0
+      },
+      "semantics": {
+        "unit": "completed-iterations",
+        "counted_event": "completed-iteration",
+        "reset_scope": "per-run",
+        "inclusive": true,
+        "zero": "disables",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "always"
+      },
+      "constraint_ids": []
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "neighborhood"
+        },
+        {
+          "kind": "field",
+          "name": "debug_mode"
+        }
+      ],
+      "schema_kind": {
+        "kind": "closed-variant",
+        "allowed_values": [
+          "none",
+          "force-round-robin",
+          "force-static-weighted"
+        ]
+      },
+      "documented_default": {
+        "kind": "closed-variant",
+        "value": "none"
+      },
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "always"
+      },
+      "constraint_ids": []
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "neighborhood"
+        },
+        {
+          "kind": "field",
+          "name": "operator_selection"
+        }
+      ],
+      "schema_kind": {
+        "kind": "closed-variant",
+        "allowed_values": [
+          "uniform-random",
+          "round-robin",
+          "static-weighted",
+          "segmented-roulette",
+          "ucb",
+          "dirichlet-ts"
+        ]
+      },
+      "documented_default": {
+        "kind": "closed-variant",
+        "value": "ucb"
+      },
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "always"
+      },
+      "constraint_ids": []
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "neighborhood"
+        },
+        {
+          "kind": "field",
+          "name": "operator_selection"
+        },
+        {
+          "kind": "variant",
+          "name": "dirichlet-ts"
+        },
+        {
+          "kind": "field",
+          "name": "config"
+        },
+        {
+          "kind": "field",
+          "name": "class_priors"
+        }
+      ],
+      "schema_kind": {
+        "kind": "optional",
+        "value_kind": {
+          "kind": "typed-structured",
+          "type_id": "dirichlet-prior-table/v1"
+        }
+      },
+      "documented_default": {
+        "kind": "optional",
+        "value": null
+      },
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "variant-selected",
+        "path": [
+          {
+            "kind": "field",
+            "name": "neighborhood"
+          },
+          {
+            "kind": "field",
+            "name": "operator_selection"
+          }
+        ],
+        "variant": "dirichlet-ts"
+      },
+      "constraint_ids": [
+        "lns-config/scalar-inclusive-range",
+        "lns-config/variant-activation"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "neighborhood"
+        },
+        {
+          "kind": "field",
+          "name": "operator_selection"
+        },
+        {
+          "kind": "variant",
+          "name": "dirichlet-ts"
+        },
+        {
+          "kind": "field",
+          "name": "config"
+        },
+        {
+          "kind": "field",
+          "name": "cold_start_min_pulls"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 1,
+        "inclusive_maximum": 10000
+      },
+      "documented_default": {
+        "kind": "unsigned-scalar",
+        "value": 1
+      },
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "invalid",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "variant-selected",
+        "path": [
+          {
+            "kind": "field",
+            "name": "neighborhood"
+          },
+          {
+            "kind": "field",
+            "name": "operator_selection"
+          }
+        ],
+        "variant": "dirichlet-ts"
+      },
+      "constraint_ids": [
+        "lns-config/scalar-inclusive-range",
+        "lns-config/variant-activation"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "neighborhood"
+        },
+        {
+          "kind": "field",
+          "name": "operator_selection"
+        },
+        {
+          "kind": "variant",
+          "name": "dirichlet-ts"
+        },
+        {
+          "kind": "field",
+          "name": "config"
+        },
+        {
+          "kind": "field",
+          "name": "decay_half_life_decisions"
+        }
+      ],
+      "schema_kind": {
+        "kind": "optional",
+        "value_kind": {
+          "kind": "unsigned-scalar",
+          "inclusive_minimum": 1,
+          "inclusive_maximum": 1000000000
+        }
+      },
+      "documented_default": {
+        "kind": "optional",
+        "value": null
+      },
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "variant-selected",
+        "path": [
+          {
+            "kind": "field",
+            "name": "neighborhood"
+          },
+          {
+            "kind": "field",
+            "name": "operator_selection"
+          }
+        ],
+        "variant": "dirichlet-ts"
+      },
+      "constraint_ids": [
+        "lns-config/scalar-inclusive-range",
+        "lns-config/variant-activation"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "neighborhood"
+        },
+        {
+          "kind": "field",
+          "name": "operator_selection"
+        },
+        {
+          "kind": "variant",
+          "name": "segmented-roulette"
+        },
+        {
+          "kind": "field",
+          "name": "config"
+        },
+        {
+          "kind": "field",
+          "name": "decay_per_mille"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 0,
+        "inclusive_maximum": 1000
+      },
+      "documented_default": {
+        "kind": "unsigned-scalar",
+        "value": 900
+      },
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "variant-selected",
+        "path": [
+          {
+            "kind": "field",
+            "name": "neighborhood"
+          },
+          {
+            "kind": "field",
+            "name": "operator_selection"
+          }
+        ],
+        "variant": "segmented-roulette"
+      },
+      "constraint_ids": [
+        "lns-config/scalar-inclusive-range",
+        "lns-config/variant-activation"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "neighborhood"
+        },
+        {
+          "kind": "field",
+          "name": "operator_selection"
+        },
+        {
+          "kind": "variant",
+          "name": "segmented-roulette"
+        },
+        {
+          "kind": "field",
+          "name": "config"
+        },
+        {
+          "kind": "field",
+          "name": "initial_weight"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 1,
+        "inclusive_maximum": 4294967295
+      },
+      "documented_default": {
+        "kind": "unsigned-scalar",
+        "value": 1000
+      },
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "invalid",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "variant-selected",
+        "path": [
+          {
+            "kind": "field",
+            "name": "neighborhood"
+          },
+          {
+            "kind": "field",
+            "name": "operator_selection"
+          }
+        ],
+        "variant": "segmented-roulette"
+      },
+      "constraint_ids": [
+        "lns-config/minimum-weight-at-most-initial",
+        "lns-config/scalar-inclusive-range",
+        "lns-config/variant-activation"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "neighborhood"
+        },
+        {
+          "kind": "field",
+          "name": "operator_selection"
+        },
+        {
+          "kind": "variant",
+          "name": "segmented-roulette"
+        },
+        {
+          "kind": "field",
+          "name": "config"
+        },
+        {
+          "kind": "field",
+          "name": "minimum_probability_per_mille"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 0,
+        "inclusive_maximum": 1000
+      },
+      "documented_default": {
+        "kind": "unsigned-scalar",
+        "value": 20
+      },
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "variant-selected",
+        "path": [
+          {
+            "kind": "field",
+            "name": "neighborhood"
+          },
+          {
+            "kind": "field",
+            "name": "operator_selection"
+          }
+        ],
+        "variant": "segmented-roulette"
+      },
+      "constraint_ids": [
+        "lns-config/scalar-inclusive-range",
+        "lns-config/variant-activation"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "neighborhood"
+        },
+        {
+          "kind": "field",
+          "name": "operator_selection"
+        },
+        {
+          "kind": "variant",
+          "name": "segmented-roulette"
+        },
+        {
+          "kind": "field",
+          "name": "config"
+        },
+        {
+          "kind": "field",
+          "name": "minimum_weight"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 1,
+        "inclusive_maximum": 4294967295
+      },
+      "documented_default": {
+        "kind": "unsigned-scalar",
+        "value": 50
+      },
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "invalid",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "variant-selected",
+        "path": [
+          {
+            "kind": "field",
+            "name": "neighborhood"
+          },
+          {
+            "kind": "field",
+            "name": "operator_selection"
+          }
+        ],
+        "variant": "segmented-roulette"
+      },
+      "constraint_ids": [
+        "lns-config/minimum-weight-at-most-initial",
+        "lns-config/scalar-inclusive-range",
+        "lns-config/variant-activation"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "neighborhood"
+        },
+        {
+          "kind": "field",
+          "name": "operator_selection"
+        },
+        {
+          "kind": "variant",
+          "name": "segmented-roulette"
+        },
+        {
+          "kind": "field",
+          "name": "config"
+        },
+        {
+          "kind": "field",
+          "name": "quality_importance_per_mille"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 0,
+        "inclusive_maximum": 1000
+      },
+      "documented_default": {
+        "kind": "unsigned-scalar",
+        "value": 700
+      },
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "variant-selected",
+        "path": [
+          {
+            "kind": "field",
+            "name": "neighborhood"
+          },
+          {
+            "kind": "field",
+            "name": "operator_selection"
+          }
+        ],
+        "variant": "segmented-roulette"
+      },
+      "constraint_ids": [
+        "lns-config/scalar-inclusive-range",
+        "lns-config/variant-activation"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "neighborhood"
+        },
+        {
+          "kind": "field",
+          "name": "operator_selection"
+        },
+        {
+          "kind": "variant",
+          "name": "segmented-roulette"
+        },
+        {
+          "kind": "field",
+          "name": "config"
+        },
+        {
+          "kind": "field",
+          "name": "reliability_importance_per_mille"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 0,
+        "inclusive_maximum": 1000
+      },
+      "documented_default": {
+        "kind": "unsigned-scalar",
+        "value": 300
+      },
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "variant-selected",
+        "path": [
+          {
+            "kind": "field",
+            "name": "neighborhood"
+          },
+          {
+            "kind": "field",
+            "name": "operator_selection"
+          }
+        ],
+        "variant": "segmented-roulette"
+      },
+      "constraint_ids": [
+        "lns-config/scalar-inclusive-range",
+        "lns-config/variant-activation"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "neighborhood"
+        },
+        {
+          "kind": "field",
+          "name": "operator_selection"
+        },
+        {
+          "kind": "variant",
+          "name": "segmented-roulette"
+        },
+        {
+          "kind": "field",
+          "name": "config"
+        },
+        {
+          "kind": "field",
+          "name": "segment_length"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 1,
+        "inclusive_maximum": 18446744073709551615
+      },
+      "documented_default": {
+        "kind": "unsigned-scalar",
+        "value": 50
+      },
+      "semantics": {
+        "unit": "completed-iterations",
+        "counted_event": "completed-iteration",
+        "reset_scope": "per-run",
+        "inclusive": true,
+        "zero": "invalid",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "variant-selected",
+        "path": [
+          {
+            "kind": "field",
+            "name": "neighborhood"
+          },
+          {
+            "kind": "field",
+            "name": "operator_selection"
+          }
+        ],
+        "variant": "segmented-roulette"
+      },
+      "constraint_ids": [
+        "lns-config/scalar-inclusive-range",
+        "lns-config/variant-activation"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "neighborhood"
+        },
+        {
+          "kind": "field",
+          "name": "operator_selection"
+        },
+        {
+          "kind": "variant",
+          "name": "ucb"
+        },
+        {
+          "kind": "field",
+          "name": "config"
+        },
+        {
+          "kind": "field",
+          "name": "coefficient_ppm"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 0,
+        "inclusive_maximum": 10000000
+      },
+      "documented_default": {
+        "kind": "unsigned-scalar",
+        "value": 3000000
+      },
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "variant-selected",
+        "path": [
+          {
+            "kind": "field",
+            "name": "neighborhood"
+          },
+          {
+            "kind": "field",
+            "name": "operator_selection"
+          }
+        ],
+        "variant": "ucb"
+      },
+      "constraint_ids": [
+        "lns-config/scalar-inclusive-range",
+        "lns-config/variant-activation"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "neighborhood"
+        },
+        {
+          "kind": "field",
+          "name": "operator_selection"
+        },
+        {
+          "kind": "variant",
+          "name": "ucb"
+        },
+        {
+          "kind": "field",
+          "name": "config"
+        },
+        {
+          "kind": "field",
+          "name": "cold_start_min_pulls"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 1,
+        "inclusive_maximum": 10000
+      },
+      "documented_default": {
+        "kind": "unsigned-scalar",
+        "value": 1
+      },
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "invalid",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "variant-selected",
+        "path": [
+          {
+            "kind": "field",
+            "name": "neighborhood"
+          },
+          {
+            "kind": "field",
+            "name": "operator_selection"
+          }
+        ],
+        "variant": "ucb"
+      },
+      "constraint_ids": [
+        "lns-config/scalar-inclusive-range",
+        "lns-config/variant-activation"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "neighborhood"
+        },
+        {
+          "kind": "field",
+          "name": "operator_selection"
+        },
+        {
+          "kind": "variant",
+          "name": "ucb"
+        },
+        {
+          "kind": "field",
+          "name": "config"
+        },
+        {
+          "kind": "field",
+          "name": "decay_half_life_decisions"
+        }
+      ],
+      "schema_kind": {
+        "kind": "optional",
+        "value_kind": {
+          "kind": "unsigned-scalar",
+          "inclusive_minimum": 1,
+          "inclusive_maximum": 1000000000
+        }
+      },
+      "documented_default": {
+        "kind": "optional",
+        "value": null
+      },
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "variant-selected",
+        "path": [
+          {
+            "kind": "field",
+            "name": "neighborhood"
+          },
+          {
+            "kind": "field",
+            "name": "operator_selection"
+          }
+        ],
+        "variant": "ucb"
+      },
+      "constraint_ids": [
+        "lns-config/scalar-inclusive-range",
+        "lns-config/variant-activation"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "neighborhood"
+        },
+        {
+          "kind": "field",
+          "name": "operator_selection"
+        },
+        {
+          "kind": "variant",
+          "name": "ucb"
+        },
+        {
+          "kind": "field",
+          "name": "config"
+        },
+        {
+          "kind": "field",
+          "name": "epsilon_floor_per_mille"
+        }
+      ],
+      "schema_kind": {
+        "kind": "optional",
+        "value_kind": {
+          "kind": "unsigned-scalar",
+          "inclusive_minimum": 1,
+          "inclusive_maximum": 200
+        }
+      },
+      "documented_default": {
+        "kind": "optional",
+        "value": null
+      },
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "variant-selected",
+        "path": [
+          {
+            "kind": "field",
+            "name": "neighborhood"
+          },
+          {
+            "kind": "field",
+            "name": "operator_selection"
+          }
+        ],
+        "variant": "ucb"
+      },
+      "constraint_ids": [
+        "lns-config/scalar-inclusive-range",
+        "lns-config/variant-activation"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "neighborhood"
+        },
+        {
+          "kind": "field",
+          "name": "phase_exploration"
+        },
+        {
+          "kind": "field",
+          "name": "acceptance_thresholds"
+        }
+      ],
+      "schema_kind": {
+        "kind": "optional",
+        "value_kind": {
+          "kind": "score-level-map",
+          "value_kind": {
+            "kind": "signed-scalar",
+            "inclusive_minimum": 0,
+            "inclusive_maximum": 9223372036854775807
+          }
+        }
+      },
+      "documented_default": {
+        "kind": "optional",
+        "value": null
+      },
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "componentwise-deterioration",
+        "comparison_reference": "current"
+      },
+      "activation": {
+        "kind": "always"
+      },
+      "constraint_ids": [
+        "lns-config/threshold-score-schema-coverage"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "neighborhood"
+        },
+        {
+          "kind": "field",
+          "name": "phase_exploration"
+        },
+        {
+          "kind": "field",
+          "name": "acceptance_thresholds"
+        },
+        {
+          "kind": "score-level-template"
+        }
+      ],
+      "schema_kind": {
+        "kind": "signed-scalar",
+        "inclusive_minimum": 0,
+        "inclusive_maximum": 9223372036854775807
+      },
+      "documented_default": null,
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "componentwise-deterioration",
+        "comparison_reference": "current"
+      },
+      "activation": {
+        "kind": "optional-present",
+        "path": [
+          {
+            "kind": "field",
+            "name": "neighborhood"
+          },
+          {
+            "kind": "field",
+            "name": "phase_exploration"
+          },
+          {
+            "kind": "field",
+            "name": "acceptance_thresholds"
+          }
+        ]
+      },
+      "constraint_ids": [
+        "lns-config/threshold-score-schema-coverage"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "neighborhood"
+        },
+        {
+          "kind": "field",
+          "name": "phase_exploration"
+        },
+        {
+          "kind": "field",
+          "name": "max_sequence_depth"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 1,
+        "inclusive_maximum": 255
+      },
+      "documented_default": {
+        "kind": "unsigned-scalar",
+        "value": 2
+      },
+      "semantics": {
+        "unit": "count",
+        "counted_event": "applied-step",
+        "reset_scope": "per-run",
+        "inclusive": true,
+        "zero": "invalid",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "always"
+      },
+      "constraint_ids": [
+        "lns-config/scalar-inclusive-range"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "neighborhood"
+        },
+        {
+          "kind": "field",
+          "name": "phase_exploration"
+        },
+        {
+          "kind": "field",
+          "name": "operator_repeat_attempts"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 1,
+        "inclusive_maximum": 4294967295
+      },
+      "documented_default": {
+        "kind": "unsigned-scalar",
+        "value": 2
+      },
+      "semantics": {
+        "unit": "count",
+        "counted_event": "proposal",
+        "reset_scope": "per-run",
+        "inclusive": true,
+        "zero": "invalid",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "always"
+      },
+      "constraint_ids": [
+        "lns-config/scalar-inclusive-range"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "neighborhood"
+        },
+        {
+          "kind": "field",
+          "name": "phase_exploration"
+        },
+        {
+          "kind": "field",
+          "name": "restart_iterations"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 0,
+        "inclusive_maximum": null
+      },
+      "documented_default": {
+        "kind": "unsigned-scalar",
+        "value": 0
+      },
+      "semantics": {
+        "unit": "completed-iterations",
+        "counted_event": "exploration-probe",
+        "reset_scope": "per-run",
+        "inclusive": true,
+        "zero": "disables",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "always"
+      },
+      "constraint_ids": []
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "neighborhood"
+        },
+        {
+          "kind": "field",
+          "name": "phase_exploration"
+        },
+        {
+          "kind": "field",
+          "name": "startup_iterations"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 0,
+        "inclusive_maximum": null
+      },
+      "documented_default": {
+        "kind": "unsigned-scalar",
+        "value": 0
+      },
+      "semantics": {
+        "unit": "completed-iterations",
+        "counted_event": "exploration-probe",
+        "reset_scope": "per-run",
+        "inclusive": true,
+        "zero": "disables",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "always"
+      },
+      "constraint_ids": []
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "pre_lns_operators"
+        },
+        {
+          "kind": "field",
+          "name": "entries"
+        }
+      ],
+      "schema_kind": {
+        "kind": "ordered-collection",
+        "entry_kind": {
+          "kind": "stable-id-schedule-entry",
+          "value_kind": {
+            "kind": "typed-structured",
+            "type_id": "pre-lns-schedule-entry/v1"
+          }
+        }
+      },
+      "documented_default": {
+        "kind": "ordered-collection",
+        "value": []
+      },
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "disables",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "always"
+      },
+      "constraint_ids": []
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "pre_lns_operators"
+        },
+        {
+          "kind": "field",
+          "name": "entries"
+        },
+        {
+          "kind": "collection-entry-template"
+        },
+        {
+          "kind": "field",
+          "name": "draft_attempt_reset_scope"
+        }
+      ],
+      "schema_kind": {
+        "kind": "closed-variant",
+        "allowed_values": [
+          "per-visit"
+        ]
+      },
+      "documented_default": null,
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "collection-entry-present",
+        "path": [
+          {
+            "kind": "field",
+            "name": "pre_lns_operators"
+          },
+          {
+            "kind": "field",
+            "name": "entries"
+          }
+        ]
+      },
+      "constraint_ids": []
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "pre_lns_operators"
+        },
+        {
+          "kind": "field",
+          "name": "entries"
+        },
+        {
+          "kind": "collection-entry-template"
+        },
+        {
+          "kind": "field",
+          "name": "enabled"
+        }
+      ],
+      "schema_kind": {
+        "kind": "boolean"
+      },
+      "documented_default": null,
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "collection-entry-present",
+        "path": [
+          {
+            "kind": "field",
+            "name": "pre_lns_operators"
+          },
+          {
+            "kind": "field",
+            "name": "entries"
+          }
+        ]
+      },
+      "constraint_ids": [
+        "lns-config/draft-attempts-cover-outputs",
+        "lns-config/enabled-output-positive"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "pre_lns_operators"
+        },
+        {
+          "kind": "field",
+          "name": "entries"
+        },
+        {
+          "kind": "collection-entry-template"
+        },
+        {
+          "kind": "field",
+          "name": "max_draft_attempts_per_invocation"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 0,
+        "inclusive_maximum": null
+      },
+      "documented_default": null,
+      "semantics": {
+        "unit": "draft-attempts",
+        "counted_event": "draft-attempt",
+        "reset_scope": "per-named-visit",
+        "inclusive": true,
+        "zero": "disables",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "collection-entry-present",
+        "path": [
+          {
+            "kind": "field",
+            "name": "pre_lns_operators"
+          },
+          {
+            "kind": "field",
+            "name": "entries"
+          }
+        ]
+      },
+      "constraint_ids": [
+        "lns-config/draft-attempts-cover-outputs"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "pre_lns_operators"
+        },
+        {
+          "kind": "field",
+          "name": "entries"
+        },
+        {
+          "kind": "collection-entry-template"
+        },
+        {
+          "kind": "field",
+          "name": "max_drafts_per_visit"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 0,
+        "inclusive_maximum": null
+      },
+      "documented_default": null,
+      "semantics": {
+        "unit": "count",
+        "counted_event": "retained-record",
+        "reset_scope": "per-named-visit",
+        "inclusive": true,
+        "zero": "disables",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "collection-entry-present",
+        "path": [
+          {
+            "kind": "field",
+            "name": "pre_lns_operators"
+          },
+          {
+            "kind": "field",
+            "name": "entries"
+          }
+        ]
+      },
+      "constraint_ids": [
+        "lns-config/draft-attempts-cover-outputs",
+        "lns-config/enabled-output-positive",
+        "lns-config/scalar-inclusive-range"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "pre_lns_operators"
+        },
+        {
+          "kind": "field",
+          "name": "entries"
+        },
+        {
+          "kind": "collection-entry-template"
+        },
+        {
+          "kind": "field",
+          "name": "operator_id"
+        }
+      ],
+      "schema_kind": {
+        "kind": "typed-structured",
+        "type_id": "lns-operator-id/v1"
+      },
+      "documented_default": null,
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "invalid",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "collection-entry-present",
+        "path": [
+          {
+            "kind": "field",
+            "name": "pre_lns_operators"
+          },
+          {
+            "kind": "field",
+            "name": "entries"
+          }
+        ]
+      },
+      "constraint_ids": [
+        "lns-config/stable-id-nonempty",
+        "lns-config/stable-id-unique"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "pre_lns_operators"
+        },
+        {
+          "kind": "field",
+          "name": "entries"
+        },
+        {
+          "kind": "collection-entry-template"
+        },
+        {
+          "kind": "field",
+          "name": "outcomes"
+        },
+        {
+          "kind": "field",
+          "name": "failed"
+        }
+      ],
+      "schema_kind": {
+        "kind": "closed-variant",
+        "allowed_values": [
+          "continue-schedule",
+          "terminate-run"
+        ]
+      },
+      "documented_default": null,
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "collection-entry-present",
+        "path": [
+          {
+            "kind": "field",
+            "name": "pre_lns_operators"
+          },
+          {
+            "kind": "field",
+            "name": "entries"
+          }
+        ]
+      },
+      "constraint_ids": []
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "pre_lns_operators"
+        },
+        {
+          "kind": "field",
+          "name": "entries"
+        },
+        {
+          "kind": "collection-entry-template"
+        },
+        {
+          "kind": "field",
+          "name": "outcomes"
+        },
+        {
+          "kind": "field",
+          "name": "unsupported"
+        }
+      ],
+      "schema_kind": {
+        "kind": "closed-variant",
+        "allowed_values": [
+          "continue-schedule",
+          "terminate-run"
+        ]
+      },
+      "documented_default": null,
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "collection-entry-present",
+        "path": [
+          {
+            "kind": "field",
+            "name": "pre_lns_operators"
+          },
+          {
+            "kind": "field",
+            "name": "entries"
+          }
+        ]
+      },
+      "constraint_ids": []
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "pre_lns_operators"
+        },
+        {
+          "kind": "field",
+          "name": "entries"
+        },
+        {
+          "kind": "collection-entry-template"
+        },
+        {
+          "kind": "field",
+          "name": "outcomes"
+        },
+        {
+          "kind": "field",
+          "name": "work_exhausted"
+        }
+      ],
+      "schema_kind": {
+        "kind": "closed-variant",
+        "allowed_values": [
+          "continue-schedule",
+          "terminate-run"
+        ]
+      },
+      "documented_default": null,
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "collection-entry-present",
+        "path": [
+          {
+            "kind": "field",
+            "name": "pre_lns_operators"
+          },
+          {
+            "kind": "field",
+            "name": "entries"
+          }
+        ]
+      },
+      "constraint_ids": []
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "pre_lns_operators"
+        },
+        {
+          "kind": "field",
+          "name": "max_retained_snapshot_bytes"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 0,
+        "inclusive_maximum": null
+      },
+      "documented_default": {
+        "kind": "unsigned-scalar",
+        "value": 0
+      },
+      "semantics": {
+        "unit": "bytes",
+        "counted_event": "retained-record",
+        "reset_scope": "per-run",
+        "inclusive": true,
+        "zero": "disables",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "always"
+      },
+      "constraint_ids": []
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "proposal_refiners"
+        },
+        {
+          "kind": "field",
+          "name": "entries"
+        }
+      ],
+      "schema_kind": {
+        "kind": "ordered-collection",
+        "entry_kind": {
+          "kind": "stable-id-schedule-entry",
+          "value_kind": {
+            "kind": "typed-structured",
+            "type_id": "proposal-refinement-schedule-entry/v1"
+          }
+        }
+      },
+      "documented_default": {
+        "kind": "ordered-collection",
+        "value": []
+      },
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "disables",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "always"
+      },
+      "constraint_ids": [
+        "lns-config/refinement-multiplicity-fits-u64"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "proposal_refiners"
+        },
+        {
+          "kind": "field",
+          "name": "entries"
+        },
+        {
+          "kind": "collection-entry-template"
+        },
+        {
+          "kind": "field",
+          "name": "draft_attempt_reset_scope"
+        }
+      ],
+      "schema_kind": {
+        "kind": "closed-variant",
+        "allowed_values": [
+          "per-input"
+        ]
+      },
+      "documented_default": null,
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "collection-entry-present",
+        "path": [
+          {
+            "kind": "field",
+            "name": "proposal_refiners"
+          },
+          {
+            "kind": "field",
+            "name": "entries"
+          }
+        ]
+      },
+      "constraint_ids": []
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "proposal_refiners"
+        },
+        {
+          "kind": "field",
+          "name": "entries"
+        },
+        {
+          "kind": "collection-entry-template"
+        },
+        {
+          "kind": "field",
+          "name": "enabled"
+        }
+      ],
+      "schema_kind": {
+        "kind": "boolean"
+      },
+      "documented_default": null,
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "collection-entry-present",
+        "path": [
+          {
+            "kind": "field",
+            "name": "proposal_refiners"
+          },
+          {
+            "kind": "field",
+            "name": "entries"
+          }
+        ]
+      },
+      "constraint_ids": [
+        "lns-config/draft-attempts-cover-outputs",
+        "lns-config/enabled-output-positive",
+        "lns-config/refinement-multiplicity-fits-u64"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "proposal_refiners"
+        },
+        {
+          "kind": "field",
+          "name": "entries"
+        },
+        {
+          "kind": "collection-entry-template"
+        },
+        {
+          "kind": "field",
+          "name": "max_draft_attempts_per_invocation"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 0,
+        "inclusive_maximum": null
+      },
+      "documented_default": null,
+      "semantics": {
+        "unit": "draft-attempts",
+        "counted_event": "draft-attempt",
+        "reset_scope": "per-named-input",
+        "inclusive": true,
+        "zero": "disables",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "collection-entry-present",
+        "path": [
+          {
+            "kind": "field",
+            "name": "proposal_refiners"
+          },
+          {
+            "kind": "field",
+            "name": "entries"
+          }
+        ]
+      },
+      "constraint_ids": [
+        "lns-config/draft-attempts-cover-outputs"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "proposal_refiners"
+        },
+        {
+          "kind": "field",
+          "name": "entries"
+        },
+        {
+          "kind": "collection-entry-template"
+        },
+        {
+          "kind": "field",
+          "name": "max_outputs_per_input"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 0,
+        "inclusive_maximum": null
+      },
+      "documented_default": null,
+      "semantics": {
+        "unit": "count",
+        "counted_event": "retained-record",
+        "reset_scope": "per-named-input",
+        "inclusive": true,
+        "zero": "disables",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "collection-entry-present",
+        "path": [
+          {
+            "kind": "field",
+            "name": "proposal_refiners"
+          },
+          {
+            "kind": "field",
+            "name": "entries"
+          }
+        ]
+      },
+      "constraint_ids": [
+        "lns-config/draft-attempts-cover-outputs",
+        "lns-config/enabled-output-positive",
+        "lns-config/refinement-multiplicity-fits-u64",
+        "lns-config/scalar-inclusive-range"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "proposal_refiners"
+        },
+        {
+          "kind": "field",
+          "name": "entries"
+        },
+        {
+          "kind": "collection-entry-template"
+        },
+        {
+          "kind": "field",
+          "name": "operator_id"
+        }
+      ],
+      "schema_kind": {
+        "kind": "typed-structured",
+        "type_id": "lns-operator-id/v1"
+      },
+      "documented_default": null,
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "invalid",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "collection-entry-present",
+        "path": [
+          {
+            "kind": "field",
+            "name": "proposal_refiners"
+          },
+          {
+            "kind": "field",
+            "name": "entries"
+          }
+        ]
+      },
+      "constraint_ids": [
+        "lns-config/stable-id-nonempty",
+        "lns-config/stable-id-unique"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "proposal_refiners"
+        },
+        {
+          "kind": "field",
+          "name": "entries"
+        },
+        {
+          "kind": "collection-entry-template"
+        },
+        {
+          "kind": "field",
+          "name": "outcomes"
+        },
+        {
+          "kind": "field",
+          "name": "failed"
+        }
+      ],
+      "schema_kind": {
+        "kind": "closed-variant",
+        "allowed_values": [
+          "drop-input",
+          "pass-through-input",
+          "rollback-layer-and-pass-through",
+          "terminate-run"
+        ]
+      },
+      "documented_default": null,
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "collection-entry-present",
+        "path": [
+          {
+            "kind": "field",
+            "name": "proposal_refiners"
+          },
+          {
+            "kind": "field",
+            "name": "entries"
+          }
+        ]
+      },
+      "constraint_ids": []
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "proposal_refiners"
+        },
+        {
+          "kind": "field",
+          "name": "entries"
+        },
+        {
+          "kind": "collection-entry-template"
+        },
+        {
+          "kind": "field",
+          "name": "outcomes"
+        },
+        {
+          "kind": "field",
+          "name": "unsupported"
+        }
+      ],
+      "schema_kind": {
+        "kind": "closed-variant",
+        "allowed_values": [
+          "drop-input",
+          "pass-through-input",
+          "rollback-layer-and-pass-through",
+          "terminate-run"
+        ]
+      },
+      "documented_default": null,
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "collection-entry-present",
+        "path": [
+          {
+            "kind": "field",
+            "name": "proposal_refiners"
+          },
+          {
+            "kind": "field",
+            "name": "entries"
+          }
+        ]
+      },
+      "constraint_ids": []
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "proposal_refiners"
+        },
+        {
+          "kind": "field",
+          "name": "entries"
+        },
+        {
+          "kind": "collection-entry-template"
+        },
+        {
+          "kind": "field",
+          "name": "outcomes"
+        },
+        {
+          "kind": "field",
+          "name": "work_exhausted"
+        }
+      ],
+      "schema_kind": {
+        "kind": "closed-variant",
+        "allowed_values": [
+          "drop-input",
+          "pass-through-input",
+          "rollback-layer-and-pass-through",
+          "terminate-run"
+        ]
+      },
+      "documented_default": null,
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "collection-entry-present",
+        "path": [
+          {
+            "kind": "field",
+            "name": "proposal_refiners"
+          },
+          {
+            "kind": "field",
+            "name": "entries"
+          }
+        ]
+      },
+      "constraint_ids": []
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "restart"
+        },
+        {
+          "kind": "field",
+          "name": "archive"
+        },
+        {
+          "kind": "field",
+          "name": "capacity"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 0,
+        "inclusive_maximum": 4294967295
+      },
+      "documented_default": {
+        "kind": "unsigned-scalar",
+        "value": 16
+      },
+      "semantics": {
+        "unit": "count",
+        "counted_event": "retained-record",
+        "reset_scope": "per-run",
+        "inclusive": true,
+        "zero": "disables",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "always"
+      },
+      "constraint_ids": [
+        "lns-config/archive-restart-requires-capacity",
+        "lns-config/platform-stable-count"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "restart"
+        },
+        {
+          "kind": "field",
+          "name": "archive"
+        },
+        {
+          "kind": "field",
+          "name": "insertion_policy"
+        }
+      ],
+      "schema_kind": {
+        "kind": "closed-variant",
+        "allowed_values": [
+          "best-score-then-diversity",
+          "best-score-only"
+        ]
+      },
+      "documented_default": {
+        "kind": "closed-variant",
+        "value": "best-score-then-diversity"
+      },
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "lexicographic-score",
+        "comparison_reference": "best-so-far"
+      },
+      "activation": {
+        "kind": "always"
+      },
+      "constraint_ids": []
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "restart"
+        },
+        {
+          "kind": "field",
+          "name": "archive"
+        },
+        {
+          "kind": "field",
+          "name": "restart_after_non_improving_iterations"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 0,
+        "inclusive_maximum": null
+      },
+      "documented_default": {
+        "kind": "unsigned-scalar",
+        "value": 4
+      },
+      "semantics": {
+        "unit": "completed-iterations",
+        "counted_event": "completed-iteration",
+        "reset_scope": "per-run",
+        "inclusive": true,
+        "zero": "disables",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "always"
+      },
+      "constraint_ids": [
+        "lns-config/archive-restart-requires-capacity"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "restart"
+        },
+        {
+          "kind": "field",
+          "name": "archive"
+        },
+        {
+          "kind": "field",
+          "name": "selection_policy"
+        }
+      ],
+      "schema_kind": {
+        "kind": "closed-variant",
+        "allowed_values": [
+          "best-score-then-oldest",
+          "round-robin-elite",
+          "seeded-random-elite"
+        ]
+      },
+      "documented_default": {
+        "kind": "closed-variant",
+        "value": "round-robin-elite"
+      },
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "lexicographic-score",
+        "comparison_reference": "best-so-far"
+      },
+      "activation": {
+        "kind": "always"
+      },
+      "constraint_ids": []
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "schema_version"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 1,
+        "inclusive_maximum": 1
+      },
+      "documented_default": {
+        "kind": "unsigned-scalar",
+        "value": 1
+      },
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "invalid",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "always"
+      },
+      "constraint_ids": [
+        "lns-config/scalar-inclusive-range"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "termination"
+        },
+        {
+          "kind": "field",
+          "name": "limit"
+        }
+      ],
+      "schema_kind": {
+        "kind": "closed-variant",
+        "allowed_values": [
+          "deterministic-iterations",
+          "preview-wall-clock"
+        ]
+      },
+      "documented_default": null,
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "always"
+      },
+      "constraint_ids": []
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "termination"
+        },
+        {
+          "kind": "field",
+          "name": "limit"
+        },
+        {
+          "kind": "variant",
+          "name": "deterministic-iterations"
+        },
+        {
+          "kind": "field",
+          "name": "max_iterations"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 0,
+        "inclusive_maximum": null
+      },
+      "documented_default": null,
+      "semantics": {
+        "unit": "completed-iterations",
+        "counted_event": "completed-iteration",
+        "reset_scope": "per-run",
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "variant-selected",
+        "path": [
+          {
+            "kind": "field",
+            "name": "termination"
+          },
+          {
+            "kind": "field",
+            "name": "limit"
+          }
+        ],
+        "variant": "deterministic-iterations"
+      },
+      "constraint_ids": [
+        "lns-config/checkpoint-truncation",
+        "lns-config/scalar-inclusive-range",
+        "lns-config/variant-activation"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "termination"
+        },
+        {
+          "kind": "field",
+          "name": "limit"
+        },
+        {
+          "kind": "variant",
+          "name": "deterministic-iterations"
+        },
+        {
+          "kind": "field",
+          "name": "seed"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 0,
+        "inclusive_maximum": null
+      },
+      "documented_default": null,
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "variant-selected",
+        "path": [
+          {
+            "kind": "field",
+            "name": "termination"
+          },
+          {
+            "kind": "field",
+            "name": "limit"
+          }
+        ],
+        "variant": "deterministic-iterations"
+      },
+      "constraint_ids": [
+        "lns-config/variant-activation"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "termination"
+        },
+        {
+          "kind": "field",
+          "name": "limit"
+        },
+        {
+          "kind": "variant",
+          "name": "preview-wall-clock"
+        },
+        {
+          "kind": "field",
+          "name": "max_milliseconds"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 1,
+        "inclusive_maximum": null
+      },
+      "documented_default": null,
+      "semantics": {
+        "unit": "wall-clock-milliseconds",
+        "counted_event": "wall-clock-millisecond",
+        "reset_scope": "per-run",
+        "inclusive": true,
+        "zero": "invalid",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "variant-selected",
+        "path": [
+          {
+            "kind": "field",
+            "name": "termination"
+          },
+          {
+            "kind": "field",
+            "name": "limit"
+          }
+        ],
+        "variant": "preview-wall-clock"
+      },
+      "constraint_ids": [
+        "lns-config/scalar-inclusive-range",
+        "lns-config/variant-activation"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "termination"
+        },
+        {
+          "kind": "field",
+          "name": "limit"
+        },
+        {
+          "kind": "variant",
+          "name": "preview-wall-clock"
+        },
+        {
+          "kind": "field",
+          "name": "seed"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 0,
+        "inclusive_maximum": null
+      },
+      "documented_default": null,
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "variant-selected",
+        "path": [
+          {
+            "kind": "field",
+            "name": "termination"
+          },
+          {
+            "kind": "field",
+            "name": "limit"
+          }
+        ],
+        "variant": "preview-wall-clock"
+      },
+      "constraint_ids": [
+        "lns-config/variant-activation"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "termination"
+        },
+        {
+          "kind": "field",
+          "name": "target_score"
+        }
+      ],
+      "schema_kind": {
+        "kind": "optional",
+        "value_kind": {
+          "kind": "typed-structured",
+          "type_id": "evaluated-score/v1"
+        }
+      },
+      "documented_default": {
+        "kind": "optional",
+        "value": null
+      },
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "lexicographic-score",
+        "comparison_reference": "configured-threshold"
+      },
+      "activation": {
+        "kind": "always"
+      },
+      "constraint_ids": [
+        "lns-config/model-feasible-target"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "trajectory"
+        },
+        {
+          "kind": "field",
+          "name": "acceptance"
+        }
+      ],
+      "schema_kind": {
+        "kind": "closed-variant",
+        "allowed_values": [
+          "Greedy",
+          "NotWorse",
+          "Late"
+        ]
+      },
+      "documented_default": {
+        "kind": "closed-variant",
+        "value": "Greedy"
+      },
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "lexicographic-score",
+        "comparison_reference": "current"
+      },
+      "activation": {
+        "kind": "always"
+      },
+      "constraint_ids": []
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "trajectory"
+        },
+        {
+          "kind": "field",
+          "name": "acceptance"
+        },
+        {
+          "kind": "variant",
+          "name": "Late"
+        },
+        {
+          "kind": "field",
+          "name": "history_len"
+        }
+      ],
+      "schema_kind": {
+        "kind": "unsigned-scalar",
+        "inclusive_minimum": 1,
+        "inclusive_maximum": 4294967295
+      },
+      "documented_default": null,
+      "semantics": {
+        "unit": "count",
+        "counted_event": "applied-step",
+        "reset_scope": "per-run",
+        "inclusive": true,
+        "zero": "invalid",
+        "comparator": "none",
+        "comparison_reference": "none"
+      },
+      "activation": {
+        "kind": "variant-selected",
+        "path": [
+          {
+            "kind": "field",
+            "name": "trajectory"
+          },
+          {
+            "kind": "field",
+            "name": "acceptance"
+          }
+        ],
+        "variant": "Late"
+      },
+      "constraint_ids": [
+        "lns-config/platform-stable-count",
+        "lns-config/scalar-inclusive-range",
+        "lns-config/variant-activation"
+      ]
+    },
+    {
+      "path": [
+        {
+          "kind": "field",
+          "name": "trajectory"
+        },
+        {
+          "kind": "field",
+          "name": "final_state_policy"
+        }
+      ],
+      "schema_kind": {
+        "kind": "closed-variant",
+        "allowed_values": [
+          "last-accepted",
+          "restore-best-known"
+        ]
+      },
+      "documented_default": {
+        "kind": "closed-variant",
+        "value": "last-accepted"
+      },
+      "semantics": {
+        "unit": null,
+        "counted_event": null,
+        "reset_scope": null,
+        "inclusive": true,
+        "zero": "value",
+        "comparator": "lexicographic-score",
+        "comparison_reference": "best-so-far"
+      },
+      "activation": {
+        "kind": "always"
+      },
+      "constraint_ids": []
+    }
+  ],
+  "constraints": [
+    {
+      "id": "lns-config/archive-restart-requires-capacity",
+      "kind": "archive-restart-requires-capacity",
+      "description": "archive-backed restart requires positive archive capacity",
+      "operands": [
+        {
+          "path": [
+            {
+              "kind": "field",
+              "name": "restart"
+            },
+            {
+              "kind": "field",
+              "name": "archive"
+            },
+            {
+              "kind": "field",
+              "name": "capacity"
+            }
+          ],
+          "role": "capacity",
+          "scope": "included-template"
+        },
+        {
+          "path": [
+            {
+              "kind": "field",
+              "name": "restart"
+            },
+            {
+              "kind": "field",
+              "name": "archive"
+            },
+            {
+              "kind": "field",
+              "name": "restart_after_non_improving_iterations"
+            }
+          ],
+          "role": "trigger",
+          "scope": "included-template"
+        }
+      ]
+    },
+    {
+      "id": "lns-config/checkpoint-truncation",
+      "kind": "checkpoint-truncation",
+      "description": "a shorter checkpoint truncates the deterministic iteration horizon",
+      "operands": [
+        {
+          "path": [
+            {
+              "kind": "field",
+              "name": "checkpoint"
+            },
+            {
+              "kind": "field",
+              "name": "completed_iterations"
+            }
+          ],
+          "role": "checkpoint",
+          "scope": "included-template"
+        },
+        {
+          "path": [
+            {
+              "kind": "field",
+              "name": "termination"
+            },
+            {
+              "kind": "field",
+              "name": "limit"
+            },
+            {
+              "kind": "variant",
+              "name": "deterministic-iterations"
+            },
+            {
+              "kind": "field",
+              "name": "max_iterations"
+            }
+          ],
+          "role": "run-horizon",
+          "scope": "included-template"
+        }
+      ]
+    },
+    {
+      "id": "lns-config/draft-attempts-cover-outputs",
+      "kind": "draft-attempts-cover-outputs",
+      "description": "draft-attempt capacity covers the enabled retained-output maximum",
+      "operands": [
+        {
+          "path": [
+            {
+              "kind": "field",
+              "name": "pre_lns_operators"
+            },
+            {
+              "kind": "field",
+              "name": "entries"
+            },
+            {
+              "kind": "collection-entry-template"
+            },
+            {
+              "kind": "field",
+              "name": "enabled"
+            }
+          ],
+          "role": "enabling-field",
+          "scope": "included-template"
+        },
+        {
+          "path": [
+            {
+              "kind": "field",
+              "name": "pre_lns_operators"
+            },
+            {
+              "kind": "field",
+              "name": "entries"
+            },
+            {
+              "kind": "collection-entry-template"
+            },
+            {
+              "kind": "field",
+              "name": "max_draft_attempts_per_invocation"
+            }
+          ],
+          "role": "draft-attempts",
+          "scope": "included-template"
+        },
+        {
+          "path": [
+            {
+              "kind": "field",
+              "name": "pre_lns_operators"
+            },
+            {
+              "kind": "field",
+              "name": "entries"
+            },
+            {
+              "kind": "collection-entry-template"
+            },
+            {
+              "kind": "field",
+              "name": "max_drafts_per_visit"
+            }
+          ],
+          "role": "retained-output",
+          "scope": "included-template"
+        },
+        {
+          "path": [
+            {
+              "kind": "field",
+              "name": "proposal_refiners"
+            },
+            {
+              "kind": "field",
+              "name": "entries"
+            },
+            {
+              "kind": "collection-entry-template"
+            },
+            {
+              "kind": "field",
+              "name": "enabled"
+            }
+          ],
+          "role": "enabling-field",
+          "scope": "included-template"
+        },
+        {
+          "path": [
+            {
+              "kind": "field",
+              "name": "proposal_refiners"
+            },
+            {
+              "kind": "field",
+              "name": "entries"
+            },
+            {
+              "kind": "collection-entry-template"
+            },
+            {
+              "kind": "field",
+              "name": "max_draft_attempts_per_invocation"
+            }
+          ],
+          "role": "draft-attempts",
+          "scope": "included-template"
+        },
+        {
+          "path": [
+            {
+              "kind": "field",
+              "name": "proposal_refiners"
+            },
+            {
+              "kind": "field",
+              "name": "entries"
+            },
+            {
+              "kind": "collection-entry-template"
+            },
+            {
+              "kind": "field",
+              "name": "max_outputs_per_input"
+            }
+          ],
+          "role": "retained-output",
+          "scope": "included-template"
+        }
+      ]
+    },
+    {
+      "id": "lns-config/enabled-output-positive",
+      "kind": "enabled-output-positive",
+      "description": "an enabled schedule entry retains at least one output",
+      "operands": [
+        {
+          "path": [
+            {
+              "kind": "field",
+              "name": "pre_lns_operators"
+            },
+            {
+              "kind": "field",
+              "name": "entries"
+            },
+            {
+              "kind": "collection-entry-template"
+            },
+            {
+              "kind": "field",
+              "name": "enabled"
+            }
+          ],
+          "role": "enabling-field",
+          "scope": "included-template"
+        },
+        {
+          "path": [
+            {
+              "kind": "field",
+              "name": "pre_lns_operators"
+            },
+            {
+              "kind": "field",
+              "name": "entries"
+            },
+            {
+              "kind": "collection-entry-template"
+            },
+            {
+              "kind": "field",
+              "name": "max_drafts_per_visit"
+            }
+          ],
+          "role": "retained-output",
+          "scope": "included-template"
+        },
+        {
+          "path": [
+            {
+              "kind": "field",
+              "name": "proposal_refiners"
+            },
+            {
+              "kind": "field",
+              "name": "entries"
+            },
+            {
+              "kind": "collection-entry-template"
+            },
+            {
+              "kind": "field",
+              "name": "enabled"
+            }
+          ],
+          "role": "enabling-field",
+          "scope": "included-template"
+        },
+        {
+          "path": [
+            {
+              "kind": "field",
+              "name": "proposal_refiners"
+            },
+            {
+              "kind": "field",
+              "name": "entries"
+            },
+            {
+              "kind": "collection-entry-template"
+            },
+            {
+              "kind": "field",
+              "name": "max_outputs_per_input"
+            }
+          ],
+          "role": "retained-output",
+          "scope": "included-template"
+        }
+      ]
+    },
+    {
+      "id": "lns-config/minimum-weight-at-most-initial",
+      "kind": "minimum-weight-at-most-initial",
+      "description": "segmented-roulette minimum weight does not exceed its initial weight",
+      "operands": [
+        {
+          "path": [
+            {
+              "kind": "field",
+              "name": "neighborhood"
+            },
+            {
+              "kind": "field",
+              "name": "operator_selection"
+            },
+            {
+              "kind": "variant",
+              "name": "segmented-roulette"
+            },
+            {
+              "kind": "field",
+              "name": "config"
+            },
+            {
+              "kind": "field",
+              "name": "initial_weight"
+            }
+          ],
+          "role": "maximum",
+          "scope": "included-template"
+        },
+        {
+          "path": [
+            {
+              "kind": "field",
+              "name": "neighborhood"
+            },
+            {
+              "kind": "field",
+              "name": "operator_selection"
+            },
+            {
+              "kind": "variant",
+              "name": "segmented-roulette"
+            },
+            {
+              "kind": "field",
+              "name": "config"
+            },
+            {
+              "kind": "field",
+              "name": "minimum_weight"
+            }
+          ],
+          "role": "minimum",
+          "scope": "included-template"
+        }
+      ]
+    },
+    {
+      "id": "lns-config/model-feasible-target",
+      "kind": "model-feasible-target",
+      "description": "a configured termination target is model feasible",
+      "operands": []
+    },
+    {
+      "id": "lns-config/platform-stable-count",
+      "kind": "platform-stable-count",
+      "description": "the count is representable on native and wasm32 targets",
+      "operands": []
+    },
+    {
+      "id": "lns-config/refinement-multiplicity-fits-u64",
+      "kind": "refinement-multiplicity-fits-u64",
+      "description": "composed enabled refinement multiplicity fits in u64",
+      "operands": [
+        {
+          "path": [
+            {
+              "kind": "field",
+              "name": "proposal_refiners"
+            },
+            {
+              "kind": "field",
+              "name": "entries"
+            }
+          ],
+          "role": "schedule",
+          "scope": "included-template"
+        },
+        {
+          "path": [
+            {
+              "kind": "field",
+              "name": "proposal_refiners"
+            },
+            {
+              "kind": "field",
+              "name": "entries"
+            },
+            {
+              "kind": "collection-entry-template"
+            },
+            {
+              "kind": "field",
+              "name": "enabled"
+            }
+          ],
+          "role": "enabling-field",
+          "scope": "included-template"
+        },
+        {
+          "path": [
+            {
+              "kind": "field",
+              "name": "proposal_refiners"
+            },
+            {
+              "kind": "field",
+              "name": "entries"
+            },
+            {
+              "kind": "collection-entry-template"
+            },
+            {
+              "kind": "field",
+              "name": "max_outputs_per_input"
+            }
+          ],
+          "role": "retained-output",
+          "scope": "included-template"
+        }
+      ]
+    },
+    {
+      "id": "lns-config/scalar-inclusive-range",
+      "kind": "scalar-inclusive-range",
+      "description": "the configured scalar lies in its inclusive legal range",
+      "operands": []
+    },
+    {
+      "id": "lns-config/stable-id-nonempty",
+      "kind": "stable-id-non-empty",
+      "description": "each configured schedule stable ID is nonempty",
+      "operands": []
+    },
+    {
+      "id": "lns-config/stable-id-unique",
+      "kind": "stable-id-unique",
+      "description": "stable IDs are unique within each ordered schedule",
+      "operands": []
+    },
+    {
+      "id": "lns-config/threshold-score-schema-coverage",
+      "kind": "threshold-score-schema-coverage",
+      "description": "acceptance thresholds exactly cover their score schema",
+      "operands": []
+    },
+    {
+      "id": "lns-config/variant-activation",
+      "kind": "variant-activation",
+      "description": "the field is meaningful only for its declared active variant",
+      "operands": []
+    }
+  ]
+}

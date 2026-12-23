@@ -1,0 +1,607 @@
+# Non-runnable public-corpus staging manifest.
+#
+# Each case needs an importer, independent checker and runnable configuration
+# before it can contribute to solver coverage.
+
+manifest_version = 1
+generated_on = "2026-07-06"
+status = "staged-non-runnable"
+
+[[cases]]
+case_id = "minizinc-staged/latin-squares/07"
+family = "latin-square"
+instance_id = "07"
+model_path = "external:minizinc-benchmarks/latin-squares/latin-squares-fd.mzn"
+data_path = "external:minizinc-benchmarks/latin-squares/07.dzn"
+backend = "pending-importer"
+seed = 0
+checker = "pending:latin-square-output-checker"
+expected_status = "satisfiable"
+objective_sense = "none"
+tier = "nightly"
+baseline_tags = ["public-suite-staged", "finite-domain", "not-too-slow"]
+public_suite = "MiniZinc benchmark corpus"
+source_url = "https://github.com/MiniZinc/minizinc-benchmarks/tree/master/latin-squares"
+runnable = false
+blocked_on = "benchmark runner; MiniZinc importer; checker"
+
+[[cases]]
+case_id = "minizinc-staged/latin-squares/25"
+family = "latin-square"
+instance_id = "25"
+model_path = "external:minizinc-benchmarks/latin-squares/latin-squares-fd.mzn"
+data_path = "external:minizinc-benchmarks/latin-squares/25.dzn"
+backend = "pending-importer"
+seed = 0
+checker = "pending:latin-square-output-checker"
+expected_status = "satisfiable"
+objective_sense = "none"
+tier = "nightly"
+baseline_tags = ["public-suite-staged", "finite-domain", "not-too-slow"]
+public_suite = "MiniZinc benchmark corpus"
+source_url = "https://github.com/MiniZinc/minizinc-benchmarks/tree/master/latin-squares"
+runnable = false
+blocked_on = "benchmark runner; MiniZinc importer; checker; promote only after smaller Latin rows are not too slow"
+
+[[cases]]
+case_id = "minizinc-staged/tc-graph-color/k10_31"
+family = "graph-coloring"
+instance_id = "k10_31"
+model_path = "external:minizinc-benchmarks/tc-graph-color/tcgc2.mzn"
+data_path = "external:minizinc-benchmarks/tc-graph-color/k10_31.dzn"
+backend = "pending-importer"
+seed = 0
+checker = "pending:graph-coloring-output-checker"
+expected_status = "unknown"
+objective_sense = "none"
+tier = "nightly"
+baseline_tags = ["public-suite-staged", "finite-domain", "not-too-slow"]
+public_suite = "MiniZinc benchmark corpus"
+source_url = "https://github.com/MiniZinc/minizinc-benchmarks/tree/master/tc-graph-color"
+runnable = false
+blocked_on = "benchmark runner; MiniZinc importer; checker"
+
+[[cases]]
+case_id = "dimacs-staged/graph-coloring/myciel4"
+family = "graph-coloring"
+instance_id = "myciel4"
+model_path = "external:dimacs-color/myciel4.col"
+data_path = "external:dimacs-color/myciel4.col"
+backend = "pending-importer"
+seed = 0
+checker = "pending:graph-coloring-output-checker"
+expected_status = "optimal"
+expected_objective = 5
+objective_sense = "minimize"
+tier = "daily"
+baseline_tags = ["public-suite-staged", "finite-domain", "known-optimum"]
+public_suite = "DIMACS graph coloring"
+source_url = "https://mat.tepper.cmu.edu/COLOR/instances.html"
+runnable = false
+blocked_on = "dataset access review; DIMACS parser; graph-coloring checker"
+
+[[cases]]
+case_id = "or-library-staged/set-covering/scp41"
+family = "candidate-selection"
+instance_id = "scp41"
+model_path = "external:or-library/scp"
+data_path = "external:or-library/scp41"
+backend = "pending-importer"
+seed = 0
+checker = "pending:set-covering-output-checker"
+expected_status = "unknown"
+objective_sense = "minimize"
+tier = "nightly"
+baseline_tags = ["public-suite-staged", "candidate-selection", "not-too-slow"]
+public_suite = "OR-Library set covering"
+source_url = "https://people.brunel.ac.uk/~mastjjb/jeb/orlib/scpinfo.html"
+runnable = false
+blocked_on = "dataset access review; set-covering importer; checker"
+
+[[cases]]
+case_id = "minizinc-staged/jobshop2/mt06"
+family = "job-shop"
+instance_id = "mt06"
+model_path = "external:minizinc-benchmarks/jobshop2/jobshop.mzn"
+data_path = "external:minizinc-benchmarks/jobshop2/mt06.dzn"
+backend = "pending-importer"
+seed = 0
+checker = "pending:schedule-output-checker"
+expected_status = "optimal"
+expected_objective = 55
+objective_sense = "minimize"
+tier = "daily"
+baseline_tags = ["public-suite-staged", "scheduling", "known-optimum"]
+public_suite = "MiniZinc benchmark corpus"
+source_url = "https://github.com/MiniZinc/minizinc-benchmarks/tree/master/jobshop2"
+runnable = false
+blocked_on = "benchmark runner; MiniZinc importer; schedule checker"
+
+[[cases]]
+case_id = "minizinc-staged/jobshop2/la01"
+family = "job-shop"
+instance_id = "la01"
+model_path = "external:minizinc-benchmarks/jobshop2/jobshop.mzn"
+data_path = "external:minizinc-benchmarks/jobshop2/la01.dzn"
+backend = "pending-importer"
+seed = 0
+checker = "pending:schedule-output-checker"
+expected_status = "optimal"
+expected_objective = 666
+objective_sense = "minimize"
+tier = "nightly"
+baseline_tags = ["public-suite-staged", "scheduling", "known-optimum"]
+public_suite = "MiniZinc benchmark corpus"
+source_url = "https://github.com/MiniZinc/minizinc-benchmarks/tree/master/jobshop2"
+runnable = false
+blocked_on = "benchmark runner; MiniZinc importer; schedule checker"
+
+[[cases]]
+case_id = "pyjobshop-staged/fjsp/brandimarte-mk01"
+family = "flexible-job-shop"
+instance_id = "brandimarte-mk01"
+model_path = "external:pyjobshop-instances/FJSP/Brandimarte/Mk01.fjs"
+data_path = "external:pyjobshop-instances/FJSP/Brandimarte/Mk01.fjs"
+backend = "pending-importer"
+seed = 0
+checker = "pending:flexible-job-shop-output-checker"
+expected_status = "unknown"
+objective_sense = "minimize"
+tier = "nightly"
+baseline_tags = ["public-suite-staged", "scheduling", "not-too-slow"]
+public_suite = "PyJobShop instances"
+source_url = "https://github.com/PyJobShop/Instances"
+runnable = false
+blocked_on = "FJSP importer; BKS source; schedule checker"
+
+[[cases]]
+case_id = "minizinc-staged/flexible-jobshop/easy01"
+family = "flexible-job-shop"
+instance_id = "easy01"
+model_path = "external:minizinc-benchmarks/flexible-jobshop/fjsp.mzn"
+data_path = "external:minizinc-benchmarks/flexible-jobshop/easy01.dzn"
+backend = "pending-importer"
+seed = 0
+checker = "pending:flexible-job-shop-output-checker"
+expected_status = "unknown"
+objective_sense = "minimize"
+tier = "nightly"
+baseline_tags = ["public-suite-staged", "scheduling", "not-too-slow"]
+public_suite = "MiniZinc benchmark corpus"
+source_url = "https://github.com/MiniZinc/minizinc-benchmarks/tree/master/flexible-jobshop"
+runnable = false
+blocked_on = "benchmark runner; MiniZinc importer; schedule checker"
+
+[[cases]]
+case_id = "minizinc-staged/rcpsp/00"
+family = "rcpsp"
+instance_id = "00"
+model_path = "external:minizinc-benchmarks/rcpsp/rcpsp.mzn"
+data_path = "external:minizinc-benchmarks/rcpsp/00.dzn"
+backend = "pending-importer"
+seed = 0
+checker = "pending:rcpsp-output-checker"
+expected_status = "unknown"
+objective_sense = "minimize"
+tier = "nightly"
+baseline_tags = ["public-suite-staged", "scheduling", "not-too-slow"]
+public_suite = "MiniZinc benchmark corpus"
+source_url = "https://github.com/MiniZinc/minizinc-benchmarks/tree/master/rcpsp"
+runnable = false
+blocked_on = "benchmark runner; MiniZinc importer; rcpsp checker"
+
+[[cases]]
+case_id = "psplib-staged/j30/j301_1"
+family = "rcpsp"
+instance_id = "j301_1"
+model_path = "external:psplib/j30.sm"
+data_path = "external:psplib/j30/j301_1.sm"
+backend = "pending-importer"
+seed = 0
+checker = "pending:rcpsp-output-checker"
+expected_status = "optimal"
+expected_objective = 43
+objective_sense = "minimize"
+tier = "nightly"
+baseline_tags = ["public-suite-staged", "scheduling", "known-optimum"]
+public_suite = "PSPLIB j30"
+source_url = "https://www.om-db.wi.tum.de/psplib/"
+runnable = false
+blocked_on = "dataset access review; PSPLIB parser; rcpsp checker"
+
+[[cases]]
+case_id = "minizinc-staged/multi-knapsack/mknap2-1"
+family = "multi-knapsack"
+instance_id = "mknap2-1"
+model_path = "external:minizinc-benchmarks/multi-knapsack/mknapsack.mzn"
+data_path = "external:minizinc-benchmarks/multi-knapsack/mknap2-1.dzn"
+backend = "pending-importer"
+seed = 0
+checker = "pending:knapsack-output-checker"
+expected_status = "unknown"
+objective_sense = "maximize"
+tier = "nightly"
+baseline_tags = ["public-suite-staged", "candidate-selection", "not-too-slow"]
+public_suite = "MiniZinc benchmark corpus"
+source_url = "https://github.com/MiniZinc/minizinc-benchmarks/tree/master/multi-knapsack"
+runnable = false
+blocked_on = "benchmark runner; MiniZinc importer; knapsack checker"
+
+[[cases]]
+case_id = "minizinc-staged/multi-knapsack/mknap1-6"
+family = "multi-knapsack"
+instance_id = "mknap1-6"
+model_path = "external:minizinc-benchmarks/multi-knapsack/mknapsack.mzn"
+data_path = "external:minizinc-benchmarks/multi-knapsack/mknap1-6.dzn"
+backend = "pending-importer"
+seed = 0
+checker = "pending:knapsack-output-checker"
+expected_status = "optimal"
+expected_objective = 16537
+objective_sense = "maximize"
+tier = "nightly"
+baseline_tags = ["public-suite-staged", "candidate-selection", "known-optimum"]
+public_suite = "MiniZinc benchmark corpus"
+source_url = "https://github.com/MiniZinc/minizinc-benchmarks/tree/master/multi-knapsack"
+runnable = false
+blocked_on = "benchmark runner; MiniZinc importer; knapsack checker"
+
+[[cases]]
+case_id = "minizinc-staged/vrp/P-n16-k8"
+family = "vehicle-routing"
+instance_id = "P-n16-k8"
+model_path = "external:minizinc-benchmarks/vrp/vrp.mzn"
+data_path = "external:minizinc-benchmarks/vrp/P-n16-k8.vrp.dzn"
+backend = "pending-importer"
+seed = 0
+checker = "pending:vrp-output-checker"
+expected_status = "unknown"
+objective_sense = "minimize"
+tier = "nightly"
+baseline_tags = ["public-suite-staged", "routing", "not-too-slow"]
+public_suite = "MiniZinc benchmark corpus"
+source_url = "https://github.com/MiniZinc/minizinc-benchmarks/tree/master/vrp"
+runnable = false
+blocked_on = "benchmark runner; MiniZinc importer; route checker"
+
+[[cases]]
+case_id = "minizinc-staged/on-call-rostering/4s-10d"
+family = "employee-rostering"
+instance_id = "4s-10d"
+model_path = "external:minizinc-benchmarks/on-call-rostering/oc-roster.mzn"
+data_path = "external:minizinc-benchmarks/on-call-rostering/4s-10d.dzn"
+backend = "pending-importer"
+seed = 0
+checker = "pending:on-call-rostering-output-checker"
+expected_status = "unknown"
+objective_sense = "minimize"
+tier = "daily"
+baseline_tags = ["public-suite-staged", "rostering", "not-too-slow"]
+public_suite = "MiniZinc benchmark corpus"
+source_url = "https://github.com/MiniZinc/minizinc-benchmarks/tree/master/on-call-rostering"
+runnable = false
+blocked_on = "benchmark runner; MiniZinc importer; rostering checker"
+
+[[cases]]
+case_id = "minizinc-staged/roster/chicroster_dataset_2"
+family = "employee-rostering"
+instance_id = "chicroster_dataset_2"
+model_path = "external:minizinc-benchmarks/roster/mznc2009_roster_model.mzn"
+data_path = "external:minizinc-benchmarks/roster/chicroster_dataset_2.dzn"
+backend = "pending-importer"
+seed = 0
+checker = "pending:rostering-output-checker"
+expected_status = "unknown"
+objective_sense = "minimize"
+tier = "nightly"
+baseline_tags = ["public-suite-staged", "rostering", "not-too-slow"]
+public_suite = "MiniZinc benchmark corpus"
+source_url = "https://github.com/MiniZinc/minizinc-benchmarks/tree/master/roster"
+runnable = false
+blocked_on = "benchmark runner; MiniZinc importer; rostering checker"
+
+[[cases]]
+case_id = "solomon-staged/vrptw/c101-100"
+family = "vehicle-routing-time-windows"
+instance_id = "c101-100"
+model_path = "external:solomon-vrptw"
+data_path = "external:solomon-vrptw/c101"
+backend = "pending-importer"
+seed = 0
+checker = "pending:vrptw-output-checker"
+expected_status = "unknown"
+objective_sense = "minimize"
+tier = "release"
+baseline_tags = ["public-suite-staged", "routing", "not-too-slow"]
+public_suite = "SINTEF Solomon VRPTW benchmark"
+source_url = "https://www.sintef.no/projectweb/top/vrptw/solomon-benchmark/"
+runnable = false
+blocked_on = "dataset access review; vrptw importer; route checker"
+
+[[cases]]
+case_id = "sndlib-staged/circuit-allocation/polska-explicit"
+family = "circuit_allocation_candidate_paths"
+instance_id = "polska-explicit"
+model_path = "external:sndlib/polska"
+data_path = "external:sndlib/polska/admissible-paths"
+backend = "pending-importer"
+seed = 0
+checker = "pending:network-allocation-checker"
+expected_status = "unknown"
+objective_sense = "maximize"
+tier = "nightly"
+baseline_tags = ["public-suite-staged", "network-allocation", "not-too-slow"]
+public_suite = "SNDlib"
+source_url = "https://sndlib.put.poznan.pl/networks.overview.action"
+runnable = false
+blocked_on = "data policy; benchmark runner; SNDlib parser; explicit admissible-path importer; objective convention"
+
+[[cases]]
+case_id = "topology-zoo-staged/edge-disjoint-paths/abilene-ksp"
+family = "edge_disjoint_paths"
+instance_id = "abilene-ksp"
+model_path = "external:internet-topology-zoo/Abilene"
+data_path = "generated:deterministic-demand-pairs"
+backend = "pending-importer"
+seed = 0
+checker = "pending:network-allocation-checker"
+expected_status = "unknown"
+objective_sense = "maximize"
+tier = "nightly"
+baseline_tags = ["public-suite-staged", "network-allocation", "not-too-slow"]
+public_suite = "Internet Topology Zoo"
+source_url = "https://github.com/mroughan/InternetTopologyZoo"
+runnable = false
+blocked_on = "benchmark runner; topology parser; deterministic demand generator; K-shortest candidate-path policy"
+
+[[cases]]
+case_id = "mp-edp-staged/edge-disjoint-paths/steinb4-com10"
+family = "edge_disjoint_paths"
+instance_id = "steinb4-com10"
+model_path = "external:mp-edp/data/bench_edp/steinb4.txt_com10_ins1"
+data_path = "external:mp-edp/data/bench_edp/steinb4.txt_com10_ins1"
+backend = "pending-importer"
+seed = 0
+checker = "pending:network-allocation-checker"
+expected_status = "unknown"
+objective_sense = "maximize"
+tier = "nightly"
+baseline_tags = ["public-suite-staged", "network-allocation", "edge-disjoint-paths", "not-too-slow"]
+public_suite = "MP_EDP"
+source_url = "https://github.com/cdebacco/MP_EDP"
+runnable = false
+blocked_on = "MP_EDP parser; LSGraph-derived benchmark data-policy review; benchmark runner; objective/bound policy"
+
+[[cases]]
+case_id = "rsainstances-staged/routing-wavelength-assignment/nsf14-generated-demands"
+family = "routing_wavelength_assignment"
+instance_id = "nsf14-generated-demands"
+model_path = "external:rsainstances/topologies/14n-42m-NSF"
+data_path = "generated:deterministic-rwa-demands-wavelengths-4"
+backend = "pending-importer"
+seed = 0
+checker = "pending:network-allocation-checker"
+expected_status = "unknown"
+objective_sense = "maximize"
+tier = "nightly"
+baseline_tags = ["public-suite-staged", "network-allocation", "rwa", "not-too-slow"]
+public_suite = "RSAinstances topology corpus"
+source_url = "https://github.com/exactasmache/RSAinstances"
+runnable = false
+blocked_on = "benchmark runner; RSA/RWA parser policy; deterministic K-path and wavelength-set generator"
+
+[[cases]]
+case_id = "glados-staged/rome-graphs/small-sample"
+family = "graph-layout"
+instance_id = "rome-small-sample"
+model_path = "external:glados/rome-graphs"
+data_path = "external:glados/rome-graphs/small-sample"
+backend = "pending-importer"
+seed = 0
+checker = "pending:layout-validity-checker"
+expected_status = "unknown"
+objective_sense = "minimize"
+tier = "nightly"
+baseline_tags = ["public-suite-staged", "diagram-layout", "classic-graph-layout", "not-too-slow"]
+public_suite = "GLaDOS / Rome graphs"
+source_url = "https://visdunneright.github.io/gd_benchmark_sets/"
+runnable = false
+blocked_on = "benchmark runner; data policy; graph parser; reusable layout checker; baseline runner"
+
+[[cases]]
+case_id = "glados-staged/north-dags/small-dag-sample"
+family = "layered-graph-layout"
+instance_id = "north-dag-small-sample"
+model_path = "external:glados/north-dags"
+data_path = "external:glados/north-dags/small-dag-sample"
+backend = "pending-importer"
+seed = 0
+checker = "pending:layered-layout-validity-checker"
+expected_status = "unknown"
+objective_sense = "minimize"
+tier = "nightly"
+baseline_tags = ["public-suite-staged", "diagram-layout", "dag-layout", "not-too-slow"]
+public_suite = "GLaDOS / AT&T North DAGs"
+source_url = "https://visdunneright.github.io/gd_benchmark_sets/"
+runnable = false
+blocked_on = "benchmark runner; data policy; DAG parser; reusable layout checker; baseline runner"
+
+[[cases]]
+case_id = "glados-staged/randdag-dagmar/small-sample"
+family = "layered-graph-layout"
+instance_id = "randdag-dagmar-small-sample"
+model_path = "external:glados/randdag-dagmar"
+data_path = "external:glados/randdag-dagmar/small-sample"
+backend = "pending-importer"
+seed = 0
+checker = "pending:layout-validity-checker"
+expected_status = "unknown"
+objective_sense = "minimize"
+tier = "nightly"
+baseline_tags = ["public-suite-staged", "diagram-layout", "dag-layout", "not-too-slow"]
+public_suite = "GLaDOS / RandDAG / DAGmar"
+source_url = "https://visdunneright.github.io/gd_benchmark_sets/"
+runnable = false
+blocked_on = "benchmark runner; RandDAG/DAGmar parser; data policy; reusable layout checker; baseline runner"
+
+[[cases]]
+case_id = "graphdrawing-contest-staged/point-set-crossing/latest-smoke"
+family = "graph-drawing-contest"
+instance_id = "point-set-crossing-latest-smoke"
+model_path = "external:graph-drawing-contest"
+data_path = "external:graph-drawing-contest/latest-smoke"
+backend = "pending-importer"
+seed = 0
+checker = "pending:crossing-minimization-checker"
+expected_status = "unknown"
+objective_sense = "minimize"
+tier = "nightly"
+baseline_tags = ["public-suite-staged", "diagram-layout", "crossing-minimization", "not-too-slow"]
+public_suite = "Graph Drawing Contest / Challenge"
+source_url = "https://graphdrawing.unipg.it/gdcontest/"
+runnable = false
+blocked_on = "benchmark runner; contest data policy; point-set parser; crossing checker"
+
+[[cases]]
+case_id = "gd-collection-staged/manual-drawings/sample"
+family = "graph-layout"
+instance_id = "gd-collection-v1-sample"
+model_path = "external:gd-collection-v1"
+data_path = "external:gd-collection-v1/geg-sample"
+backend = "pending-importer"
+seed = 0
+checker = "pending:layout-quality-metric-checker"
+expected_status = "unknown"
+objective_sense = "minimize"
+tier = "nightly"
+baseline_tags = ["public-suite-staged", "diagram-layout", "human-drawn", "quality-metrics"]
+public_suite = "GD Collection v1"
+source_url = "https://github.com/hegetim/gd-collection"
+runnable = false
+blocked_on = "benchmark runner; GEG/DOT geometry parser; CC BY-SA data policy; metric extractor; baseline runner"
+
+[[cases]]
+case_id = "bpmn-miwg-staged/reference/A.1.0"
+family = "bpmn-diagram-layout"
+instance_id = "A.1.0"
+model_path = "external:bpmn-miwg-test-suite/Reference/A.1.0.bpmn"
+data_path = "external:bpmn-miwg-test-suite/Reference/A.1.0.png"
+backend = "pending-importer"
+seed = 0
+checker = "pending:bpmn-diagram-interchange-checker"
+expected_status = "unknown"
+objective_sense = "minimize"
+tier = "daily"
+baseline_tags = ["public-suite-staged", "diagram-layout", "bpmn", "interchange"]
+public_suite = "BPMN MIWG test suite"
+source_url = "https://github.com/bpmn-miwg/bpmn-miwg-test-suite"
+runnable = false
+blocked_on = "benchmark runner; BPMN XML parser; diagram interchange checker; reference image comparison policy; baseline renderer"
+
+[[cases]]
+case_id = "bpmai-staged/process-models/small-sample"
+family = "bpmn-diagram-layout"
+instance_id = "bpmai-small-sample"
+model_path = "external:bpmai/process-models"
+data_path = "external:zenodo/3758705"
+backend = "pending-importer"
+seed = 0
+checker = "pending:bpmn-layout-validity-checker"
+expected_status = "unknown"
+objective_sense = "minimize"
+tier = "nightly"
+baseline_tags = ["public-suite-staged", "diagram-layout", "bpmn", "process-models"]
+public_suite = "BPMAI"
+source_url = "https://zenodo.org/records/3758705"
+runnable = false
+blocked_on = "benchmark runner; BPMAI data policy; BPMN/process parser; lane/label checker; baseline renderer"
+
+[[cases]]
+case_id = "sap-sam-staged/process-models/manual-research"
+family = "bpmn-diagram-layout"
+instance_id = "sap-sam-manual-research"
+model_path = "external:sap-sam"
+data_path = "external:zenodo/7012043"
+backend = "pending-importer"
+seed = 0
+checker = "pending:bpmn-layout-validity-checker"
+expected_status = "unknown"
+objective_sense = "minimize"
+tier = "manual"
+baseline_tags = ["public-suite-staged", "diagram-layout", "bpmn", "manual-research"]
+public_suite = "SAP-SAM"
+source_url = "https://zenodo.org/records/7012043"
+runnable = false
+blocked_on = "manual research only until non-commercial/research terms, size, parser, and checker policy are resolved"
+
+[[cases]]
+case_id = "bpmn-staged/camunda-research/training-sample"
+family = "bpmn-diagram-layout"
+instance_id = "camunda-training-sample"
+model_path = "external:camunda-bpmn-for-research"
+data_path = "external:camunda-bpmn-for-research/training-sample"
+backend = "pending-importer"
+seed = 0
+checker = "pending:bpmn-layout-validity-checker"
+expected_status = "unknown"
+objective_sense = "minimize"
+tier = "nightly"
+baseline_tags = ["public-suite-staged", "diagram-layout", "bpmn", "not-too-slow"]
+public_suite = "Camunda bpmn-for-research"
+source_url = "https://github.com/camunda/bpmn-for-research"
+runnable = false
+blocked_on = "benchmark runner; research-use data policy; BPMN parser; lane and label checker; baseline runner"
+
+[[cases]]
+case_id = "bpmn-github-staged/process-diagrams/small-sample"
+family = "bpmn-diagram-layout"
+instance_id = "bpmn-github-small-sample"
+model_path = "external:bpmn-on-github"
+data_path = "external:bpmn-on-github/small-sample"
+backend = "pending-importer"
+seed = 0
+checker = "pending:bpmn-layout-validity-checker"
+expected_status = "unknown"
+objective_sense = "minimize"
+tier = "nightly"
+baseline_tags = ["public-suite-staged", "diagram-layout", "bpmn", "github-corpus"]
+public_suite = "BPMN-on-GitHub-style corpora"
+source_url = "https://doi.org/10.1007/978-3-031-61057-8_17"
+runnable = false
+blocked_on = "benchmark runner; corpus construction policy; BPMN parser; layout checker; baseline renderer"
+
+[[cases]]
+case_id = "uml-layout-staged/quality-checking/labeled-class-diagrams"
+family = "uml-class-layout"
+instance_id = "labeled-class-diagrams"
+model_path = "external:uml-layout-quality"
+data_path = "external:zenodo/5037744"
+backend = "pending-importer"
+seed = 0
+checker = "pending:uml-layout-quality-metric-checker"
+expected_status = "unknown"
+objective_sense = "minimize"
+tier = "nightly"
+baseline_tags = ["public-suite-staged", "diagram-layout", "uml", "quality-labels"]
+public_suite = "UML class diagrams for layout quality checking"
+source_url = "https://zenodo.org/records/5037744"
+runnable = false
+blocked_on = "benchmark runner; data policy; feature/image parser; layout metric mapping; baseline runner"
+
+[[cases]]
+case_id = "topology-zoo-staged/diagram-layout/abilene-geographic"
+family = "topology-diagram-layout"
+instance_id = "abilene-geographic"
+model_path = "external:internet-topology-zoo/Abilene"
+data_path = "external:internet-topology-zoo/Abilene.graphml"
+backend = "pending-importer"
+seed = 0
+checker = "pending:topology-layout-validity-checker"
+expected_status = "unknown"
+objective_sense = "minimize"
+tier = "nightly"
+baseline_tags = ["public-suite-staged", "diagram-layout", "topology-map", "not-too-slow"]
+public_suite = "Internet Topology Zoo"
+source_url = "https://github.com/mroughan/InternetTopologyZoo"
+runnable = false
+blocked_on = "benchmark runner; GraphML/GML parser; geographic coordinate policy; reusable layout checker; baseline runner"

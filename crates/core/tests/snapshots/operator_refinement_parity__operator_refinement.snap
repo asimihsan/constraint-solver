@@ -1,0 +1,5427 @@
+---
+source: crates/core/tests/operator_refinement_parity.rs
+expression: "snapshot_parity_support::pretty_json(&fixture::canonical_bytes())"
+---
+{
+  "ordinary": {
+    "schema_version": 20,
+    "run_id": "run:refinement-ordinary",
+    "effective_config_id": "6d4c38fdfe79d7d27e70aea7f9fcd971e751c84b6e4fa62688e21463af9f1fd3",
+    "evidence_policy": {
+      "kind": "SyntheticFixture",
+      "max_final_violations": 5,
+      "max_referenced_payload_bytes_per_visit": 65536,
+      "max_referenced_subjects_per_visit": 256
+    },
+    "events": [
+      {
+        "event": "search-run-started-transition",
+        "record": {
+          "record_ordinal": 0,
+          "visit": {
+            "run_id": "run:refinement-ordinary",
+            "ordinal": 0
+          },
+          "initial_score": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                10,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "initial_fingerprint": "focus:10"
+        }
+      },
+      {
+        "event": "step-decision",
+        "record": {
+          "record_ordinal": 1,
+          "identity": {
+            "run_id": "run:refinement-ordinary",
+            "outer_iteration": 0,
+            "execution": "ordinary",
+            "phase_instance_ordinal": null,
+            "trajectory_ordinal": null,
+            "step_decision_ordinal": 0
+          },
+          "neighborhood": {
+            "name": "pool",
+            "selector_id": "multi-repair-selector",
+            "free_entities": [
+              "entity:focus"
+            ],
+            "frozen_entities": [],
+            "dirty_regions": [],
+            "reason": "",
+            "source_labels": [],
+            "expansions": [],
+            "difficulty_decision": null,
+            "sampling_decision": null,
+            "operator_selection": null
+          },
+          "outcome": "proposals-evaluated"
+        }
+      },
+      {
+        "event": "operator-visit",
+        "record": {
+          "record_ordinal": 2,
+          "schema_version": 4,
+          "id": {
+            "run_id": "run:refinement-ordinary",
+            "parent": {
+              "kind": "neighborhood",
+              "step": {
+                "run_id": "run:refinement-ordinary",
+                "outer_iteration": 0,
+                "execution": "ordinary",
+                "phase_instance_ordinal": null,
+                "trajectory_ordinal": null,
+                "step_decision_ordinal": 0
+              },
+              "occurrence": {
+                "kind": "selected",
+                "selection_ordinal": 0,
+                "sweep_round": null,
+                "record_index": 0
+              }
+            },
+            "parent_visit_ordinal": 0
+          },
+          "role": "neighborhood-repair",
+          "parent": {
+            "kind": "neighborhood",
+            "step": {
+              "run_id": "run:refinement-ordinary",
+              "outer_iteration": 0,
+              "execution": "ordinary",
+              "phase_instance_ordinal": null,
+              "trajectory_ordinal": null,
+              "step_decision_ordinal": 0
+            },
+            "occurrence": {
+              "kind": "selected",
+              "selection_ordinal": 0,
+              "sweep_round": null,
+              "record_index": 0
+            },
+            "selection_record": {
+              "operator_id": "operator:pool",
+              "eligibility": "eligible",
+              "static_weight": 1,
+              "current_weight": 1,
+              "probability_per_mille": 1000,
+              "segment": {
+                "index": 0,
+                "event_count": 0,
+                "quality_reward_sum": 0,
+                "reliability_reward_sum": 0
+              },
+              "latest_reaction": null,
+              "ucb": null,
+              "selected": true
+            },
+            "action": {
+              "operator_id": "operator:pool",
+              "destroy": {
+                "selector": {
+                  "selector_id": "multi-repair-selector"
+                }
+              },
+              "repair_operator_id": "repair:default",
+              "repair_config_id": "repair-config:default",
+              "size_bucket": null,
+              "destroy_severity": null,
+              "repair_mode": null,
+              "repair_budget": null,
+              "repair_pool": null
+            },
+            "source_visit": {
+              "run_id": "run:refinement-ordinary",
+              "ordinal": 0
+            }
+          },
+          "outcome": {
+            "kind": "candidates-realized",
+            "proposal_count": 1
+          },
+          "domain_evidence": []
+        }
+      },
+      {
+        "event": "operator-visit",
+        "record": {
+          "record_ordinal": 3,
+          "schema_version": 4,
+          "id": {
+            "run_id": "run:refinement-ordinary",
+            "parent": {
+              "kind": "proposal-refinement",
+              "candidate": {
+                "source_candidate_id": "candidate:base",
+                "source_pool_rank": 0,
+                "source_assignment_fingerprint": "finite-domain|12:entity:focus=8;",
+                "refinement_path": []
+              },
+              "schedule_slot": 0
+            },
+            "parent_visit_ordinal": 0
+          },
+          "role": "proposal-refinement",
+          "parent": {
+            "kind": "proposal-refinement",
+            "candidate": {
+              "source_candidate_id": "candidate:base",
+              "source_pool_rank": 0,
+              "source_assignment_fingerprint": "finite-domain|12:entity:focus=8;",
+              "refinement_path": []
+            },
+            "schedule_slot": 0,
+            "operator_id": "refine:branch",
+            "source_visit": {
+              "run_id": "run:refinement-ordinary",
+              "ordinal": 0
+            }
+          },
+          "outcome": {
+            "kind": "candidates-realized",
+            "proposal_count": 2
+          },
+          "domain_evidence": [
+            {
+              "schema_version": 1,
+              "evidence_kind": "fixture.refinement",
+              "evidence_schema_version": 1,
+              "subject_id": "branch:0",
+              "payload_digest": {
+                "algorithm": "sha256",
+                "encoding": "lower-hex",
+                "value": "ae44e11fdc142a8be26033b48c2694d0fd524bf36d3bdace54bde94726e0b9b3"
+              },
+              "payload_bytes": 8,
+              "subject_count": 1
+            },
+            {
+              "schema_version": 1,
+              "evidence_kind": "fixture.refinement",
+              "evidence_schema_version": 1,
+              "subject_id": "branch:1",
+              "payload_digest": {
+                "algorithm": "sha256",
+                "encoding": "lower-hex",
+                "value": "3bfa68b4dc871d6356ed5c21e1f4a20d6f26931a99129ae44f43438e75bbf6ed"
+              },
+              "payload_bytes": 8,
+              "subject_count": 1
+            }
+          ],
+          "refinement_work": {
+            "rng": {
+              "algorithm": "constraint-solver-pcg64dxsm-blake3-v2",
+              "seed": "97",
+              "stream_id": "proposal-refinement:68a216b426e7b1d7384ab496f347e202e3e6fd1dfebd688df8c588e2d919d85f",
+              "draws": "1"
+            },
+            "rng_draws": "1",
+            "draft_attempts": {
+              "reset_identity": "proposal-refinement:68a216b426e7b1d7384ab496f347e202e3e6fd1dfebd688df8c588e2d919d85f",
+              "maximum": 2,
+              "requested": 2,
+              "reserved": 2,
+              "returned": 2,
+              "discarded": 0,
+              "remaining": 0,
+              "exhausted": true
+            }
+          }
+        }
+      },
+      {
+        "event": "operator-visit",
+        "record": {
+          "record_ordinal": 4,
+          "schema_version": 4,
+          "id": {
+            "run_id": "run:refinement-ordinary",
+            "parent": {
+              "kind": "proposal-refinement",
+              "candidate": {
+                "source_candidate_id": "candidate:base",
+                "source_pool_rank": 0,
+                "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                "refinement_path": [
+                  {
+                    "schedule_slot": 0,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 0
+                  }
+                ]
+              },
+              "schedule_slot": 1
+            },
+            "parent_visit_ordinal": 0
+          },
+          "role": "proposal-refinement",
+          "parent": {
+            "kind": "proposal-refinement",
+            "candidate": {
+              "source_candidate_id": "candidate:base",
+              "source_pool_rank": 0,
+              "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+              "refinement_path": [
+                {
+                  "schedule_slot": 0,
+                  "visit_ordinal": 0,
+                  "child_ordinal": 0
+                }
+              ]
+            },
+            "schedule_slot": 1,
+            "operator_id": "refine:converge",
+            "source_visit": {
+              "run_id": "run:refinement-ordinary",
+              "ordinal": 0
+            }
+          },
+          "outcome": {
+            "kind": "candidates-realized",
+            "proposal_count": 1
+          },
+          "domain_evidence": [
+            {
+              "schema_version": 1,
+              "evidence_kind": "fixture.refinement",
+              "evidence_schema_version": 1,
+              "subject_id": "converge:0",
+              "payload_digest": {
+                "algorithm": "sha256",
+                "encoding": "lower-hex",
+                "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+              },
+              "payload_bytes": 10,
+              "subject_count": 1
+            }
+          ],
+          "refinement_work": {
+            "rng": {
+              "algorithm": "constraint-solver-pcg64dxsm-blake3-v2",
+              "seed": "97",
+              "stream_id": "proposal-refinement:29f15601c24562cbba78c2edafc3ba2dec428e975837787cdc532449ae05745f",
+              "draws": "0"
+            },
+            "rng_draws": "0",
+            "draft_attempts": {
+              "reset_identity": "proposal-refinement:29f15601c24562cbba78c2edafc3ba2dec428e975837787cdc532449ae05745f",
+              "maximum": 1,
+              "requested": 1,
+              "reserved": 1,
+              "returned": 1,
+              "discarded": 0,
+              "remaining": 0,
+              "exhausted": true
+            }
+          }
+        }
+      },
+      {
+        "event": "operator-visit",
+        "record": {
+          "record_ordinal": 5,
+          "schema_version": 4,
+          "id": {
+            "run_id": "run:refinement-ordinary",
+            "parent": {
+              "kind": "proposal-refinement",
+              "candidate": {
+                "source_candidate_id": "candidate:base",
+                "source_pool_rank": 0,
+                "source_assignment_fingerprint": "finite-domain|12:entity:focus=5;",
+                "refinement_path": [
+                  {
+                    "schedule_slot": 0,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 1
+                  }
+                ]
+              },
+              "schedule_slot": 1
+            },
+            "parent_visit_ordinal": 0
+          },
+          "role": "proposal-refinement",
+          "parent": {
+            "kind": "proposal-refinement",
+            "candidate": {
+              "source_candidate_id": "candidate:base",
+              "source_pool_rank": 0,
+              "source_assignment_fingerprint": "finite-domain|12:entity:focus=5;",
+              "refinement_path": [
+                {
+                  "schedule_slot": 0,
+                  "visit_ordinal": 0,
+                  "child_ordinal": 1
+                }
+              ]
+            },
+            "schedule_slot": 1,
+            "operator_id": "refine:converge",
+            "source_visit": {
+              "run_id": "run:refinement-ordinary",
+              "ordinal": 0
+            }
+          },
+          "outcome": {
+            "kind": "candidates-realized",
+            "proposal_count": 1
+          },
+          "domain_evidence": [
+            {
+              "schema_version": 1,
+              "evidence_kind": "fixture.refinement",
+              "evidence_schema_version": 1,
+              "subject_id": "converge:1",
+              "payload_digest": {
+                "algorithm": "sha256",
+                "encoding": "lower-hex",
+                "value": "0911c13447dd30bd68e88f1ef650c3f52a8e39dece6015d4ec215a4848f56286"
+              },
+              "payload_bytes": 10,
+              "subject_count": 1
+            }
+          ],
+          "refinement_work": {
+            "rng": {
+              "algorithm": "constraint-solver-pcg64dxsm-blake3-v2",
+              "seed": "97",
+              "stream_id": "proposal-refinement:191158b26c24b3f6e2f801ccb8a83dc395ba22f16e52c2e6daed7917bf56466c",
+              "draws": "0"
+            },
+            "rng_draws": "0",
+            "draft_attempts": {
+              "reset_identity": "proposal-refinement:191158b26c24b3f6e2f801ccb8a83dc395ba22f16e52c2e6daed7917bf56466c",
+              "maximum": 1,
+              "requested": 1,
+              "reserved": 1,
+              "returned": 1,
+              "discarded": 0,
+              "remaining": 0,
+              "exhausted": true
+            }
+          }
+        }
+      },
+      {
+        "event": "proposal-refinement-lineage",
+        "record": {
+          "record_ordinal": 6,
+          "schema_version": 5,
+          "root_producing_operator_visit": {
+            "run_id": "run:refinement-ordinary",
+            "parent": {
+              "kind": "neighborhood",
+              "step": {
+                "run_id": "run:refinement-ordinary",
+                "outer_iteration": 0,
+                "execution": "ordinary",
+                "phase_instance_ordinal": null,
+                "trajectory_ordinal": null,
+                "step_decision_ordinal": 0
+              },
+              "occurrence": {
+                "kind": "selected",
+                "selection_ordinal": 0,
+                "sweep_round": null,
+                "record_index": 0
+              }
+            },
+            "parent_visit_ordinal": 0
+          },
+          "root_input_count": 1,
+          "nodes": [
+            {
+              "path": {
+                "backend_pool_rank": 0,
+                "steps": [
+                  {
+                    "schedule_slot": 0,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 0
+                  }
+                ]
+              },
+              "assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+              "producing_operator_visit": {
+                "run_id": "run:refinement-ordinary",
+                "parent": {
+                  "kind": "proposal-refinement",
+                  "candidate": {
+                    "source_candidate_id": "candidate:base",
+                    "source_pool_rank": 0,
+                    "source_assignment_fingerprint": "finite-domain|12:entity:focus=8;",
+                    "refinement_path": []
+                  },
+                  "schedule_slot": 0
+                },
+                "parent_visit_ordinal": 0
+              },
+              "domain_evidence": [
+                {
+                  "schema_version": 1,
+                  "evidence_kind": "fixture.refinement",
+                  "evidence_schema_version": 1,
+                  "subject_id": "branch:0",
+                  "payload_digest": {
+                    "algorithm": "sha256",
+                    "encoding": "lower-hex",
+                    "value": "ae44e11fdc142a8be26033b48c2694d0fd524bf36d3bdace54bde94726e0b9b3"
+                  },
+                  "payload_bytes": 8,
+                  "subject_count": 1
+                }
+              ]
+            },
+            {
+              "path": {
+                "backend_pool_rank": 0,
+                "steps": [
+                  {
+                    "schedule_slot": 0,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 1
+                  }
+                ]
+              },
+              "assignment_fingerprint": "finite-domain|12:entity:focus=5;",
+              "producing_operator_visit": {
+                "run_id": "run:refinement-ordinary",
+                "parent": {
+                  "kind": "proposal-refinement",
+                  "candidate": {
+                    "source_candidate_id": "candidate:base",
+                    "source_pool_rank": 0,
+                    "source_assignment_fingerprint": "finite-domain|12:entity:focus=8;",
+                    "refinement_path": []
+                  },
+                  "schedule_slot": 0
+                },
+                "parent_visit_ordinal": 0
+              },
+              "domain_evidence": [
+                {
+                  "schema_version": 1,
+                  "evidence_kind": "fixture.refinement",
+                  "evidence_schema_version": 1,
+                  "subject_id": "branch:1",
+                  "payload_digest": {
+                    "algorithm": "sha256",
+                    "encoding": "lower-hex",
+                    "value": "3bfa68b4dc871d6356ed5c21e1f4a20d6f26931a99129ae44f43438e75bbf6ed"
+                  },
+                  "payload_bytes": 8,
+                  "subject_count": 1
+                }
+              ]
+            },
+            {
+              "path": {
+                "backend_pool_rank": 0,
+                "steps": [
+                  {
+                    "schedule_slot": 0,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 0
+                  },
+                  {
+                    "schedule_slot": 1,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 0
+                  }
+                ]
+              },
+              "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+              "producing_operator_visit": {
+                "run_id": "run:refinement-ordinary",
+                "parent": {
+                  "kind": "proposal-refinement",
+                  "candidate": {
+                    "source_candidate_id": "candidate:base",
+                    "source_pool_rank": 0,
+                    "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                    "refinement_path": [
+                      {
+                        "schedule_slot": 0,
+                        "visit_ordinal": 0,
+                        "child_ordinal": 0
+                      }
+                    ]
+                  },
+                  "schedule_slot": 1
+                },
+                "parent_visit_ordinal": 0
+              },
+              "domain_evidence": [
+                {
+                  "schema_version": 1,
+                  "evidence_kind": "fixture.refinement",
+                  "evidence_schema_version": 1,
+                  "subject_id": "converge:0",
+                  "payload_digest": {
+                    "algorithm": "sha256",
+                    "encoding": "lower-hex",
+                    "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                  },
+                  "payload_bytes": 10,
+                  "subject_count": 1
+                }
+              ]
+            },
+            {
+              "path": {
+                "backend_pool_rank": 0,
+                "steps": [
+                  {
+                    "schedule_slot": 0,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 1
+                  },
+                  {
+                    "schedule_slot": 1,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 0
+                  }
+                ]
+              },
+              "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+              "producing_operator_visit": {
+                "run_id": "run:refinement-ordinary",
+                "parent": {
+                  "kind": "proposal-refinement",
+                  "candidate": {
+                    "source_candidate_id": "candidate:base",
+                    "source_pool_rank": 0,
+                    "source_assignment_fingerprint": "finite-domain|12:entity:focus=5;",
+                    "refinement_path": [
+                      {
+                        "schedule_slot": 0,
+                        "visit_ordinal": 0,
+                        "child_ordinal": 1
+                      }
+                    ]
+                  },
+                  "schedule_slot": 1
+                },
+                "parent_visit_ordinal": 0
+              },
+              "domain_evidence": [
+                {
+                  "schema_version": 1,
+                  "evidence_kind": "fixture.refinement",
+                  "evidence_schema_version": 1,
+                  "subject_id": "converge:1",
+                  "payload_digest": {
+                    "algorithm": "sha256",
+                    "encoding": "lower-hex",
+                    "value": "0911c13447dd30bd68e88f1ef650c3f52a8e39dece6015d4ec215a4848f56286"
+                  },
+                  "payload_bytes": 10,
+                  "subject_count": 1
+                }
+              ]
+            }
+          ],
+          "unchanged_outputs": [],
+          "discarded_paths": [],
+          "layer_transitions": [
+            {
+              "schema_version": 1,
+              "schedule_slot": 0,
+              "input_frontier": [
+                {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=8;",
+                  "refinement_path": []
+                }
+              ],
+              "visits": [
+                {
+                  "operator_visit": {
+                    "run_id": "run:refinement-ordinary",
+                    "parent": {
+                      "kind": "proposal-refinement",
+                      "candidate": {
+                        "source_candidate_id": "candidate:base",
+                        "source_pool_rank": 0,
+                        "source_assignment_fingerprint": "finite-domain|12:entity:focus=8;",
+                        "refinement_path": []
+                      },
+                      "schedule_slot": 0
+                    },
+                    "parent_visit_ordinal": 0
+                  },
+                  "disposition": "changed"
+                }
+              ],
+              "aliases": [],
+              "output_frontier": [
+                {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 0
+                    }
+                  ]
+                },
+                {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=5;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "schema_version": 1,
+              "schedule_slot": 1,
+              "input_frontier": [
+                {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 0
+                    }
+                  ]
+                },
+                {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=5;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 1
+                    }
+                  ]
+                }
+              ],
+              "visits": [
+                {
+                  "operator_visit": {
+                    "run_id": "run:refinement-ordinary",
+                    "parent": {
+                      "kind": "proposal-refinement",
+                      "candidate": {
+                        "source_candidate_id": "candidate:base",
+                        "source_pool_rank": 0,
+                        "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                        "refinement_path": [
+                          {
+                            "schedule_slot": 0,
+                            "visit_ordinal": 0,
+                            "child_ordinal": 0
+                          }
+                        ]
+                      },
+                      "schedule_slot": 1
+                    },
+                    "parent_visit_ordinal": 0
+                  },
+                  "disposition": "changed"
+                },
+                {
+                  "operator_visit": {
+                    "run_id": "run:refinement-ordinary",
+                    "parent": {
+                      "kind": "proposal-refinement",
+                      "candidate": {
+                        "source_candidate_id": "candidate:base",
+                        "source_pool_rank": 0,
+                        "source_assignment_fingerprint": "finite-domain|12:entity:focus=5;",
+                        "refinement_path": [
+                          {
+                            "schedule_slot": 0,
+                            "visit_ordinal": 0,
+                            "child_ordinal": 1
+                          }
+                        ]
+                      },
+                      "schedule_slot": 1
+                    },
+                    "parent_visit_ordinal": 0
+                  },
+                  "disposition": "changed"
+                }
+              ],
+              "aliases": [
+                {
+                  "schema_version": 1,
+                  "discarded_path": {
+                    "backend_pool_rank": 0,
+                    "steps": [
+                      {
+                        "schedule_slot": 0,
+                        "visit_ordinal": 0,
+                        "child_ordinal": 1
+                      },
+                      {
+                        "schedule_slot": 1,
+                        "visit_ordinal": 0,
+                        "child_ordinal": 0
+                      }
+                    ]
+                  },
+                  "retained_path": {
+                    "backend_pool_rank": 0,
+                    "steps": [
+                      {
+                        "schedule_slot": 0,
+                        "visit_ordinal": 0,
+                        "child_ordinal": 0
+                      },
+                      {
+                        "schedule_slot": 1,
+                        "visit_ordinal": 0,
+                        "child_ordinal": 0
+                      }
+                    ]
+                  },
+                  "assignment_fingerprint": "finite-domain|12:entity:focus=4;"
+                }
+              ],
+              "output_frontier": [
+                {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 0
+                    },
+                    {
+                      "schedule_slot": 1,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "rollback_boundaries": [],
+          "retained": [
+            {
+              "candidate_id": "refinement:final:0",
+              "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+              "path": {
+                "backend_pool_rank": 0,
+                "steps": [
+                  {
+                    "schedule_slot": 0,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 0
+                  },
+                  {
+                    "schedule_slot": 1,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 0
+                  }
+                ]
+              },
+              "producing_operator_visit": {
+                "run_id": "run:refinement-ordinary",
+                "parent": {
+                  "kind": "proposal-refinement",
+                  "candidate": {
+                    "source_candidate_id": "candidate:base",
+                    "source_pool_rank": 0,
+                    "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                    "refinement_path": [
+                      {
+                        "schedule_slot": 0,
+                        "visit_ordinal": 0,
+                        "child_ordinal": 0
+                      }
+                    ]
+                  },
+                  "schedule_slot": 1
+                },
+                "parent_visit_ordinal": 0
+              },
+              "domain_evidence": [
+                {
+                  "schema_version": 1,
+                  "evidence_kind": "fixture.refinement",
+                  "evidence_schema_version": 1,
+                  "subject_id": "converge:0",
+                  "payload_digest": {
+                    "algorithm": "sha256",
+                    "encoding": "lower-hex",
+                    "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                  },
+                  "payload_bytes": 10,
+                  "subject_count": 1
+                }
+              ]
+            }
+          ],
+          "aliases": [
+            {
+              "schema_version": 1,
+              "discarded_path": {
+                "backend_pool_rank": 0,
+                "steps": [
+                  {
+                    "schedule_slot": 0,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 1
+                  },
+                  {
+                    "schedule_slot": 1,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 0
+                  }
+                ]
+              },
+              "retained_path": {
+                "backend_pool_rank": 0,
+                "steps": [
+                  {
+                    "schedule_slot": 0,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 0
+                  },
+                  {
+                    "schedule_slot": 1,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 0
+                  }
+                ]
+              },
+              "assignment_fingerprint": "finite-domain|12:entity:focus=4;"
+            }
+          ]
+        }
+      },
+      {
+        "event": "trial-rollback-transition",
+        "record": {
+          "record_ordinal": 7,
+          "proposal": {
+            "step": {
+              "run_id": "run:refinement-ordinary",
+              "outer_iteration": 0,
+              "execution": "ordinary",
+              "phase_instance_ordinal": null,
+              "trajectory_ordinal": null,
+              "step_decision_ordinal": 0
+            },
+            "proposal_ordinal": 0,
+            "repair_pool_rank": 0,
+            "candidate_id": "refinement:final:0",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+            "neighborhood_candidate_id": "pool",
+            "producing_operator_visit": {
+              "run_id": "run:refinement-ordinary",
+              "parent": {
+                "kind": "proposal-refinement",
+                "candidate": {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 0
+                    }
+                  ]
+                },
+                "schedule_slot": 1
+              },
+              "parent_visit_ordinal": 0
+            },
+            "domain_evidence": [
+              {
+                "schema_version": 1,
+                "evidence_kind": "fixture.refinement",
+                "evidence_schema_version": 1,
+                "subject_id": "converge:0",
+                "payload_digest": {
+                  "algorithm": "sha256",
+                  "encoding": "lower-hex",
+                  "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                },
+                "payload_bytes": 10,
+                "subject_count": 1
+              }
+            ]
+          },
+          "source_visit": {
+            "run_id": "run:refinement-ordinary",
+            "ordinal": 0
+          }
+        }
+      },
+      {
+        "event": "proposal-decision",
+        "record": {
+          "record_ordinal": 8,
+          "source_visit": {
+            "run_id": "run:refinement-ordinary",
+            "ordinal": 0
+          },
+          "identity": {
+            "step": {
+              "run_id": "run:refinement-ordinary",
+              "outer_iteration": 0,
+              "execution": "ordinary",
+              "phase_instance_ordinal": null,
+              "trajectory_ordinal": null,
+              "step_decision_ordinal": 0
+            },
+            "proposal_ordinal": 0,
+            "repair_pool_rank": 0,
+            "candidate_id": "refinement:final:0",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+            "neighborhood_candidate_id": "pool",
+            "producing_operator_visit": {
+              "run_id": "run:refinement-ordinary",
+              "parent": {
+                "kind": "proposal-refinement",
+                "candidate": {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 0
+                    }
+                  ]
+                },
+                "schedule_slot": 1
+              },
+              "parent_visit_ordinal": 0
+            },
+            "domain_evidence": [
+              {
+                "schema_version": 1,
+                "evidence_kind": "fixture.refinement",
+                "evidence_schema_version": 1,
+                "subject_id": "converge:0",
+                "payload_digest": {
+                  "algorithm": "sha256",
+                  "encoding": "lower-hex",
+                  "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                },
+                "payload_bytes": 10,
+                "subject_count": 1
+              }
+            ]
+          },
+          "effective_config_id": "6d4c38fdfe79d7d27e70aea7f9fcd971e751c84b6e4fa62688e21463af9f1fd3",
+          "operator_action": null,
+          "pre_fingerprint": null,
+          "current_score": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                10,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "best_so_far_before_decision": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                10,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "evaluation": {
+            "evaluated": {
+              "post_fingerprint": null,
+              "candidate_score": {
+                "score": {
+                  "schema": {
+                    "identity": {
+                      "name": "constraint-solver:test-normalized-score",
+                      "version": 1,
+                      "levels": [
+                        "hard",
+                        "soft"
+                      ]
+                    }
+                  },
+                  "values": [
+                    4,
+                    0
+                  ],
+                  "terms": []
+                },
+                "status": "model_feasible"
+              },
+              "memory": null,
+              "acceptance": {
+                "schema_version": 1,
+                "policy": "greedy",
+                "parameters": "greedy",
+                "current": {
+                  "score": {
+                    "schema": {
+                      "identity": {
+                        "name": "constraint-solver:test-normalized-score",
+                        "version": 1,
+                        "levels": [
+                          "hard",
+                          "soft"
+                        ]
+                      }
+                    },
+                    "values": [
+                      10,
+                      0
+                    ],
+                    "terms": []
+                  },
+                  "status": "model_feasible"
+                },
+                "candidate": {
+                  "score": {
+                    "schema": {
+                      "identity": {
+                        "name": "constraint-solver:test-normalized-score",
+                        "version": 1,
+                        "levels": [
+                          "hard",
+                          "soft"
+                        ]
+                      }
+                    },
+                    "values": [
+                      4,
+                      0
+                    ],
+                    "terms": []
+                  },
+                  "status": "model_feasible"
+                },
+                "best": {
+                  "score": {
+                    "schema": {
+                      "identity": {
+                        "name": "constraint-solver:test-normalized-score",
+                        "version": 1,
+                        "levels": [
+                          "hard",
+                          "soft"
+                        ]
+                      }
+                    },
+                    "values": [
+                      10,
+                      0
+                    ],
+                    "terms": []
+                  },
+                  "status": "model_feasible"
+                },
+                "outcome": "AcceptedImprovement",
+                "reason": "improves-current"
+              }
+            }
+          },
+          "accepted_set_member": true,
+          "selected": true,
+          "disposition": "selected-applied"
+        }
+      },
+      {
+        "event": "applied-state-transition",
+        "record": {
+          "record_ordinal": 9,
+          "before_visit": {
+            "run_id": "run:refinement-ordinary",
+            "ordinal": 0
+          },
+          "result_visit": {
+            "run_id": "run:refinement-ordinary",
+            "ordinal": 1
+          },
+          "step": {
+            "run_id": "run:refinement-ordinary",
+            "outer_iteration": 0,
+            "execution": "ordinary",
+            "phase_instance_ordinal": null,
+            "trajectory_ordinal": null,
+            "step_decision_ordinal": 0
+          },
+          "selected_proposal": {
+            "step": {
+              "run_id": "run:refinement-ordinary",
+              "outer_iteration": 0,
+              "execution": "ordinary",
+              "phase_instance_ordinal": null,
+              "trajectory_ordinal": null,
+              "step_decision_ordinal": 0
+            },
+            "proposal_ordinal": 0,
+            "repair_pool_rank": 0,
+            "candidate_id": "refinement:final:0",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+            "neighborhood_candidate_id": "pool",
+            "producing_operator_visit": {
+              "run_id": "run:refinement-ordinary",
+              "parent": {
+                "kind": "proposal-refinement",
+                "candidate": {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 0
+                    }
+                  ]
+                },
+                "schedule_slot": 1
+              },
+              "parent_visit_ordinal": 0
+            },
+            "domain_evidence": [
+              {
+                "schema_version": 1,
+                "evidence_kind": "fixture.refinement",
+                "evidence_schema_version": 1,
+                "subject_id": "converge:0",
+                "payload_digest": {
+                  "algorithm": "sha256",
+                  "encoding": "lower-hex",
+                  "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                },
+                "payload_bytes": 10,
+                "subject_count": 1
+              }
+            ]
+          },
+          "accepted_proposals": [
+            {
+              "step": {
+                "run_id": "run:refinement-ordinary",
+                "outer_iteration": 0,
+                "execution": "ordinary",
+                "phase_instance_ordinal": null,
+                "trajectory_ordinal": null,
+                "step_decision_ordinal": 0
+              },
+              "proposal_ordinal": 0,
+              "repair_pool_rank": 0,
+              "candidate_id": "refinement:final:0",
+              "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+              "neighborhood_candidate_id": "pool",
+              "producing_operator_visit": {
+                "run_id": "run:refinement-ordinary",
+                "parent": {
+                  "kind": "proposal-refinement",
+                  "candidate": {
+                    "source_candidate_id": "candidate:base",
+                    "source_pool_rank": 0,
+                    "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                    "refinement_path": [
+                      {
+                        "schedule_slot": 0,
+                        "visit_ordinal": 0,
+                        "child_ordinal": 0
+                      }
+                    ]
+                  },
+                  "schedule_slot": 1
+                },
+                "parent_visit_ordinal": 0
+              },
+              "domain_evidence": [
+                {
+                  "schema_version": 1,
+                  "evidence_kind": "fixture.refinement",
+                  "evidence_schema_version": 1,
+                  "subject_id": "converge:0",
+                  "payload_digest": {
+                    "algorithm": "sha256",
+                    "encoding": "lower-hex",
+                    "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                  },
+                  "payload_bytes": 10,
+                  "subject_count": 1
+                }
+              ]
+            }
+          ],
+          "selection_reason": "best-accepted-repair-pool-rank",
+          "from_fingerprint": null,
+          "to_fingerprint": null,
+          "current_score_before": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                10,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "current_score_after": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                4,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "applied_trajectory_length": 1,
+          "disposition": "live-committed"
+        }
+      },
+      {
+        "event": "best-promotion",
+        "record": {
+          "record_ordinal": 10,
+          "causing_visit": {
+            "run_id": "run:refinement-ordinary",
+            "ordinal": 1
+          },
+          "step": {
+            "run_id": "run:refinement-ordinary",
+            "outer_iteration": 0,
+            "execution": "ordinary",
+            "phase_instance_ordinal": null,
+            "trajectory_ordinal": null,
+            "step_decision_ordinal": 0
+          },
+          "causing_proposal": {
+            "step": {
+              "run_id": "run:refinement-ordinary",
+              "outer_iteration": 0,
+              "execution": "ordinary",
+              "phase_instance_ordinal": null,
+              "trajectory_ordinal": null,
+              "step_decision_ordinal": 0
+            },
+            "proposal_ordinal": 0,
+            "repair_pool_rank": 0,
+            "candidate_id": "refinement:final:0",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+            "neighborhood_candidate_id": "pool",
+            "producing_operator_visit": {
+              "run_id": "run:refinement-ordinary",
+              "parent": {
+                "kind": "proposal-refinement",
+                "candidate": {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 0
+                    }
+                  ]
+                },
+                "schedule_slot": 1
+              },
+              "parent_visit_ordinal": 0
+            },
+            "domain_evidence": [
+              {
+                "schema_version": 1,
+                "evidence_kind": "fixture.refinement",
+                "evidence_schema_version": 1,
+                "subject_id": "converge:0",
+                "payload_digest": {
+                  "algorithm": "sha256",
+                  "encoding": "lower-hex",
+                  "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                },
+                "payload_bytes": 10,
+                "subject_count": 1
+              }
+            ]
+          },
+          "previous_best": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                10,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "promoted_best": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                4,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          }
+        }
+      },
+      {
+        "event": "archive-action",
+        "record": {
+          "record_ordinal": 11,
+          "origin_visit": {
+            "run_id": "run:refinement-ordinary",
+            "ordinal": 1
+          },
+          "action": {
+            "iteration": 0,
+            "kind": "inserted",
+            "fingerprint": "focus:4",
+            "source_accepted_iteration": 0,
+            "entry_originating_proposal": {
+              "outer_iteration": 0,
+              "execution": "ordinary",
+              "phase_instance_ordinal": null,
+              "trajectory_ordinal": null,
+              "step_decision_ordinal": 0,
+              "proposal_ordinal": 0,
+              "candidate_id": "refinement:final:0",
+              "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+              "repair_pool_rank": 0,
+              "neighborhood_candidate_id": "pool",
+              "producing_operator_visit": {
+                "run_id": "run:refinement-ordinary",
+                "parent": {
+                  "kind": "proposal-refinement",
+                  "candidate": {
+                    "source_candidate_id": "candidate:base",
+                    "source_pool_rank": 0,
+                    "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                    "refinement_path": [
+                      {
+                        "schedule_slot": 0,
+                        "visit_ordinal": 0,
+                        "child_ordinal": 0
+                      }
+                    ]
+                  },
+                  "schedule_slot": 1
+                },
+                "parent_visit_ordinal": 0
+              },
+              "domain_evidence": [
+                {
+                  "schema_version": 1,
+                  "evidence_kind": "fixture.refinement",
+                  "evidence_schema_version": 1,
+                  "subject_id": "converge:0",
+                  "payload_digest": {
+                    "algorithm": "sha256",
+                    "encoding": "lower-hex",
+                    "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                  },
+                  "payload_bytes": 10,
+                  "subject_count": 1
+                }
+              ]
+            },
+            "causing_proposal": {
+              "outer_iteration": 0,
+              "execution": "ordinary",
+              "phase_instance_ordinal": null,
+              "trajectory_ordinal": null,
+              "step_decision_ordinal": 0,
+              "proposal_ordinal": 0,
+              "candidate_id": "refinement:final:0",
+              "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+              "repair_pool_rank": 0,
+              "neighborhood_candidate_id": "pool",
+              "producing_operator_visit": {
+                "run_id": "run:refinement-ordinary",
+                "parent": {
+                  "kind": "proposal-refinement",
+                  "candidate": {
+                    "source_candidate_id": "candidate:base",
+                    "source_pool_rank": 0,
+                    "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                    "refinement_path": [
+                      {
+                        "schedule_slot": 0,
+                        "visit_ordinal": 0,
+                        "child_ordinal": 0
+                      }
+                    ]
+                  },
+                  "schedule_slot": 1
+                },
+                "parent_visit_ordinal": 0
+              },
+              "domain_evidence": [
+                {
+                  "schema_version": 1,
+                  "evidence_kind": "fixture.refinement",
+                  "evidence_schema_version": 1,
+                  "subject_id": "converge:0",
+                  "payload_digest": {
+                    "algorithm": "sha256",
+                    "encoding": "lower-hex",
+                    "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                  },
+                  "payload_bytes": 10,
+                  "subject_count": 1
+                }
+              ]
+            },
+            "score": {
+              "score": {
+                "schema": {
+                  "identity": {
+                    "name": "constraint-solver:test-normalized-score",
+                    "version": 1,
+                    "levels": [
+                      "hard",
+                      "soft"
+                    ]
+                  }
+                },
+                "values": [
+                  4,
+                  0
+                ],
+                "terms": []
+              },
+              "status": "model_feasible"
+            },
+            "archive_size": 1,
+            "capacity": 16,
+            "retention": "score-only-fallback",
+            "selection_reason": null,
+            "restore_outcome": null
+          },
+          "entry_originating_proposal": {
+            "step": {
+              "run_id": "run:refinement-ordinary",
+              "outer_iteration": 0,
+              "execution": "ordinary",
+              "phase_instance_ordinal": null,
+              "trajectory_ordinal": null,
+              "step_decision_ordinal": 0
+            },
+            "proposal_ordinal": 0,
+            "repair_pool_rank": 0,
+            "candidate_id": "refinement:final:0",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+            "neighborhood_candidate_id": "pool",
+            "producing_operator_visit": {
+              "run_id": "run:refinement-ordinary",
+              "parent": {
+                "kind": "proposal-refinement",
+                "candidate": {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 0
+                    }
+                  ]
+                },
+                "schedule_slot": 1
+              },
+              "parent_visit_ordinal": 0
+            },
+            "domain_evidence": [
+              {
+                "schema_version": 1,
+                "evidence_kind": "fixture.refinement",
+                "evidence_schema_version": 1,
+                "subject_id": "converge:0",
+                "payload_digest": {
+                  "algorithm": "sha256",
+                  "encoding": "lower-hex",
+                  "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                },
+                "payload_bytes": 10,
+                "subject_count": 1
+              }
+            ]
+          },
+          "causing_proposal": {
+            "step": {
+              "run_id": "run:refinement-ordinary",
+              "outer_iteration": 0,
+              "execution": "ordinary",
+              "phase_instance_ordinal": null,
+              "trajectory_ordinal": null,
+              "step_decision_ordinal": 0
+            },
+            "proposal_ordinal": 0,
+            "repair_pool_rank": 0,
+            "candidate_id": "refinement:final:0",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+            "neighborhood_candidate_id": "pool",
+            "producing_operator_visit": {
+              "run_id": "run:refinement-ordinary",
+              "parent": {
+                "kind": "proposal-refinement",
+                "candidate": {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 0
+                    }
+                  ]
+                },
+                "schedule_slot": 1
+              },
+              "parent_visit_ordinal": 0
+            },
+            "domain_evidence": [
+              {
+                "schema_version": 1,
+                "evidence_kind": "fixture.refinement",
+                "evidence_schema_version": 1,
+                "subject_id": "converge:0",
+                "payload_digest": {
+                  "algorithm": "sha256",
+                  "encoding": "lower-hex",
+                  "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                },
+                "payload_bytes": 10,
+                "subject_count": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "event": "terminal-returned-state-transition",
+        "record": {
+          "record_ordinal": 12,
+          "last_searchable_visit": {
+            "run_id": "run:refinement-ordinary",
+            "ordinal": 1
+          },
+          "source": "last-accepted",
+          "requested_restore_outcome": null,
+          "compensation_outcome": null,
+          "returned_score": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                4,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "returned_fingerprint": "focus:4"
+        }
+      }
+    ]
+  },
+  "exploration": {
+    "schema_version": 20,
+    "run_id": "run:refinement-exploration",
+    "effective_config_id": "85f675907224fb33117cac384a5eb9f03051ac3bee90ff69f2c9a631f81cfed6",
+    "evidence_policy": {
+      "kind": "SyntheticFixture",
+      "max_final_violations": 5,
+      "max_referenced_payload_bytes_per_visit": 65536,
+      "max_referenced_subjects_per_visit": 256
+    },
+    "events": [
+      {
+        "event": "search-run-started-transition",
+        "record": {
+          "record_ordinal": 0,
+          "visit": {
+            "run_id": "run:refinement-exploration",
+            "ordinal": 0
+          },
+          "initial_score": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                10,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "initial_fingerprint": "focus:10"
+        }
+      },
+      {
+        "event": "step-decision",
+        "record": {
+          "record_ordinal": 1,
+          "identity": {
+            "run_id": "run:refinement-exploration",
+            "outer_iteration": 0,
+            "execution": {
+              "exploration": "startup"
+            },
+            "phase_instance_ordinal": 0,
+            "trajectory_ordinal": null,
+            "step_decision_ordinal": 0
+          },
+          "neighborhood": null,
+          "outcome": "operator-visits-evaluated"
+        }
+      },
+      {
+        "event": "searchable-restore-transition",
+        "record": {
+          "record_ordinal": 2,
+          "attempt_ordinal": 0,
+          "kind": "exploration-root",
+          "authority": "trajectory-local",
+          "before_visit": {
+            "run_id": "run:refinement-exploration",
+            "ordinal": 0
+          },
+          "source_visit": null,
+          "compensates_attempt_ordinal": null,
+          "outcome": "restored",
+          "result_visit": {
+            "run_id": "run:refinement-exploration",
+            "ordinal": 1
+          }
+        }
+      },
+      {
+        "event": "step-decision",
+        "record": {
+          "record_ordinal": 3,
+          "identity": {
+            "run_id": "run:refinement-exploration",
+            "outer_iteration": 0,
+            "execution": {
+              "exploration": "startup"
+            },
+            "phase_instance_ordinal": 0,
+            "trajectory_ordinal": 0,
+            "step_decision_ordinal": 0
+          },
+          "neighborhood": {
+            "name": "pool",
+            "selector_id": "multi-repair-selector",
+            "free_entities": [
+              "entity:focus"
+            ],
+            "frozen_entities": [],
+            "dirty_regions": [],
+            "reason": "",
+            "source_labels": [],
+            "expansions": [],
+            "difficulty_decision": null,
+            "sampling_decision": null,
+            "operator_selection": null
+          },
+          "outcome": "proposals-evaluated"
+        }
+      },
+      {
+        "event": "operator-visit",
+        "record": {
+          "record_ordinal": 4,
+          "schema_version": 4,
+          "id": {
+            "run_id": "run:refinement-exploration",
+            "parent": {
+              "kind": "neighborhood",
+              "step": {
+                "run_id": "run:refinement-exploration",
+                "outer_iteration": 0,
+                "execution": {
+                  "exploration": "startup"
+                },
+                "phase_instance_ordinal": 0,
+                "trajectory_ordinal": null,
+                "step_decision_ordinal": 0
+              },
+              "occurrence": {
+                "kind": "sweep",
+                "selection_ordinal": 0,
+                "sweep_round": 0,
+                "record_index": 0
+              }
+            },
+            "parent_visit_ordinal": 0
+          },
+          "role": "neighborhood-repair",
+          "parent": {
+            "kind": "neighborhood",
+            "step": {
+              "run_id": "run:refinement-exploration",
+              "outer_iteration": 0,
+              "execution": {
+                "exploration": "startup"
+              },
+              "phase_instance_ordinal": 0,
+              "trajectory_ordinal": null,
+              "step_decision_ordinal": 0
+            },
+            "occurrence": {
+              "kind": "sweep",
+              "selection_ordinal": 0,
+              "sweep_round": 0,
+              "record_index": 0
+            },
+            "selection_record": {
+              "operator_id": "operator:pool",
+              "eligibility": "eligible",
+              "static_weight": 1,
+              "current_weight": 1,
+              "probability_per_mille": 1000,
+              "segment": {
+                "index": 0,
+                "event_count": 0,
+                "quality_reward_sum": 0,
+                "reliability_reward_sum": 0
+              },
+              "latest_reaction": null,
+              "ucb": null,
+              "selected": true
+            },
+            "action": {
+              "operator_id": "operator:pool",
+              "destroy": {
+                "selector": {
+                  "selector_id": "multi-repair-selector"
+                }
+              },
+              "repair_operator_id": "repair:default",
+              "repair_config_id": "repair-config:default",
+              "size_bucket": null,
+              "destroy_severity": null,
+              "repair_mode": null,
+              "repair_budget": null,
+              "repair_pool": null
+            },
+            "source_visit": {
+              "run_id": "run:refinement-exploration",
+              "ordinal": 0
+            }
+          },
+          "outcome": {
+            "kind": "candidates-realized",
+            "proposal_count": 1
+          },
+          "domain_evidence": []
+        }
+      },
+      {
+        "event": "operator-visit",
+        "record": {
+          "record_ordinal": 5,
+          "schema_version": 4,
+          "id": {
+            "run_id": "run:refinement-exploration",
+            "parent": {
+              "kind": "proposal-refinement",
+              "candidate": {
+                "source_candidate_id": "candidate:base",
+                "source_pool_rank": 0,
+                "source_assignment_fingerprint": "finite-domain|12:entity:focus=8;",
+                "refinement_path": []
+              },
+              "schedule_slot": 0
+            },
+            "parent_visit_ordinal": 0
+          },
+          "role": "proposal-refinement",
+          "parent": {
+            "kind": "proposal-refinement",
+            "candidate": {
+              "source_candidate_id": "candidate:base",
+              "source_pool_rank": 0,
+              "source_assignment_fingerprint": "finite-domain|12:entity:focus=8;",
+              "refinement_path": []
+            },
+            "schedule_slot": 0,
+            "operator_id": "refine:branch",
+            "source_visit": {
+              "run_id": "run:refinement-exploration",
+              "ordinal": 1
+            }
+          },
+          "outcome": {
+            "kind": "candidates-realized",
+            "proposal_count": 2
+          },
+          "domain_evidence": [
+            {
+              "schema_version": 1,
+              "evidence_kind": "fixture.refinement",
+              "evidence_schema_version": 1,
+              "subject_id": "branch:0",
+              "payload_digest": {
+                "algorithm": "sha256",
+                "encoding": "lower-hex",
+                "value": "ae44e11fdc142a8be26033b48c2694d0fd524bf36d3bdace54bde94726e0b9b3"
+              },
+              "payload_bytes": 8,
+              "subject_count": 1
+            },
+            {
+              "schema_version": 1,
+              "evidence_kind": "fixture.refinement",
+              "evidence_schema_version": 1,
+              "subject_id": "branch:1",
+              "payload_digest": {
+                "algorithm": "sha256",
+                "encoding": "lower-hex",
+                "value": "3bfa68b4dc871d6356ed5c21e1f4a20d6f26931a99129ae44f43438e75bbf6ed"
+              },
+              "payload_bytes": 8,
+              "subject_count": 1
+            }
+          ],
+          "refinement_work": {
+            "rng": {
+              "algorithm": "constraint-solver-pcg64dxsm-blake3-v2",
+              "seed": "97",
+              "stream_id": "proposal-refinement:cfbb4640df7da3318ec0c9fafd18e3b8f10115020c185cb285f152c5978f9819",
+              "draws": "1"
+            },
+            "rng_draws": "1",
+            "draft_attempts": {
+              "reset_identity": "proposal-refinement:cfbb4640df7da3318ec0c9fafd18e3b8f10115020c185cb285f152c5978f9819",
+              "maximum": 2,
+              "requested": 2,
+              "reserved": 2,
+              "returned": 2,
+              "discarded": 0,
+              "remaining": 0,
+              "exhausted": true
+            }
+          }
+        }
+      },
+      {
+        "event": "operator-visit",
+        "record": {
+          "record_ordinal": 6,
+          "schema_version": 4,
+          "id": {
+            "run_id": "run:refinement-exploration",
+            "parent": {
+              "kind": "proposal-refinement",
+              "candidate": {
+                "source_candidate_id": "candidate:base",
+                "source_pool_rank": 0,
+                "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                "refinement_path": [
+                  {
+                    "schedule_slot": 0,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 0
+                  }
+                ]
+              },
+              "schedule_slot": 1
+            },
+            "parent_visit_ordinal": 0
+          },
+          "role": "proposal-refinement",
+          "parent": {
+            "kind": "proposal-refinement",
+            "candidate": {
+              "source_candidate_id": "candidate:base",
+              "source_pool_rank": 0,
+              "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+              "refinement_path": [
+                {
+                  "schedule_slot": 0,
+                  "visit_ordinal": 0,
+                  "child_ordinal": 0
+                }
+              ]
+            },
+            "schedule_slot": 1,
+            "operator_id": "refine:converge",
+            "source_visit": {
+              "run_id": "run:refinement-exploration",
+              "ordinal": 1
+            }
+          },
+          "outcome": {
+            "kind": "candidates-realized",
+            "proposal_count": 1
+          },
+          "domain_evidence": [
+            {
+              "schema_version": 1,
+              "evidence_kind": "fixture.refinement",
+              "evidence_schema_version": 1,
+              "subject_id": "converge:0",
+              "payload_digest": {
+                "algorithm": "sha256",
+                "encoding": "lower-hex",
+                "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+              },
+              "payload_bytes": 10,
+              "subject_count": 1
+            }
+          ],
+          "refinement_work": {
+            "rng": {
+              "algorithm": "constraint-solver-pcg64dxsm-blake3-v2",
+              "seed": "97",
+              "stream_id": "proposal-refinement:ffbce77645760207eb270e401d5cb45aab9f2f0585aa8cb1613455ad5220588c",
+              "draws": "0"
+            },
+            "rng_draws": "0",
+            "draft_attempts": {
+              "reset_identity": "proposal-refinement:ffbce77645760207eb270e401d5cb45aab9f2f0585aa8cb1613455ad5220588c",
+              "maximum": 1,
+              "requested": 1,
+              "reserved": 1,
+              "returned": 1,
+              "discarded": 0,
+              "remaining": 0,
+              "exhausted": true
+            }
+          }
+        }
+      },
+      {
+        "event": "operator-visit",
+        "record": {
+          "record_ordinal": 7,
+          "schema_version": 4,
+          "id": {
+            "run_id": "run:refinement-exploration",
+            "parent": {
+              "kind": "proposal-refinement",
+              "candidate": {
+                "source_candidate_id": "candidate:base",
+                "source_pool_rank": 0,
+                "source_assignment_fingerprint": "finite-domain|12:entity:focus=5;",
+                "refinement_path": [
+                  {
+                    "schedule_slot": 0,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 1
+                  }
+                ]
+              },
+              "schedule_slot": 1
+            },
+            "parent_visit_ordinal": 0
+          },
+          "role": "proposal-refinement",
+          "parent": {
+            "kind": "proposal-refinement",
+            "candidate": {
+              "source_candidate_id": "candidate:base",
+              "source_pool_rank": 0,
+              "source_assignment_fingerprint": "finite-domain|12:entity:focus=5;",
+              "refinement_path": [
+                {
+                  "schedule_slot": 0,
+                  "visit_ordinal": 0,
+                  "child_ordinal": 1
+                }
+              ]
+            },
+            "schedule_slot": 1,
+            "operator_id": "refine:converge",
+            "source_visit": {
+              "run_id": "run:refinement-exploration",
+              "ordinal": 1
+            }
+          },
+          "outcome": {
+            "kind": "candidates-realized",
+            "proposal_count": 1
+          },
+          "domain_evidence": [
+            {
+              "schema_version": 1,
+              "evidence_kind": "fixture.refinement",
+              "evidence_schema_version": 1,
+              "subject_id": "converge:1",
+              "payload_digest": {
+                "algorithm": "sha256",
+                "encoding": "lower-hex",
+                "value": "0911c13447dd30bd68e88f1ef650c3f52a8e39dece6015d4ec215a4848f56286"
+              },
+              "payload_bytes": 10,
+              "subject_count": 1
+            }
+          ],
+          "refinement_work": {
+            "rng": {
+              "algorithm": "constraint-solver-pcg64dxsm-blake3-v2",
+              "seed": "97",
+              "stream_id": "proposal-refinement:3f241b2428af1d012b41541b80d4181d0ba52e413242227c2c1f227ea5e1d787",
+              "draws": "0"
+            },
+            "rng_draws": "0",
+            "draft_attempts": {
+              "reset_identity": "proposal-refinement:3f241b2428af1d012b41541b80d4181d0ba52e413242227c2c1f227ea5e1d787",
+              "maximum": 1,
+              "requested": 1,
+              "reserved": 1,
+              "returned": 1,
+              "discarded": 0,
+              "remaining": 0,
+              "exhausted": true
+            }
+          }
+        }
+      },
+      {
+        "event": "proposal-refinement-lineage",
+        "record": {
+          "record_ordinal": 8,
+          "schema_version": 5,
+          "root_producing_operator_visit": {
+            "run_id": "run:refinement-exploration",
+            "parent": {
+              "kind": "neighborhood",
+              "step": {
+                "run_id": "run:refinement-exploration",
+                "outer_iteration": 0,
+                "execution": {
+                  "exploration": "startup"
+                },
+                "phase_instance_ordinal": 0,
+                "trajectory_ordinal": null,
+                "step_decision_ordinal": 0
+              },
+              "occurrence": {
+                "kind": "sweep",
+                "selection_ordinal": 0,
+                "sweep_round": 0,
+                "record_index": 0
+              }
+            },
+            "parent_visit_ordinal": 0
+          },
+          "root_input_count": 1,
+          "nodes": [
+            {
+              "path": {
+                "backend_pool_rank": 0,
+                "steps": [
+                  {
+                    "schedule_slot": 0,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 0
+                  }
+                ]
+              },
+              "assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+              "producing_operator_visit": {
+                "run_id": "run:refinement-exploration",
+                "parent": {
+                  "kind": "proposal-refinement",
+                  "candidate": {
+                    "source_candidate_id": "candidate:base",
+                    "source_pool_rank": 0,
+                    "source_assignment_fingerprint": "finite-domain|12:entity:focus=8;",
+                    "refinement_path": []
+                  },
+                  "schedule_slot": 0
+                },
+                "parent_visit_ordinal": 0
+              },
+              "domain_evidence": [
+                {
+                  "schema_version": 1,
+                  "evidence_kind": "fixture.refinement",
+                  "evidence_schema_version": 1,
+                  "subject_id": "branch:0",
+                  "payload_digest": {
+                    "algorithm": "sha256",
+                    "encoding": "lower-hex",
+                    "value": "ae44e11fdc142a8be26033b48c2694d0fd524bf36d3bdace54bde94726e0b9b3"
+                  },
+                  "payload_bytes": 8,
+                  "subject_count": 1
+                }
+              ]
+            },
+            {
+              "path": {
+                "backend_pool_rank": 0,
+                "steps": [
+                  {
+                    "schedule_slot": 0,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 1
+                  }
+                ]
+              },
+              "assignment_fingerprint": "finite-domain|12:entity:focus=5;",
+              "producing_operator_visit": {
+                "run_id": "run:refinement-exploration",
+                "parent": {
+                  "kind": "proposal-refinement",
+                  "candidate": {
+                    "source_candidate_id": "candidate:base",
+                    "source_pool_rank": 0,
+                    "source_assignment_fingerprint": "finite-domain|12:entity:focus=8;",
+                    "refinement_path": []
+                  },
+                  "schedule_slot": 0
+                },
+                "parent_visit_ordinal": 0
+              },
+              "domain_evidence": [
+                {
+                  "schema_version": 1,
+                  "evidence_kind": "fixture.refinement",
+                  "evidence_schema_version": 1,
+                  "subject_id": "branch:1",
+                  "payload_digest": {
+                    "algorithm": "sha256",
+                    "encoding": "lower-hex",
+                    "value": "3bfa68b4dc871d6356ed5c21e1f4a20d6f26931a99129ae44f43438e75bbf6ed"
+                  },
+                  "payload_bytes": 8,
+                  "subject_count": 1
+                }
+              ]
+            },
+            {
+              "path": {
+                "backend_pool_rank": 0,
+                "steps": [
+                  {
+                    "schedule_slot": 0,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 0
+                  },
+                  {
+                    "schedule_slot": 1,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 0
+                  }
+                ]
+              },
+              "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+              "producing_operator_visit": {
+                "run_id": "run:refinement-exploration",
+                "parent": {
+                  "kind": "proposal-refinement",
+                  "candidate": {
+                    "source_candidate_id": "candidate:base",
+                    "source_pool_rank": 0,
+                    "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                    "refinement_path": [
+                      {
+                        "schedule_slot": 0,
+                        "visit_ordinal": 0,
+                        "child_ordinal": 0
+                      }
+                    ]
+                  },
+                  "schedule_slot": 1
+                },
+                "parent_visit_ordinal": 0
+              },
+              "domain_evidence": [
+                {
+                  "schema_version": 1,
+                  "evidence_kind": "fixture.refinement",
+                  "evidence_schema_version": 1,
+                  "subject_id": "converge:0",
+                  "payload_digest": {
+                    "algorithm": "sha256",
+                    "encoding": "lower-hex",
+                    "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                  },
+                  "payload_bytes": 10,
+                  "subject_count": 1
+                }
+              ]
+            },
+            {
+              "path": {
+                "backend_pool_rank": 0,
+                "steps": [
+                  {
+                    "schedule_slot": 0,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 1
+                  },
+                  {
+                    "schedule_slot": 1,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 0
+                  }
+                ]
+              },
+              "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+              "producing_operator_visit": {
+                "run_id": "run:refinement-exploration",
+                "parent": {
+                  "kind": "proposal-refinement",
+                  "candidate": {
+                    "source_candidate_id": "candidate:base",
+                    "source_pool_rank": 0,
+                    "source_assignment_fingerprint": "finite-domain|12:entity:focus=5;",
+                    "refinement_path": [
+                      {
+                        "schedule_slot": 0,
+                        "visit_ordinal": 0,
+                        "child_ordinal": 1
+                      }
+                    ]
+                  },
+                  "schedule_slot": 1
+                },
+                "parent_visit_ordinal": 0
+              },
+              "domain_evidence": [
+                {
+                  "schema_version": 1,
+                  "evidence_kind": "fixture.refinement",
+                  "evidence_schema_version": 1,
+                  "subject_id": "converge:1",
+                  "payload_digest": {
+                    "algorithm": "sha256",
+                    "encoding": "lower-hex",
+                    "value": "0911c13447dd30bd68e88f1ef650c3f52a8e39dece6015d4ec215a4848f56286"
+                  },
+                  "payload_bytes": 10,
+                  "subject_count": 1
+                }
+              ]
+            }
+          ],
+          "unchanged_outputs": [],
+          "discarded_paths": [],
+          "layer_transitions": [
+            {
+              "schema_version": 1,
+              "schedule_slot": 0,
+              "input_frontier": [
+                {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=8;",
+                  "refinement_path": []
+                }
+              ],
+              "visits": [
+                {
+                  "operator_visit": {
+                    "run_id": "run:refinement-exploration",
+                    "parent": {
+                      "kind": "proposal-refinement",
+                      "candidate": {
+                        "source_candidate_id": "candidate:base",
+                        "source_pool_rank": 0,
+                        "source_assignment_fingerprint": "finite-domain|12:entity:focus=8;",
+                        "refinement_path": []
+                      },
+                      "schedule_slot": 0
+                    },
+                    "parent_visit_ordinal": 0
+                  },
+                  "disposition": "changed"
+                }
+              ],
+              "aliases": [],
+              "output_frontier": [
+                {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 0
+                    }
+                  ]
+                },
+                {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=5;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "schema_version": 1,
+              "schedule_slot": 1,
+              "input_frontier": [
+                {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 0
+                    }
+                  ]
+                },
+                {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=5;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 1
+                    }
+                  ]
+                }
+              ],
+              "visits": [
+                {
+                  "operator_visit": {
+                    "run_id": "run:refinement-exploration",
+                    "parent": {
+                      "kind": "proposal-refinement",
+                      "candidate": {
+                        "source_candidate_id": "candidate:base",
+                        "source_pool_rank": 0,
+                        "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                        "refinement_path": [
+                          {
+                            "schedule_slot": 0,
+                            "visit_ordinal": 0,
+                            "child_ordinal": 0
+                          }
+                        ]
+                      },
+                      "schedule_slot": 1
+                    },
+                    "parent_visit_ordinal": 0
+                  },
+                  "disposition": "changed"
+                },
+                {
+                  "operator_visit": {
+                    "run_id": "run:refinement-exploration",
+                    "parent": {
+                      "kind": "proposal-refinement",
+                      "candidate": {
+                        "source_candidate_id": "candidate:base",
+                        "source_pool_rank": 0,
+                        "source_assignment_fingerprint": "finite-domain|12:entity:focus=5;",
+                        "refinement_path": [
+                          {
+                            "schedule_slot": 0,
+                            "visit_ordinal": 0,
+                            "child_ordinal": 1
+                          }
+                        ]
+                      },
+                      "schedule_slot": 1
+                    },
+                    "parent_visit_ordinal": 0
+                  },
+                  "disposition": "changed"
+                }
+              ],
+              "aliases": [
+                {
+                  "schema_version": 1,
+                  "discarded_path": {
+                    "backend_pool_rank": 0,
+                    "steps": [
+                      {
+                        "schedule_slot": 0,
+                        "visit_ordinal": 0,
+                        "child_ordinal": 1
+                      },
+                      {
+                        "schedule_slot": 1,
+                        "visit_ordinal": 0,
+                        "child_ordinal": 0
+                      }
+                    ]
+                  },
+                  "retained_path": {
+                    "backend_pool_rank": 0,
+                    "steps": [
+                      {
+                        "schedule_slot": 0,
+                        "visit_ordinal": 0,
+                        "child_ordinal": 0
+                      },
+                      {
+                        "schedule_slot": 1,
+                        "visit_ordinal": 0,
+                        "child_ordinal": 0
+                      }
+                    ]
+                  },
+                  "assignment_fingerprint": "finite-domain|12:entity:focus=4;"
+                }
+              ],
+              "output_frontier": [
+                {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 0
+                    },
+                    {
+                      "schedule_slot": 1,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "rollback_boundaries": [],
+          "retained": [
+            {
+              "candidate_id": "refinement:final:0",
+              "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+              "path": {
+                "backend_pool_rank": 0,
+                "steps": [
+                  {
+                    "schedule_slot": 0,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 0
+                  },
+                  {
+                    "schedule_slot": 1,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 0
+                  }
+                ]
+              },
+              "producing_operator_visit": {
+                "run_id": "run:refinement-exploration",
+                "parent": {
+                  "kind": "proposal-refinement",
+                  "candidate": {
+                    "source_candidate_id": "candidate:base",
+                    "source_pool_rank": 0,
+                    "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                    "refinement_path": [
+                      {
+                        "schedule_slot": 0,
+                        "visit_ordinal": 0,
+                        "child_ordinal": 0
+                      }
+                    ]
+                  },
+                  "schedule_slot": 1
+                },
+                "parent_visit_ordinal": 0
+              },
+              "domain_evidence": [
+                {
+                  "schema_version": 1,
+                  "evidence_kind": "fixture.refinement",
+                  "evidence_schema_version": 1,
+                  "subject_id": "converge:0",
+                  "payload_digest": {
+                    "algorithm": "sha256",
+                    "encoding": "lower-hex",
+                    "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                  },
+                  "payload_bytes": 10,
+                  "subject_count": 1
+                }
+              ]
+            }
+          ],
+          "aliases": [
+            {
+              "schema_version": 1,
+              "discarded_path": {
+                "backend_pool_rank": 0,
+                "steps": [
+                  {
+                    "schedule_slot": 0,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 1
+                  },
+                  {
+                    "schedule_slot": 1,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 0
+                  }
+                ]
+              },
+              "retained_path": {
+                "backend_pool_rank": 0,
+                "steps": [
+                  {
+                    "schedule_slot": 0,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 0
+                  },
+                  {
+                    "schedule_slot": 1,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 0
+                  }
+                ]
+              },
+              "assignment_fingerprint": "finite-domain|12:entity:focus=4;"
+            }
+          ]
+        }
+      },
+      {
+        "event": "trial-rollback-transition",
+        "record": {
+          "record_ordinal": 9,
+          "proposal": {
+            "step": {
+              "run_id": "run:refinement-exploration",
+              "outer_iteration": 0,
+              "execution": {
+                "exploration": "startup"
+              },
+              "phase_instance_ordinal": 0,
+              "trajectory_ordinal": 0,
+              "step_decision_ordinal": 0
+            },
+            "proposal_ordinal": 0,
+            "repair_pool_rank": 0,
+            "candidate_id": "refinement:final:0",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+            "neighborhood_candidate_id": "pool",
+            "producing_operator_visit": {
+              "run_id": "run:refinement-exploration",
+              "parent": {
+                "kind": "proposal-refinement",
+                "candidate": {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 0
+                    }
+                  ]
+                },
+                "schedule_slot": 1
+              },
+              "parent_visit_ordinal": 0
+            },
+            "domain_evidence": [
+              {
+                "schema_version": 1,
+                "evidence_kind": "fixture.refinement",
+                "evidence_schema_version": 1,
+                "subject_id": "converge:0",
+                "payload_digest": {
+                  "algorithm": "sha256",
+                  "encoding": "lower-hex",
+                  "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                },
+                "payload_bytes": 10,
+                "subject_count": 1
+              }
+            ]
+          },
+          "source_visit": {
+            "run_id": "run:refinement-exploration",
+            "ordinal": 1
+          }
+        }
+      },
+      {
+        "event": "proposal-decision",
+        "record": {
+          "record_ordinal": 10,
+          "source_visit": {
+            "run_id": "run:refinement-exploration",
+            "ordinal": 1
+          },
+          "identity": {
+            "step": {
+              "run_id": "run:refinement-exploration",
+              "outer_iteration": 0,
+              "execution": {
+                "exploration": "startup"
+              },
+              "phase_instance_ordinal": 0,
+              "trajectory_ordinal": 0,
+              "step_decision_ordinal": 0
+            },
+            "proposal_ordinal": 0,
+            "repair_pool_rank": 0,
+            "candidate_id": "refinement:final:0",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+            "neighborhood_candidate_id": "pool",
+            "producing_operator_visit": {
+              "run_id": "run:refinement-exploration",
+              "parent": {
+                "kind": "proposal-refinement",
+                "candidate": {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 0
+                    }
+                  ]
+                },
+                "schedule_slot": 1
+              },
+              "parent_visit_ordinal": 0
+            },
+            "domain_evidence": [
+              {
+                "schema_version": 1,
+                "evidence_kind": "fixture.refinement",
+                "evidence_schema_version": 1,
+                "subject_id": "converge:0",
+                "payload_digest": {
+                  "algorithm": "sha256",
+                  "encoding": "lower-hex",
+                  "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                },
+                "payload_bytes": 10,
+                "subject_count": 1
+              }
+            ]
+          },
+          "effective_config_id": "85f675907224fb33117cac384a5eb9f03051ac3bee90ff69f2c9a631f81cfed6",
+          "operator_action": null,
+          "pre_fingerprint": "focus:10",
+          "current_score": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                10,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "best_so_far_before_decision": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                10,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "evaluation": {
+            "evaluated": {
+              "post_fingerprint": "focus:4",
+              "candidate_score": {
+                "score": {
+                  "schema": {
+                    "identity": {
+                      "name": "constraint-solver:test-normalized-score",
+                      "version": 1,
+                      "levels": [
+                        "hard",
+                        "soft"
+                      ]
+                    }
+                  },
+                  "values": [
+                    4,
+                    0
+                  ],
+                  "terms": []
+                },
+                "status": "model_feasible"
+              },
+              "memory": null,
+              "acceptance": {
+                "schema_version": 1,
+                "policy": "greedy",
+                "parameters": "greedy",
+                "current": {
+                  "score": {
+                    "schema": {
+                      "identity": {
+                        "name": "constraint-solver:test-normalized-score",
+                        "version": 1,
+                        "levels": [
+                          "hard",
+                          "soft"
+                        ]
+                      }
+                    },
+                    "values": [
+                      10,
+                      0
+                    ],
+                    "terms": []
+                  },
+                  "status": "model_feasible"
+                },
+                "candidate": {
+                  "score": {
+                    "schema": {
+                      "identity": {
+                        "name": "constraint-solver:test-normalized-score",
+                        "version": 1,
+                        "levels": [
+                          "hard",
+                          "soft"
+                        ]
+                      }
+                    },
+                    "values": [
+                      4,
+                      0
+                    ],
+                    "terms": []
+                  },
+                  "status": "model_feasible"
+                },
+                "best": {
+                  "score": {
+                    "schema": {
+                      "identity": {
+                        "name": "constraint-solver:test-normalized-score",
+                        "version": 1,
+                        "levels": [
+                          "hard",
+                          "soft"
+                        ]
+                      }
+                    },
+                    "values": [
+                      10,
+                      0
+                    ],
+                    "terms": []
+                  },
+                  "status": "model_feasible"
+                },
+                "outcome": "AcceptedImprovement",
+                "reason": "improves-current"
+              }
+            }
+          },
+          "accepted_set_member": true,
+          "selected": true,
+          "disposition": "selected-applied"
+        }
+      },
+      {
+        "event": "applied-state-transition",
+        "record": {
+          "record_ordinal": 11,
+          "before_visit": {
+            "run_id": "run:refinement-exploration",
+            "ordinal": 1
+          },
+          "result_visit": {
+            "run_id": "run:refinement-exploration",
+            "ordinal": 2
+          },
+          "step": {
+            "run_id": "run:refinement-exploration",
+            "outer_iteration": 0,
+            "execution": {
+              "exploration": "startup"
+            },
+            "phase_instance_ordinal": 0,
+            "trajectory_ordinal": 0,
+            "step_decision_ordinal": 0
+          },
+          "selected_proposal": {
+            "step": {
+              "run_id": "run:refinement-exploration",
+              "outer_iteration": 0,
+              "execution": {
+                "exploration": "startup"
+              },
+              "phase_instance_ordinal": 0,
+              "trajectory_ordinal": 0,
+              "step_decision_ordinal": 0
+            },
+            "proposal_ordinal": 0,
+            "repair_pool_rank": 0,
+            "candidate_id": "refinement:final:0",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+            "neighborhood_candidate_id": "pool",
+            "producing_operator_visit": {
+              "run_id": "run:refinement-exploration",
+              "parent": {
+                "kind": "proposal-refinement",
+                "candidate": {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 0
+                    }
+                  ]
+                },
+                "schedule_slot": 1
+              },
+              "parent_visit_ordinal": 0
+            },
+            "domain_evidence": [
+              {
+                "schema_version": 1,
+                "evidence_kind": "fixture.refinement",
+                "evidence_schema_version": 1,
+                "subject_id": "converge:0",
+                "payload_digest": {
+                  "algorithm": "sha256",
+                  "encoding": "lower-hex",
+                  "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                },
+                "payload_bytes": 10,
+                "subject_count": 1
+              }
+            ]
+          },
+          "accepted_proposals": [
+            {
+              "step": {
+                "run_id": "run:refinement-exploration",
+                "outer_iteration": 0,
+                "execution": {
+                  "exploration": "startup"
+                },
+                "phase_instance_ordinal": 0,
+                "trajectory_ordinal": 0,
+                "step_decision_ordinal": 0
+              },
+              "proposal_ordinal": 0,
+              "repair_pool_rank": 0,
+              "candidate_id": "refinement:final:0",
+              "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+              "neighborhood_candidate_id": "pool",
+              "producing_operator_visit": {
+                "run_id": "run:refinement-exploration",
+                "parent": {
+                  "kind": "proposal-refinement",
+                  "candidate": {
+                    "source_candidate_id": "candidate:base",
+                    "source_pool_rank": 0,
+                    "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                    "refinement_path": [
+                      {
+                        "schedule_slot": 0,
+                        "visit_ordinal": 0,
+                        "child_ordinal": 0
+                      }
+                    ]
+                  },
+                  "schedule_slot": 1
+                },
+                "parent_visit_ordinal": 0
+              },
+              "domain_evidence": [
+                {
+                  "schema_version": 1,
+                  "evidence_kind": "fixture.refinement",
+                  "evidence_schema_version": 1,
+                  "subject_id": "converge:0",
+                  "payload_digest": {
+                    "algorithm": "sha256",
+                    "encoding": "lower-hex",
+                    "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                  },
+                  "payload_bytes": 10,
+                  "subject_count": 1
+                }
+              ]
+            }
+          ],
+          "selection_reason": "best-accepted-repair-pool-rank",
+          "from_fingerprint": "focus:10",
+          "to_fingerprint": "focus:4",
+          "current_score_before": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                10,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "current_score_after": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                4,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "applied_trajectory_length": 1,
+          "disposition": "speculative-trajectory"
+        }
+      },
+      {
+        "event": "trajectory-commit",
+        "record": {
+          "record_ordinal": 12,
+          "trajectory_terminal_source_visit": {
+            "run_id": "run:refinement-exploration",
+            "ordinal": 2
+          },
+          "phase_instance_ordinal": 0,
+          "speculative_steps": [
+            {
+              "run_id": "run:refinement-exploration",
+              "outer_iteration": 0,
+              "execution": {
+                "exploration": "startup"
+              },
+              "phase_instance_ordinal": 0,
+              "trajectory_ordinal": 0,
+              "step_decision_ordinal": 0
+            }
+          ]
+        }
+      },
+      {
+        "event": "trajectory-installation-transition",
+        "record": {
+          "record_ordinal": 13,
+          "trajectory_terminal_source_visit": {
+            "run_id": "run:refinement-exploration",
+            "ordinal": 2
+          },
+          "before_live_visit": {
+            "run_id": "run:refinement-exploration",
+            "ordinal": 0
+          },
+          "result_visit": {
+            "run_id": "run:refinement-exploration",
+            "ordinal": 3
+          },
+          "phase_instance_ordinal": 0,
+          "trajectory_ordinal": 0
+        }
+      },
+      {
+        "event": "best-promotion",
+        "record": {
+          "record_ordinal": 14,
+          "causing_visit": {
+            "run_id": "run:refinement-exploration",
+            "ordinal": 3
+          },
+          "step": {
+            "run_id": "run:refinement-exploration",
+            "outer_iteration": 0,
+            "execution": {
+              "exploration": "startup"
+            },
+            "phase_instance_ordinal": 0,
+            "trajectory_ordinal": 0,
+            "step_decision_ordinal": 0
+          },
+          "causing_proposal": {
+            "step": {
+              "run_id": "run:refinement-exploration",
+              "outer_iteration": 0,
+              "execution": {
+                "exploration": "startup"
+              },
+              "phase_instance_ordinal": 0,
+              "trajectory_ordinal": 0,
+              "step_decision_ordinal": 0
+            },
+            "proposal_ordinal": 0,
+            "repair_pool_rank": 0,
+            "candidate_id": "refinement:final:0",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+            "neighborhood_candidate_id": "pool",
+            "producing_operator_visit": {
+              "run_id": "run:refinement-exploration",
+              "parent": {
+                "kind": "proposal-refinement",
+                "candidate": {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 0
+                    }
+                  ]
+                },
+                "schedule_slot": 1
+              },
+              "parent_visit_ordinal": 0
+            },
+            "domain_evidence": [
+              {
+                "schema_version": 1,
+                "evidence_kind": "fixture.refinement",
+                "evidence_schema_version": 1,
+                "subject_id": "converge:0",
+                "payload_digest": {
+                  "algorithm": "sha256",
+                  "encoding": "lower-hex",
+                  "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                },
+                "payload_bytes": 10,
+                "subject_count": 1
+              }
+            ]
+          },
+          "previous_best": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                10,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "promoted_best": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                4,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          }
+        }
+      },
+      {
+        "event": "archive-action",
+        "record": {
+          "record_ordinal": 15,
+          "origin_visit": {
+            "run_id": "run:refinement-exploration",
+            "ordinal": 2
+          },
+          "action": {
+            "iteration": 0,
+            "kind": "inserted",
+            "fingerprint": "focus:4",
+            "source_accepted_iteration": 0,
+            "entry_originating_proposal": {
+              "outer_iteration": 0,
+              "execution": {
+                "exploration": "startup"
+              },
+              "phase_instance_ordinal": 0,
+              "trajectory_ordinal": 0,
+              "step_decision_ordinal": 0,
+              "proposal_ordinal": 0,
+              "candidate_id": "refinement:final:0",
+              "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+              "repair_pool_rank": 0,
+              "neighborhood_candidate_id": "pool",
+              "producing_operator_visit": {
+                "run_id": "run:refinement-exploration",
+                "parent": {
+                  "kind": "proposal-refinement",
+                  "candidate": {
+                    "source_candidate_id": "candidate:base",
+                    "source_pool_rank": 0,
+                    "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                    "refinement_path": [
+                      {
+                        "schedule_slot": 0,
+                        "visit_ordinal": 0,
+                        "child_ordinal": 0
+                      }
+                    ]
+                  },
+                  "schedule_slot": 1
+                },
+                "parent_visit_ordinal": 0
+              },
+              "domain_evidence": [
+                {
+                  "schema_version": 1,
+                  "evidence_kind": "fixture.refinement",
+                  "evidence_schema_version": 1,
+                  "subject_id": "converge:0",
+                  "payload_digest": {
+                    "algorithm": "sha256",
+                    "encoding": "lower-hex",
+                    "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                  },
+                  "payload_bytes": 10,
+                  "subject_count": 1
+                }
+              ]
+            },
+            "causing_proposal": {
+              "outer_iteration": 0,
+              "execution": {
+                "exploration": "startup"
+              },
+              "phase_instance_ordinal": 0,
+              "trajectory_ordinal": 0,
+              "step_decision_ordinal": 0,
+              "proposal_ordinal": 0,
+              "candidate_id": "refinement:final:0",
+              "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+              "repair_pool_rank": 0,
+              "neighborhood_candidate_id": "pool",
+              "producing_operator_visit": {
+                "run_id": "run:refinement-exploration",
+                "parent": {
+                  "kind": "proposal-refinement",
+                  "candidate": {
+                    "source_candidate_id": "candidate:base",
+                    "source_pool_rank": 0,
+                    "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                    "refinement_path": [
+                      {
+                        "schedule_slot": 0,
+                        "visit_ordinal": 0,
+                        "child_ordinal": 0
+                      }
+                    ]
+                  },
+                  "schedule_slot": 1
+                },
+                "parent_visit_ordinal": 0
+              },
+              "domain_evidence": [
+                {
+                  "schema_version": 1,
+                  "evidence_kind": "fixture.refinement",
+                  "evidence_schema_version": 1,
+                  "subject_id": "converge:0",
+                  "payload_digest": {
+                    "algorithm": "sha256",
+                    "encoding": "lower-hex",
+                    "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                  },
+                  "payload_bytes": 10,
+                  "subject_count": 1
+                }
+              ]
+            },
+            "score": {
+              "score": {
+                "schema": {
+                  "identity": {
+                    "name": "constraint-solver:test-normalized-score",
+                    "version": 1,
+                    "levels": [
+                      "hard",
+                      "soft"
+                    ]
+                  }
+                },
+                "values": [
+                  4,
+                  0
+                ],
+                "terms": []
+              },
+              "status": "model_feasible"
+            },
+            "archive_size": 1,
+            "capacity": 16,
+            "retention": "score-only-fallback",
+            "selection_reason": null,
+            "restore_outcome": null
+          },
+          "entry_originating_proposal": {
+            "step": {
+              "run_id": "run:refinement-exploration",
+              "outer_iteration": 0,
+              "execution": {
+                "exploration": "startup"
+              },
+              "phase_instance_ordinal": 0,
+              "trajectory_ordinal": 0,
+              "step_decision_ordinal": 0
+            },
+            "proposal_ordinal": 0,
+            "repair_pool_rank": 0,
+            "candidate_id": "refinement:final:0",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+            "neighborhood_candidate_id": "pool",
+            "producing_operator_visit": {
+              "run_id": "run:refinement-exploration",
+              "parent": {
+                "kind": "proposal-refinement",
+                "candidate": {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 0
+                    }
+                  ]
+                },
+                "schedule_slot": 1
+              },
+              "parent_visit_ordinal": 0
+            },
+            "domain_evidence": [
+              {
+                "schema_version": 1,
+                "evidence_kind": "fixture.refinement",
+                "evidence_schema_version": 1,
+                "subject_id": "converge:0",
+                "payload_digest": {
+                  "algorithm": "sha256",
+                  "encoding": "lower-hex",
+                  "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                },
+                "payload_bytes": 10,
+                "subject_count": 1
+              }
+            ]
+          },
+          "causing_proposal": {
+            "step": {
+              "run_id": "run:refinement-exploration",
+              "outer_iteration": 0,
+              "execution": {
+                "exploration": "startup"
+              },
+              "phase_instance_ordinal": 0,
+              "trajectory_ordinal": 0,
+              "step_decision_ordinal": 0
+            },
+            "proposal_ordinal": 0,
+            "repair_pool_rank": 0,
+            "candidate_id": "refinement:final:0",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+            "neighborhood_candidate_id": "pool",
+            "producing_operator_visit": {
+              "run_id": "run:refinement-exploration",
+              "parent": {
+                "kind": "proposal-refinement",
+                "candidate": {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 0
+                    }
+                  ]
+                },
+                "schedule_slot": 1
+              },
+              "parent_visit_ordinal": 0
+            },
+            "domain_evidence": [
+              {
+                "schema_version": 1,
+                "evidence_kind": "fixture.refinement",
+                "evidence_schema_version": 1,
+                "subject_id": "converge:0",
+                "payload_digest": {
+                  "algorithm": "sha256",
+                  "encoding": "lower-hex",
+                  "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                },
+                "payload_bytes": 10,
+                "subject_count": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "event": "terminal-returned-state-transition",
+        "record": {
+          "record_ordinal": 16,
+          "last_searchable_visit": {
+            "run_id": "run:refinement-exploration",
+            "ordinal": 3
+          },
+          "source": "last-accepted",
+          "requested_restore_outcome": null,
+          "compensation_outcome": null,
+          "returned_score": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                4,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "returned_fingerprint": "focus:4"
+        }
+      }
+    ]
+  },
+  "objective": {
+    "schema_version": 20,
+    "run_id": "run:refinement-objective",
+    "effective_config_id": "6d4c38fdfe79d7d27e70aea7f9fcd971e751c84b6e4fa62688e21463af9f1fd3",
+    "objective_observation": {
+      "enabled": {
+        "contract": {
+          "schema_version": 1,
+          "score_schema": {
+            "name": "constraint-solver:test-normalized-score",
+            "version": 1,
+            "levels": [
+              "hard",
+              "soft"
+            ]
+          },
+          "components": [
+            {
+              "identity": {
+                "id": "hard",
+                "semantic_version": 1,
+                "semantic_ref": "fixture:hard:v1",
+                "numeric_unit": "points"
+              },
+              "participation": {
+                "score_level": "hard"
+              }
+            },
+            {
+              "identity": {
+                "id": "soft",
+                "semantic_version": 1,
+                "semantic_ref": "fixture:soft:v1",
+                "numeric_unit": "points"
+              },
+              "participation": {
+                "score_level": "soft"
+              }
+            }
+          ],
+          "ownership": []
+        }
+      }
+    },
+    "evidence_policy": {
+      "kind": "SyntheticFixture",
+      "max_final_violations": 5,
+      "max_referenced_payload_bytes_per_visit": 65536,
+      "max_referenced_subjects_per_visit": 256
+    },
+    "events": [
+      {
+        "event": "search-run-started-transition",
+        "record": {
+          "record_ordinal": 0,
+          "visit": {
+            "run_id": "run:refinement-objective",
+            "ordinal": 0
+          },
+          "initial_score": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                10,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "initial_fingerprint": "focus:10"
+        }
+      },
+      {
+        "event": "step-decision",
+        "record": {
+          "record_ordinal": 1,
+          "identity": {
+            "run_id": "run:refinement-objective",
+            "outer_iteration": 0,
+            "execution": "ordinary",
+            "phase_instance_ordinal": null,
+            "trajectory_ordinal": null,
+            "step_decision_ordinal": 0
+          },
+          "neighborhood": {
+            "name": "pool",
+            "selector_id": "multi-repair-selector",
+            "free_entities": [
+              "entity:focus"
+            ],
+            "frozen_entities": [],
+            "dirty_regions": [],
+            "reason": "",
+            "source_labels": [],
+            "expansions": [],
+            "difficulty_decision": null,
+            "sampling_decision": null,
+            "operator_selection": null
+          },
+          "outcome": "proposals-evaluated"
+        }
+      },
+      {
+        "event": "operator-visit",
+        "record": {
+          "record_ordinal": 2,
+          "schema_version": 4,
+          "id": {
+            "run_id": "run:refinement-objective",
+            "parent": {
+              "kind": "neighborhood",
+              "step": {
+                "run_id": "run:refinement-objective",
+                "outer_iteration": 0,
+                "execution": "ordinary",
+                "phase_instance_ordinal": null,
+                "trajectory_ordinal": null,
+                "step_decision_ordinal": 0
+              },
+              "occurrence": {
+                "kind": "selected",
+                "selection_ordinal": 0,
+                "sweep_round": null,
+                "record_index": 0
+              }
+            },
+            "parent_visit_ordinal": 0
+          },
+          "role": "neighborhood-repair",
+          "parent": {
+            "kind": "neighborhood",
+            "step": {
+              "run_id": "run:refinement-objective",
+              "outer_iteration": 0,
+              "execution": "ordinary",
+              "phase_instance_ordinal": null,
+              "trajectory_ordinal": null,
+              "step_decision_ordinal": 0
+            },
+            "occurrence": {
+              "kind": "selected",
+              "selection_ordinal": 0,
+              "sweep_round": null,
+              "record_index": 0
+            },
+            "selection_record": {
+              "operator_id": "operator:pool",
+              "eligibility": "eligible",
+              "static_weight": 1,
+              "current_weight": 1,
+              "probability_per_mille": 1000,
+              "segment": {
+                "index": 0,
+                "event_count": 0,
+                "quality_reward_sum": 0,
+                "reliability_reward_sum": 0
+              },
+              "latest_reaction": null,
+              "ucb": null,
+              "selected": true
+            },
+            "action": {
+              "operator_id": "operator:pool",
+              "destroy": {
+                "selector": {
+                  "selector_id": "multi-repair-selector"
+                }
+              },
+              "repair_operator_id": "repair:default",
+              "repair_config_id": "repair-config:default",
+              "size_bucket": null,
+              "destroy_severity": null,
+              "repair_mode": null,
+              "repair_budget": null,
+              "repair_pool": null
+            },
+            "source_visit": {
+              "run_id": "run:refinement-objective",
+              "ordinal": 0
+            }
+          },
+          "outcome": {
+            "kind": "candidates-realized",
+            "proposal_count": 1
+          },
+          "domain_evidence": []
+        }
+      },
+      {
+        "event": "operator-visit",
+        "record": {
+          "record_ordinal": 3,
+          "schema_version": 4,
+          "id": {
+            "run_id": "run:refinement-objective",
+            "parent": {
+              "kind": "proposal-refinement",
+              "candidate": {
+                "source_candidate_id": "candidate:base",
+                "source_pool_rank": 0,
+                "source_assignment_fingerprint": "finite-domain|12:entity:focus=8;",
+                "refinement_path": []
+              },
+              "schedule_slot": 0
+            },
+            "parent_visit_ordinal": 0
+          },
+          "role": "proposal-refinement",
+          "parent": {
+            "kind": "proposal-refinement",
+            "candidate": {
+              "source_candidate_id": "candidate:base",
+              "source_pool_rank": 0,
+              "source_assignment_fingerprint": "finite-domain|12:entity:focus=8;",
+              "refinement_path": []
+            },
+            "schedule_slot": 0,
+            "operator_id": "refine:branch",
+            "source_visit": {
+              "run_id": "run:refinement-objective",
+              "ordinal": 0
+            }
+          },
+          "outcome": {
+            "kind": "candidates-realized",
+            "proposal_count": 2
+          },
+          "domain_evidence": [
+            {
+              "schema_version": 1,
+              "evidence_kind": "fixture.refinement",
+              "evidence_schema_version": 1,
+              "subject_id": "branch:0",
+              "payload_digest": {
+                "algorithm": "sha256",
+                "encoding": "lower-hex",
+                "value": "ae44e11fdc142a8be26033b48c2694d0fd524bf36d3bdace54bde94726e0b9b3"
+              },
+              "payload_bytes": 8,
+              "subject_count": 1
+            },
+            {
+              "schema_version": 1,
+              "evidence_kind": "fixture.refinement",
+              "evidence_schema_version": 1,
+              "subject_id": "branch:1",
+              "payload_digest": {
+                "algorithm": "sha256",
+                "encoding": "lower-hex",
+                "value": "3bfa68b4dc871d6356ed5c21e1f4a20d6f26931a99129ae44f43438e75bbf6ed"
+              },
+              "payload_bytes": 8,
+              "subject_count": 1
+            }
+          ],
+          "refinement_work": {
+            "rng": {
+              "algorithm": "constraint-solver-pcg64dxsm-blake3-v2",
+              "seed": "97",
+              "stream_id": "proposal-refinement:b5a69d87989e0c2e0ab84e55ca8437467b9d9f0b34895c5569bdf43445e04a6d",
+              "draws": "1"
+            },
+            "rng_draws": "1",
+            "draft_attempts": {
+              "reset_identity": "proposal-refinement:b5a69d87989e0c2e0ab84e55ca8437467b9d9f0b34895c5569bdf43445e04a6d",
+              "maximum": 2,
+              "requested": 2,
+              "reserved": 2,
+              "returned": 2,
+              "discarded": 0,
+              "remaining": 0,
+              "exhausted": true
+            }
+          }
+        }
+      },
+      {
+        "event": "operator-visit",
+        "record": {
+          "record_ordinal": 4,
+          "schema_version": 4,
+          "id": {
+            "run_id": "run:refinement-objective",
+            "parent": {
+              "kind": "proposal-refinement",
+              "candidate": {
+                "source_candidate_id": "candidate:base",
+                "source_pool_rank": 0,
+                "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                "refinement_path": [
+                  {
+                    "schedule_slot": 0,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 0
+                  }
+                ]
+              },
+              "schedule_slot": 1
+            },
+            "parent_visit_ordinal": 0
+          },
+          "role": "proposal-refinement",
+          "parent": {
+            "kind": "proposal-refinement",
+            "candidate": {
+              "source_candidate_id": "candidate:base",
+              "source_pool_rank": 0,
+              "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+              "refinement_path": [
+                {
+                  "schedule_slot": 0,
+                  "visit_ordinal": 0,
+                  "child_ordinal": 0
+                }
+              ]
+            },
+            "schedule_slot": 1,
+            "operator_id": "refine:converge",
+            "source_visit": {
+              "run_id": "run:refinement-objective",
+              "ordinal": 0
+            }
+          },
+          "outcome": {
+            "kind": "candidates-realized",
+            "proposal_count": 1
+          },
+          "domain_evidence": [
+            {
+              "schema_version": 1,
+              "evidence_kind": "fixture.refinement",
+              "evidence_schema_version": 1,
+              "subject_id": "converge:0",
+              "payload_digest": {
+                "algorithm": "sha256",
+                "encoding": "lower-hex",
+                "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+              },
+              "payload_bytes": 10,
+              "subject_count": 1
+            }
+          ],
+          "refinement_work": {
+            "rng": {
+              "algorithm": "constraint-solver-pcg64dxsm-blake3-v2",
+              "seed": "97",
+              "stream_id": "proposal-refinement:9d8af44932707bc6d5d59b58f436a8f23cbf874675d3962c77aa29096ff4447f",
+              "draws": "0"
+            },
+            "rng_draws": "0",
+            "draft_attempts": {
+              "reset_identity": "proposal-refinement:9d8af44932707bc6d5d59b58f436a8f23cbf874675d3962c77aa29096ff4447f",
+              "maximum": 1,
+              "requested": 1,
+              "reserved": 1,
+              "returned": 1,
+              "discarded": 0,
+              "remaining": 0,
+              "exhausted": true
+            }
+          }
+        }
+      },
+      {
+        "event": "operator-visit",
+        "record": {
+          "record_ordinal": 5,
+          "schema_version": 4,
+          "id": {
+            "run_id": "run:refinement-objective",
+            "parent": {
+              "kind": "proposal-refinement",
+              "candidate": {
+                "source_candidate_id": "candidate:base",
+                "source_pool_rank": 0,
+                "source_assignment_fingerprint": "finite-domain|12:entity:focus=5;",
+                "refinement_path": [
+                  {
+                    "schedule_slot": 0,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 1
+                  }
+                ]
+              },
+              "schedule_slot": 1
+            },
+            "parent_visit_ordinal": 0
+          },
+          "role": "proposal-refinement",
+          "parent": {
+            "kind": "proposal-refinement",
+            "candidate": {
+              "source_candidate_id": "candidate:base",
+              "source_pool_rank": 0,
+              "source_assignment_fingerprint": "finite-domain|12:entity:focus=5;",
+              "refinement_path": [
+                {
+                  "schedule_slot": 0,
+                  "visit_ordinal": 0,
+                  "child_ordinal": 1
+                }
+              ]
+            },
+            "schedule_slot": 1,
+            "operator_id": "refine:converge",
+            "source_visit": {
+              "run_id": "run:refinement-objective",
+              "ordinal": 0
+            }
+          },
+          "outcome": {
+            "kind": "candidates-realized",
+            "proposal_count": 1
+          },
+          "domain_evidence": [
+            {
+              "schema_version": 1,
+              "evidence_kind": "fixture.refinement",
+              "evidence_schema_version": 1,
+              "subject_id": "converge:1",
+              "payload_digest": {
+                "algorithm": "sha256",
+                "encoding": "lower-hex",
+                "value": "0911c13447dd30bd68e88f1ef650c3f52a8e39dece6015d4ec215a4848f56286"
+              },
+              "payload_bytes": 10,
+              "subject_count": 1
+            }
+          ],
+          "refinement_work": {
+            "rng": {
+              "algorithm": "constraint-solver-pcg64dxsm-blake3-v2",
+              "seed": "97",
+              "stream_id": "proposal-refinement:477de3e1d4cec6b92e074235d33a3db906ca62922953506b4f6246debf2fdb1b",
+              "draws": "0"
+            },
+            "rng_draws": "0",
+            "draft_attempts": {
+              "reset_identity": "proposal-refinement:477de3e1d4cec6b92e074235d33a3db906ca62922953506b4f6246debf2fdb1b",
+              "maximum": 1,
+              "requested": 1,
+              "reserved": 1,
+              "returned": 1,
+              "discarded": 0,
+              "remaining": 0,
+              "exhausted": true
+            }
+          }
+        }
+      },
+      {
+        "event": "proposal-refinement-lineage",
+        "record": {
+          "record_ordinal": 6,
+          "schema_version": 5,
+          "root_producing_operator_visit": {
+            "run_id": "run:refinement-objective",
+            "parent": {
+              "kind": "neighborhood",
+              "step": {
+                "run_id": "run:refinement-objective",
+                "outer_iteration": 0,
+                "execution": "ordinary",
+                "phase_instance_ordinal": null,
+                "trajectory_ordinal": null,
+                "step_decision_ordinal": 0
+              },
+              "occurrence": {
+                "kind": "selected",
+                "selection_ordinal": 0,
+                "sweep_round": null,
+                "record_index": 0
+              }
+            },
+            "parent_visit_ordinal": 0
+          },
+          "root_input_count": 1,
+          "nodes": [
+            {
+              "path": {
+                "backend_pool_rank": 0,
+                "steps": [
+                  {
+                    "schedule_slot": 0,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 0
+                  }
+                ]
+              },
+              "assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+              "producing_operator_visit": {
+                "run_id": "run:refinement-objective",
+                "parent": {
+                  "kind": "proposal-refinement",
+                  "candidate": {
+                    "source_candidate_id": "candidate:base",
+                    "source_pool_rank": 0,
+                    "source_assignment_fingerprint": "finite-domain|12:entity:focus=8;",
+                    "refinement_path": []
+                  },
+                  "schedule_slot": 0
+                },
+                "parent_visit_ordinal": 0
+              },
+              "domain_evidence": [
+                {
+                  "schema_version": 1,
+                  "evidence_kind": "fixture.refinement",
+                  "evidence_schema_version": 1,
+                  "subject_id": "branch:0",
+                  "payload_digest": {
+                    "algorithm": "sha256",
+                    "encoding": "lower-hex",
+                    "value": "ae44e11fdc142a8be26033b48c2694d0fd524bf36d3bdace54bde94726e0b9b3"
+                  },
+                  "payload_bytes": 8,
+                  "subject_count": 1
+                }
+              ]
+            },
+            {
+              "path": {
+                "backend_pool_rank": 0,
+                "steps": [
+                  {
+                    "schedule_slot": 0,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 1
+                  }
+                ]
+              },
+              "assignment_fingerprint": "finite-domain|12:entity:focus=5;",
+              "producing_operator_visit": {
+                "run_id": "run:refinement-objective",
+                "parent": {
+                  "kind": "proposal-refinement",
+                  "candidate": {
+                    "source_candidate_id": "candidate:base",
+                    "source_pool_rank": 0,
+                    "source_assignment_fingerprint": "finite-domain|12:entity:focus=8;",
+                    "refinement_path": []
+                  },
+                  "schedule_slot": 0
+                },
+                "parent_visit_ordinal": 0
+              },
+              "domain_evidence": [
+                {
+                  "schema_version": 1,
+                  "evidence_kind": "fixture.refinement",
+                  "evidence_schema_version": 1,
+                  "subject_id": "branch:1",
+                  "payload_digest": {
+                    "algorithm": "sha256",
+                    "encoding": "lower-hex",
+                    "value": "3bfa68b4dc871d6356ed5c21e1f4a20d6f26931a99129ae44f43438e75bbf6ed"
+                  },
+                  "payload_bytes": 8,
+                  "subject_count": 1
+                }
+              ]
+            },
+            {
+              "path": {
+                "backend_pool_rank": 0,
+                "steps": [
+                  {
+                    "schedule_slot": 0,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 0
+                  },
+                  {
+                    "schedule_slot": 1,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 0
+                  }
+                ]
+              },
+              "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+              "producing_operator_visit": {
+                "run_id": "run:refinement-objective",
+                "parent": {
+                  "kind": "proposal-refinement",
+                  "candidate": {
+                    "source_candidate_id": "candidate:base",
+                    "source_pool_rank": 0,
+                    "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                    "refinement_path": [
+                      {
+                        "schedule_slot": 0,
+                        "visit_ordinal": 0,
+                        "child_ordinal": 0
+                      }
+                    ]
+                  },
+                  "schedule_slot": 1
+                },
+                "parent_visit_ordinal": 0
+              },
+              "domain_evidence": [
+                {
+                  "schema_version": 1,
+                  "evidence_kind": "fixture.refinement",
+                  "evidence_schema_version": 1,
+                  "subject_id": "converge:0",
+                  "payload_digest": {
+                    "algorithm": "sha256",
+                    "encoding": "lower-hex",
+                    "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                  },
+                  "payload_bytes": 10,
+                  "subject_count": 1
+                }
+              ]
+            },
+            {
+              "path": {
+                "backend_pool_rank": 0,
+                "steps": [
+                  {
+                    "schedule_slot": 0,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 1
+                  },
+                  {
+                    "schedule_slot": 1,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 0
+                  }
+                ]
+              },
+              "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+              "producing_operator_visit": {
+                "run_id": "run:refinement-objective",
+                "parent": {
+                  "kind": "proposal-refinement",
+                  "candidate": {
+                    "source_candidate_id": "candidate:base",
+                    "source_pool_rank": 0,
+                    "source_assignment_fingerprint": "finite-domain|12:entity:focus=5;",
+                    "refinement_path": [
+                      {
+                        "schedule_slot": 0,
+                        "visit_ordinal": 0,
+                        "child_ordinal": 1
+                      }
+                    ]
+                  },
+                  "schedule_slot": 1
+                },
+                "parent_visit_ordinal": 0
+              },
+              "domain_evidence": [
+                {
+                  "schema_version": 1,
+                  "evidence_kind": "fixture.refinement",
+                  "evidence_schema_version": 1,
+                  "subject_id": "converge:1",
+                  "payload_digest": {
+                    "algorithm": "sha256",
+                    "encoding": "lower-hex",
+                    "value": "0911c13447dd30bd68e88f1ef650c3f52a8e39dece6015d4ec215a4848f56286"
+                  },
+                  "payload_bytes": 10,
+                  "subject_count": 1
+                }
+              ]
+            }
+          ],
+          "unchanged_outputs": [],
+          "discarded_paths": [],
+          "layer_transitions": [
+            {
+              "schema_version": 1,
+              "schedule_slot": 0,
+              "input_frontier": [
+                {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=8;",
+                  "refinement_path": []
+                }
+              ],
+              "visits": [
+                {
+                  "operator_visit": {
+                    "run_id": "run:refinement-objective",
+                    "parent": {
+                      "kind": "proposal-refinement",
+                      "candidate": {
+                        "source_candidate_id": "candidate:base",
+                        "source_pool_rank": 0,
+                        "source_assignment_fingerprint": "finite-domain|12:entity:focus=8;",
+                        "refinement_path": []
+                      },
+                      "schedule_slot": 0
+                    },
+                    "parent_visit_ordinal": 0
+                  },
+                  "disposition": "changed"
+                }
+              ],
+              "aliases": [],
+              "output_frontier": [
+                {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 0
+                    }
+                  ]
+                },
+                {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=5;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "schema_version": 1,
+              "schedule_slot": 1,
+              "input_frontier": [
+                {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 0
+                    }
+                  ]
+                },
+                {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=5;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 1
+                    }
+                  ]
+                }
+              ],
+              "visits": [
+                {
+                  "operator_visit": {
+                    "run_id": "run:refinement-objective",
+                    "parent": {
+                      "kind": "proposal-refinement",
+                      "candidate": {
+                        "source_candidate_id": "candidate:base",
+                        "source_pool_rank": 0,
+                        "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                        "refinement_path": [
+                          {
+                            "schedule_slot": 0,
+                            "visit_ordinal": 0,
+                            "child_ordinal": 0
+                          }
+                        ]
+                      },
+                      "schedule_slot": 1
+                    },
+                    "parent_visit_ordinal": 0
+                  },
+                  "disposition": "changed"
+                },
+                {
+                  "operator_visit": {
+                    "run_id": "run:refinement-objective",
+                    "parent": {
+                      "kind": "proposal-refinement",
+                      "candidate": {
+                        "source_candidate_id": "candidate:base",
+                        "source_pool_rank": 0,
+                        "source_assignment_fingerprint": "finite-domain|12:entity:focus=5;",
+                        "refinement_path": [
+                          {
+                            "schedule_slot": 0,
+                            "visit_ordinal": 0,
+                            "child_ordinal": 1
+                          }
+                        ]
+                      },
+                      "schedule_slot": 1
+                    },
+                    "parent_visit_ordinal": 0
+                  },
+                  "disposition": "changed"
+                }
+              ],
+              "aliases": [
+                {
+                  "schema_version": 1,
+                  "discarded_path": {
+                    "backend_pool_rank": 0,
+                    "steps": [
+                      {
+                        "schedule_slot": 0,
+                        "visit_ordinal": 0,
+                        "child_ordinal": 1
+                      },
+                      {
+                        "schedule_slot": 1,
+                        "visit_ordinal": 0,
+                        "child_ordinal": 0
+                      }
+                    ]
+                  },
+                  "retained_path": {
+                    "backend_pool_rank": 0,
+                    "steps": [
+                      {
+                        "schedule_slot": 0,
+                        "visit_ordinal": 0,
+                        "child_ordinal": 0
+                      },
+                      {
+                        "schedule_slot": 1,
+                        "visit_ordinal": 0,
+                        "child_ordinal": 0
+                      }
+                    ]
+                  },
+                  "assignment_fingerprint": "finite-domain|12:entity:focus=4;"
+                }
+              ],
+              "output_frontier": [
+                {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 0
+                    },
+                    {
+                      "schedule_slot": 1,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "rollback_boundaries": [],
+          "retained": [
+            {
+              "candidate_id": "refinement:final:0",
+              "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+              "path": {
+                "backend_pool_rank": 0,
+                "steps": [
+                  {
+                    "schedule_slot": 0,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 0
+                  },
+                  {
+                    "schedule_slot": 1,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 0
+                  }
+                ]
+              },
+              "producing_operator_visit": {
+                "run_id": "run:refinement-objective",
+                "parent": {
+                  "kind": "proposal-refinement",
+                  "candidate": {
+                    "source_candidate_id": "candidate:base",
+                    "source_pool_rank": 0,
+                    "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                    "refinement_path": [
+                      {
+                        "schedule_slot": 0,
+                        "visit_ordinal": 0,
+                        "child_ordinal": 0
+                      }
+                    ]
+                  },
+                  "schedule_slot": 1
+                },
+                "parent_visit_ordinal": 0
+              },
+              "domain_evidence": [
+                {
+                  "schema_version": 1,
+                  "evidence_kind": "fixture.refinement",
+                  "evidence_schema_version": 1,
+                  "subject_id": "converge:0",
+                  "payload_digest": {
+                    "algorithm": "sha256",
+                    "encoding": "lower-hex",
+                    "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                  },
+                  "payload_bytes": 10,
+                  "subject_count": 1
+                }
+              ]
+            }
+          ],
+          "aliases": [
+            {
+              "schema_version": 1,
+              "discarded_path": {
+                "backend_pool_rank": 0,
+                "steps": [
+                  {
+                    "schedule_slot": 0,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 1
+                  },
+                  {
+                    "schedule_slot": 1,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 0
+                  }
+                ]
+              },
+              "retained_path": {
+                "backend_pool_rank": 0,
+                "steps": [
+                  {
+                    "schedule_slot": 0,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 0
+                  },
+                  {
+                    "schedule_slot": 1,
+                    "visit_ordinal": 0,
+                    "child_ordinal": 0
+                  }
+                ]
+              },
+              "assignment_fingerprint": "finite-domain|12:entity:focus=4;"
+            }
+          ]
+        }
+      },
+      {
+        "event": "trial-rollback-transition",
+        "record": {
+          "record_ordinal": 7,
+          "proposal": {
+            "step": {
+              "run_id": "run:refinement-objective",
+              "outer_iteration": 0,
+              "execution": "ordinary",
+              "phase_instance_ordinal": null,
+              "trajectory_ordinal": null,
+              "step_decision_ordinal": 0
+            },
+            "proposal_ordinal": 0,
+            "repair_pool_rank": 0,
+            "candidate_id": "refinement:final:0",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+            "neighborhood_candidate_id": "pool",
+            "producing_operator_visit": {
+              "run_id": "run:refinement-objective",
+              "parent": {
+                "kind": "proposal-refinement",
+                "candidate": {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 0
+                    }
+                  ]
+                },
+                "schedule_slot": 1
+              },
+              "parent_visit_ordinal": 0
+            },
+            "domain_evidence": [
+              {
+                "schema_version": 1,
+                "evidence_kind": "fixture.refinement",
+                "evidence_schema_version": 1,
+                "subject_id": "converge:0",
+                "payload_digest": {
+                  "algorithm": "sha256",
+                  "encoding": "lower-hex",
+                  "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                },
+                "payload_bytes": 10,
+                "subject_count": 1
+              }
+            ]
+          },
+          "source_visit": {
+            "run_id": "run:refinement-objective",
+            "ordinal": 0
+          }
+        }
+      },
+      {
+        "event": "proposal-decision",
+        "record": {
+          "record_ordinal": 8,
+          "source_visit": {
+            "run_id": "run:refinement-objective",
+            "ordinal": 0
+          },
+          "identity": {
+            "step": {
+              "run_id": "run:refinement-objective",
+              "outer_iteration": 0,
+              "execution": "ordinary",
+              "phase_instance_ordinal": null,
+              "trajectory_ordinal": null,
+              "step_decision_ordinal": 0
+            },
+            "proposal_ordinal": 0,
+            "repair_pool_rank": 0,
+            "candidate_id": "refinement:final:0",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+            "neighborhood_candidate_id": "pool",
+            "producing_operator_visit": {
+              "run_id": "run:refinement-objective",
+              "parent": {
+                "kind": "proposal-refinement",
+                "candidate": {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 0
+                    }
+                  ]
+                },
+                "schedule_slot": 1
+              },
+              "parent_visit_ordinal": 0
+            },
+            "domain_evidence": [
+              {
+                "schema_version": 1,
+                "evidence_kind": "fixture.refinement",
+                "evidence_schema_version": 1,
+                "subject_id": "converge:0",
+                "payload_digest": {
+                  "algorithm": "sha256",
+                  "encoding": "lower-hex",
+                  "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                },
+                "payload_bytes": 10,
+                "subject_count": 1
+              }
+            ]
+          },
+          "effective_config_id": "6d4c38fdfe79d7d27e70aea7f9fcd971e751c84b6e4fa62688e21463af9f1fd3",
+          "operator_action": null,
+          "pre_fingerprint": null,
+          "current_score": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                10,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "best_so_far_before_decision": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                10,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "evaluation": {
+            "evaluated": {
+              "post_fingerprint": null,
+              "candidate_score": {
+                "score": {
+                  "schema": {
+                    "identity": {
+                      "name": "constraint-solver:test-normalized-score",
+                      "version": 1,
+                      "levels": [
+                        "hard",
+                        "soft"
+                      ]
+                    }
+                  },
+                  "values": [
+                    4,
+                    0
+                  ],
+                  "terms": []
+                },
+                "status": "model_feasible"
+              },
+              "objective_bindings": [
+                {
+                  "role": "current",
+                  "snapshot": {
+                    "schema_version": 1,
+                    "contract_digest": "87270318c0e8f7228664cacd8f8871c89b95b41273482e570d7bd4a5e5324d27",
+                    "observations": [
+                      {
+                        "component_id": "hard",
+                        "normalized_value": 10,
+                        "subjects": []
+                      },
+                      {
+                        "component_id": "soft",
+                        "normalized_value": 0,
+                        "subjects": []
+                      }
+                    ]
+                  }
+                },
+                {
+                  "role": "candidate",
+                  "snapshot": {
+                    "schema_version": 1,
+                    "contract_digest": "87270318c0e8f7228664cacd8f8871c89b95b41273482e570d7bd4a5e5324d27",
+                    "observations": [
+                      {
+                        "component_id": "hard",
+                        "normalized_value": 4,
+                        "subjects": []
+                      },
+                      {
+                        "component_id": "soft",
+                        "normalized_value": 0,
+                        "subjects": []
+                      }
+                    ]
+                  }
+                },
+                {
+                  "role": "best_so_far",
+                  "snapshot": {
+                    "schema_version": 1,
+                    "contract_digest": "87270318c0e8f7228664cacd8f8871c89b95b41273482e570d7bd4a5e5324d27",
+                    "observations": [
+                      {
+                        "component_id": "hard",
+                        "normalized_value": 10,
+                        "subjects": []
+                      },
+                      {
+                        "component_id": "soft",
+                        "normalized_value": 0,
+                        "subjects": []
+                      }
+                    ]
+                  }
+                }
+              ],
+              "memory": null,
+              "acceptance": {
+                "schema_version": 1,
+                "policy": "greedy",
+                "parameters": "greedy",
+                "current": {
+                  "score": {
+                    "schema": {
+                      "identity": {
+                        "name": "constraint-solver:test-normalized-score",
+                        "version": 1,
+                        "levels": [
+                          "hard",
+                          "soft"
+                        ]
+                      }
+                    },
+                    "values": [
+                      10,
+                      0
+                    ],
+                    "terms": []
+                  },
+                  "status": "model_feasible"
+                },
+                "candidate": {
+                  "score": {
+                    "schema": {
+                      "identity": {
+                        "name": "constraint-solver:test-normalized-score",
+                        "version": 1,
+                        "levels": [
+                          "hard",
+                          "soft"
+                        ]
+                      }
+                    },
+                    "values": [
+                      4,
+                      0
+                    ],
+                    "terms": []
+                  },
+                  "status": "model_feasible"
+                },
+                "best": {
+                  "score": {
+                    "schema": {
+                      "identity": {
+                        "name": "constraint-solver:test-normalized-score",
+                        "version": 1,
+                        "levels": [
+                          "hard",
+                          "soft"
+                        ]
+                      }
+                    },
+                    "values": [
+                      10,
+                      0
+                    ],
+                    "terms": []
+                  },
+                  "status": "model_feasible"
+                },
+                "outcome": "AcceptedImprovement",
+                "reason": "improves-current"
+              }
+            }
+          },
+          "accepted_set_member": true,
+          "selected": true,
+          "disposition": "selected-applied"
+        }
+      },
+      {
+        "event": "applied-state-transition",
+        "record": {
+          "record_ordinal": 9,
+          "before_visit": {
+            "run_id": "run:refinement-objective",
+            "ordinal": 0
+          },
+          "result_visit": {
+            "run_id": "run:refinement-objective",
+            "ordinal": 1
+          },
+          "step": {
+            "run_id": "run:refinement-objective",
+            "outer_iteration": 0,
+            "execution": "ordinary",
+            "phase_instance_ordinal": null,
+            "trajectory_ordinal": null,
+            "step_decision_ordinal": 0
+          },
+          "selected_proposal": {
+            "step": {
+              "run_id": "run:refinement-objective",
+              "outer_iteration": 0,
+              "execution": "ordinary",
+              "phase_instance_ordinal": null,
+              "trajectory_ordinal": null,
+              "step_decision_ordinal": 0
+            },
+            "proposal_ordinal": 0,
+            "repair_pool_rank": 0,
+            "candidate_id": "refinement:final:0",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+            "neighborhood_candidate_id": "pool",
+            "producing_operator_visit": {
+              "run_id": "run:refinement-objective",
+              "parent": {
+                "kind": "proposal-refinement",
+                "candidate": {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 0
+                    }
+                  ]
+                },
+                "schedule_slot": 1
+              },
+              "parent_visit_ordinal": 0
+            },
+            "domain_evidence": [
+              {
+                "schema_version": 1,
+                "evidence_kind": "fixture.refinement",
+                "evidence_schema_version": 1,
+                "subject_id": "converge:0",
+                "payload_digest": {
+                  "algorithm": "sha256",
+                  "encoding": "lower-hex",
+                  "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                },
+                "payload_bytes": 10,
+                "subject_count": 1
+              }
+            ]
+          },
+          "accepted_proposals": [
+            {
+              "step": {
+                "run_id": "run:refinement-objective",
+                "outer_iteration": 0,
+                "execution": "ordinary",
+                "phase_instance_ordinal": null,
+                "trajectory_ordinal": null,
+                "step_decision_ordinal": 0
+              },
+              "proposal_ordinal": 0,
+              "repair_pool_rank": 0,
+              "candidate_id": "refinement:final:0",
+              "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+              "neighborhood_candidate_id": "pool",
+              "producing_operator_visit": {
+                "run_id": "run:refinement-objective",
+                "parent": {
+                  "kind": "proposal-refinement",
+                  "candidate": {
+                    "source_candidate_id": "candidate:base",
+                    "source_pool_rank": 0,
+                    "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                    "refinement_path": [
+                      {
+                        "schedule_slot": 0,
+                        "visit_ordinal": 0,
+                        "child_ordinal": 0
+                      }
+                    ]
+                  },
+                  "schedule_slot": 1
+                },
+                "parent_visit_ordinal": 0
+              },
+              "domain_evidence": [
+                {
+                  "schema_version": 1,
+                  "evidence_kind": "fixture.refinement",
+                  "evidence_schema_version": 1,
+                  "subject_id": "converge:0",
+                  "payload_digest": {
+                    "algorithm": "sha256",
+                    "encoding": "lower-hex",
+                    "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                  },
+                  "payload_bytes": 10,
+                  "subject_count": 1
+                }
+              ]
+            }
+          ],
+          "selection_reason": "best-accepted-repair-pool-rank",
+          "from_fingerprint": null,
+          "to_fingerprint": null,
+          "current_score_before": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                10,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "current_score_after": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                4,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "applied_trajectory_length": 1,
+          "disposition": "live-committed"
+        }
+      },
+      {
+        "event": "best-promotion",
+        "record": {
+          "record_ordinal": 10,
+          "causing_visit": {
+            "run_id": "run:refinement-objective",
+            "ordinal": 1
+          },
+          "step": {
+            "run_id": "run:refinement-objective",
+            "outer_iteration": 0,
+            "execution": "ordinary",
+            "phase_instance_ordinal": null,
+            "trajectory_ordinal": null,
+            "step_decision_ordinal": 0
+          },
+          "causing_proposal": {
+            "step": {
+              "run_id": "run:refinement-objective",
+              "outer_iteration": 0,
+              "execution": "ordinary",
+              "phase_instance_ordinal": null,
+              "trajectory_ordinal": null,
+              "step_decision_ordinal": 0
+            },
+            "proposal_ordinal": 0,
+            "repair_pool_rank": 0,
+            "candidate_id": "refinement:final:0",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+            "neighborhood_candidate_id": "pool",
+            "producing_operator_visit": {
+              "run_id": "run:refinement-objective",
+              "parent": {
+                "kind": "proposal-refinement",
+                "candidate": {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 0
+                    }
+                  ]
+                },
+                "schedule_slot": 1
+              },
+              "parent_visit_ordinal": 0
+            },
+            "domain_evidence": [
+              {
+                "schema_version": 1,
+                "evidence_kind": "fixture.refinement",
+                "evidence_schema_version": 1,
+                "subject_id": "converge:0",
+                "payload_digest": {
+                  "algorithm": "sha256",
+                  "encoding": "lower-hex",
+                  "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                },
+                "payload_bytes": 10,
+                "subject_count": 1
+              }
+            ]
+          },
+          "previous_best": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                10,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "promoted_best": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                4,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          }
+        }
+      },
+      {
+        "event": "archive-action",
+        "record": {
+          "record_ordinal": 11,
+          "origin_visit": {
+            "run_id": "run:refinement-objective",
+            "ordinal": 1
+          },
+          "action": {
+            "iteration": 0,
+            "kind": "inserted",
+            "fingerprint": "focus:4",
+            "source_accepted_iteration": 0,
+            "entry_originating_proposal": {
+              "outer_iteration": 0,
+              "execution": "ordinary",
+              "phase_instance_ordinal": null,
+              "trajectory_ordinal": null,
+              "step_decision_ordinal": 0,
+              "proposal_ordinal": 0,
+              "candidate_id": "refinement:final:0",
+              "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+              "repair_pool_rank": 0,
+              "neighborhood_candidate_id": "pool",
+              "producing_operator_visit": {
+                "run_id": "run:refinement-objective",
+                "parent": {
+                  "kind": "proposal-refinement",
+                  "candidate": {
+                    "source_candidate_id": "candidate:base",
+                    "source_pool_rank": 0,
+                    "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                    "refinement_path": [
+                      {
+                        "schedule_slot": 0,
+                        "visit_ordinal": 0,
+                        "child_ordinal": 0
+                      }
+                    ]
+                  },
+                  "schedule_slot": 1
+                },
+                "parent_visit_ordinal": 0
+              },
+              "domain_evidence": [
+                {
+                  "schema_version": 1,
+                  "evidence_kind": "fixture.refinement",
+                  "evidence_schema_version": 1,
+                  "subject_id": "converge:0",
+                  "payload_digest": {
+                    "algorithm": "sha256",
+                    "encoding": "lower-hex",
+                    "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                  },
+                  "payload_bytes": 10,
+                  "subject_count": 1
+                }
+              ]
+            },
+            "causing_proposal": {
+              "outer_iteration": 0,
+              "execution": "ordinary",
+              "phase_instance_ordinal": null,
+              "trajectory_ordinal": null,
+              "step_decision_ordinal": 0,
+              "proposal_ordinal": 0,
+              "candidate_id": "refinement:final:0",
+              "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+              "repair_pool_rank": 0,
+              "neighborhood_candidate_id": "pool",
+              "producing_operator_visit": {
+                "run_id": "run:refinement-objective",
+                "parent": {
+                  "kind": "proposal-refinement",
+                  "candidate": {
+                    "source_candidate_id": "candidate:base",
+                    "source_pool_rank": 0,
+                    "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                    "refinement_path": [
+                      {
+                        "schedule_slot": 0,
+                        "visit_ordinal": 0,
+                        "child_ordinal": 0
+                      }
+                    ]
+                  },
+                  "schedule_slot": 1
+                },
+                "parent_visit_ordinal": 0
+              },
+              "domain_evidence": [
+                {
+                  "schema_version": 1,
+                  "evidence_kind": "fixture.refinement",
+                  "evidence_schema_version": 1,
+                  "subject_id": "converge:0",
+                  "payload_digest": {
+                    "algorithm": "sha256",
+                    "encoding": "lower-hex",
+                    "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                  },
+                  "payload_bytes": 10,
+                  "subject_count": 1
+                }
+              ]
+            },
+            "score": {
+              "score": {
+                "schema": {
+                  "identity": {
+                    "name": "constraint-solver:test-normalized-score",
+                    "version": 1,
+                    "levels": [
+                      "hard",
+                      "soft"
+                    ]
+                  }
+                },
+                "values": [
+                  4,
+                  0
+                ],
+                "terms": []
+              },
+              "status": "model_feasible"
+            },
+            "archive_size": 1,
+            "capacity": 16,
+            "retention": "score-only-fallback",
+            "selection_reason": null,
+            "restore_outcome": null
+          },
+          "entry_originating_proposal": {
+            "step": {
+              "run_id": "run:refinement-objective",
+              "outer_iteration": 0,
+              "execution": "ordinary",
+              "phase_instance_ordinal": null,
+              "trajectory_ordinal": null,
+              "step_decision_ordinal": 0
+            },
+            "proposal_ordinal": 0,
+            "repair_pool_rank": 0,
+            "candidate_id": "refinement:final:0",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+            "neighborhood_candidate_id": "pool",
+            "producing_operator_visit": {
+              "run_id": "run:refinement-objective",
+              "parent": {
+                "kind": "proposal-refinement",
+                "candidate": {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 0
+                    }
+                  ]
+                },
+                "schedule_slot": 1
+              },
+              "parent_visit_ordinal": 0
+            },
+            "domain_evidence": [
+              {
+                "schema_version": 1,
+                "evidence_kind": "fixture.refinement",
+                "evidence_schema_version": 1,
+                "subject_id": "converge:0",
+                "payload_digest": {
+                  "algorithm": "sha256",
+                  "encoding": "lower-hex",
+                  "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                },
+                "payload_bytes": 10,
+                "subject_count": 1
+              }
+            ]
+          },
+          "causing_proposal": {
+            "step": {
+              "run_id": "run:refinement-objective",
+              "outer_iteration": 0,
+              "execution": "ordinary",
+              "phase_instance_ordinal": null,
+              "trajectory_ordinal": null,
+              "step_decision_ordinal": 0
+            },
+            "proposal_ordinal": 0,
+            "repair_pool_rank": 0,
+            "candidate_id": "refinement:final:0",
+            "assignment_fingerprint": "finite-domain|12:entity:focus=4;",
+            "neighborhood_candidate_id": "pool",
+            "producing_operator_visit": {
+              "run_id": "run:refinement-objective",
+              "parent": {
+                "kind": "proposal-refinement",
+                "candidate": {
+                  "source_candidate_id": "candidate:base",
+                  "source_pool_rank": 0,
+                  "source_assignment_fingerprint": "finite-domain|12:entity:focus=6;",
+                  "refinement_path": [
+                    {
+                      "schedule_slot": 0,
+                      "visit_ordinal": 0,
+                      "child_ordinal": 0
+                    }
+                  ]
+                },
+                "schedule_slot": 1
+              },
+              "parent_visit_ordinal": 0
+            },
+            "domain_evidence": [
+              {
+                "schema_version": 1,
+                "evidence_kind": "fixture.refinement",
+                "evidence_schema_version": 1,
+                "subject_id": "converge:0",
+                "payload_digest": {
+                  "algorithm": "sha256",
+                  "encoding": "lower-hex",
+                  "value": "b91f8c7ab837af5cb8384215dbfa4b928f2f20907571f82d8c5961ac60ead368"
+                },
+                "payload_bytes": 10,
+                "subject_count": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "event": "terminal-returned-state-transition",
+        "record": {
+          "record_ordinal": 12,
+          "last_searchable_visit": {
+            "run_id": "run:refinement-objective",
+            "ordinal": 1
+          },
+          "source": "last-accepted",
+          "requested_restore_outcome": null,
+          "compensation_outcome": null,
+          "returned_score": {
+            "score": {
+              "schema": {
+                "identity": {
+                  "name": "constraint-solver:test-normalized-score",
+                  "version": 1,
+                  "levels": [
+                    "hard",
+                    "soft"
+                  ]
+                }
+              },
+              "values": [
+                4,
+                0
+              ],
+              "terms": []
+            },
+            "status": "model_feasible"
+          },
+          "returned_fingerprint": "focus:4"
+        }
+      }
+    ]
+  },
+  "ordinary_final_focus": 4,
+  "exploration_final_focus": 4,
+  "objective_final_focus": 4
+}
