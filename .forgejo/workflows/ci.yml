@@ -1,0 +1,84 @@
+name: Solver CI
+
+on:
+  push:
+    branches: [main, validation/clean-main-ci]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: [self-hosted, linux, arm64, ec2-spot, docker]
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [native, portable, profile]
+    env:
+      MISE_NO_HOOKS: "1"
+      PROPTEST_CASES: "1024"
+      PROPTEST_RNG_SEED: "20261106"
+      P05_CI_REPOSITORY_ID: ${{ github.event.repository.id }}
+    steps:
+      - uses: https://github.com/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        id: checkout
+        with:
+          persist-credentials: false
+      - name: Verify checkout and select pinned Rust
+        run: |
+          set -euo pipefail
+          unset GITHUB_TOKEN FORGEJO_TOKEN GITEA_TOKEN
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          pinned=$(sed -n 's/^channel = "\([^"]*\)"$/\1/p' rust-toolchain.toml)
+          [[ "$pinned" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          mise install "rust@$pinned"
+          cargo_bin=$(mise x "rust@$pinned" -- rustup which cargo)
+          test -x "$cargo_bin"
+          printf '%s\n' "${cargo_bin%/*}" >> "$GITHUB_PATH"
+          export PATH="${cargo_bin%/*}:$PATH"
+          cargo_home=$(mktemp -d "$RUNNER_TEMP/solver-cargo.XXXXXX")
+          printf 'CARGO_HOME=%s\n' "$cargo_home" >> "$GITHUB_ENV"
+          case "${{ matrix.lane }}" in
+            native)
+              mise install cargo-binstall@1.31.0
+              mise exec cargo-binstall@1.31.0 -- mise install cargo:cargo-nextest@0.9.154
+              ;;
+            portable)
+              mise install node@26.14.0 github:wasm-bindgen/wasm-bindgen@0.2.130
+              mise x "rust@$pinned" -- rustup target add --toolchain "$pinned" wasm32-unknown-unknown
+              ;;
+          esac
+      - name: Fetch locked dependencies
+        id: fetch
+        env:
+          CARGO_GIT_READ_TOKEN: ${{ secrets.CARGO_GIT_READ_TOKEN }}
+        run: bash scripts/forgejo/fetch-dependencies.sh "${{ matrix.lane }}"
+      - name: Test native, including selector replay
+        if: matrix.lane == 'native'
+        run: bash scripts/forgejo/test-native.sh
+      - name: Test locked WASM paths in Node and Firefox
+        if: matrix.lane == 'portable'
+        run: bash scripts/forgejo/test-portable.sh
+      - name: Measure the seeded N-Queens workload
+        if: always() && matrix.lane == 'profile' && steps.checkout.outcome == 'success'
+        id: profile
+        timeout-minutes: 25
+        env:
+          P05_PREPARATION_STATUS: ${{ steps.fetch.outcome }}
+        run: bash profile-ci/run.sh
+      - name: Upload the exact attempt receipt
+        if: always() && matrix.lane == 'profile' && steps.profile.outputs.receipt_path != ''
+        uses: actions/upload-artifact@v3
+        with:
+          name: p05-solver-common-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.profile.outputs.receipt_path }}
+          if-no-files-found: error
+          retention-days: 14
+      - name: Remove the prepared dependency cache
+        if: always()
+        run: |
+          set -euo pipefail
+          case "${CARGO_HOME:-}" in
+            "$RUNNER_TEMP"/solver-cargo.*) rm -rf -- "$CARGO_HOME" ;;
+          esac

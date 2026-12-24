@@ -15,10 +15,28 @@ use std::{
 };
 
 fn main() -> ExitCode {
-    match constraint_solver_cli::profile_workload::parse_args(env::args_os().skip(1))
+    let mut args = env::args_os().skip(1).peekable();
+    let canonical = args
+        .peek()
+        .is_some_and(|argument| argument == "--canonical-json");
+    if canonical {
+        args.next();
+    }
+    match constraint_solver_cli::profile_workload::parse_args(args)
         .and_then(constraint_solver_cli::profile_workload::prepare_registered_workload)
         .and_then(constraint_solver_cli::profile_workload::PreparedRegisteredWorkload::run)
     {
+        Ok(result) if canonical => {
+            serde_json::to_value(result).map_or(ExitCode::FAILURE, |mut value| {
+                // Match the reproducible measurement digest across serde feature sets.
+                value.sort_all_objects();
+                if serde_json::to_writer(io::stdout().lock(), &value).is_ok() {
+                    ExitCode::SUCCESS
+                } else {
+                    ExitCode::FAILURE
+                }
+            })
+        }
         Ok(result) => serde_json::to_string(&result).map_or(ExitCode::FAILURE, |json| {
             match writeln!(io::stdout().lock(), "{json}") {
                 Ok(()) => ExitCode::SUCCESS,

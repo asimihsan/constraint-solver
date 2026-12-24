@@ -1,0 +1,22 @@
+{
+  "arguments": [
+    "--canonical-json",
+    "nqueens-permutation",
+    "--seed-start",
+    "0",
+    "--seed-count",
+    "4",
+    "--destroy",
+    "4",
+    "--iterations",
+    "2000"
+  ],
+  "binary_name": "profile-workload",
+  "functions": {
+    "profile_workload::main": "workload-entry"
+  },
+  "required_label": "workload-entry",
+  "stdout_sha256": "a88eb46f070933841b6612236adf785971733c0069ea52dd51eb6c54576f2a17",
+  "work_units": 8000,
+  "workload_id": "nqueens-permutation-v1"
+}
