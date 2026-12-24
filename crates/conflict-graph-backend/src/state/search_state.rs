@@ -176,11 +176,11 @@ impl SearchState {
         if self.domains[item] == next {
             return None;
         }
-        let previous = self.domains[item].clone();
-        let change = DomainChange::new(item, &previous, &next);
+        let previous = std::mem::replace(&mut self.domains[item], next);
+        let next = &self.domains[item];
+        let change = DomainChange::new(item, &previous, next);
         self.observe_emptiness(previous.is_empty(), next.is_empty());
         self.trail.push(TrailEntry { item, previous });
-        self.domains[item] = next;
         self.work
             .observe_maximum_trail_depth(u64::try_from(self.trail.len()).unwrap_or(u64::MAX));
         Some(change)

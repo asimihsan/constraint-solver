@@ -166,7 +166,58 @@ fn open_to_open_removal_counts_low_and_high_ordinals() {
     assert!(!change.transitions.is_singleton);
 }
 
+#[cfg(not(target_arch = "wasm32"))]
+#[test]
+fn trailing_and_restoring_open_domains_reuses_their_allocations() {
+    let wide = DomainState::open(DomainMask::full(129));
+    let narrowed_domain = DomainState::open(DomainMask::full(65));
+    let mut state = SearchState::new(vec![wide.clone()], vec![]);
+    state.trail.reserve(2);
+    let root = state.raw_mark();
+    let profiler = dhat::Profiler::builder().testing().build();
+
+    let before = dhat::HeapStats::get().total_blocks;
+    let first = state
+        .replace_domain(0, narrowed_domain)
+        .expect("narrow the domain");
+    let nested = state.raw_mark();
+    let second = state
+        .replace_domain(0, DomainState::pending(64))
+        .expect("keep a single value");
+    state.restore(nested).expect("restore the narrower domain");
+    state.restore(root).expect("restore the full domain");
+    let after = dhat::HeapStats::get().total_blocks;
+    drop(profiler);
+
+    assert_eq!(first.removed_count, 64);
+    assert_eq!(second.removed_count, 64);
+    assert_eq!(state.domains[0], wide);
+    assert_eq!(after - before, 0);
+}
+
 proptest! {
+    #[test]
+    fn nested_open_domain_restore_preserves_words_and_empty_count(
+        width in prop_oneof![Just(63), Just(64), Just(65), Just(127), Just(128), Just(129)],
+        trim in 1_usize..32,
+    ) {
+        let wide = DomainState::open(DomainMask::full(width));
+        let narrow = DomainState::open(DomainMask::full(width - trim));
+        let mut state = SearchState::new(vec![wide.clone()], vec![]);
+        let root = state.raw_mark();
+        state.replace_domain(0, narrow.clone()).expect("narrow the domain");
+        let nested = state.raw_mark();
+        state.replace_domain(0, DomainState::empty()).expect("empty the domain");
+        prop_assert!(state.has_empty_domain());
+        state.restore(nested).expect("restore the narrower domain");
+        prop_assert_eq!(&state.domains[0], &narrow);
+        prop_assert!(!state.has_empty_domain());
+        state.restore(root).expect("restore the full domain");
+        prop_assert_eq!(&state.domains[0], &wide);
+        prop_assert!(!state.has_empty_domain());
+        prop_assert!(!state.has_pending_queue());
+    }
+
     #[test]
     fn nested_fixpoint_restore_is_identity_for_every_binary_branch(
         first in 0_usize..2_usize,
