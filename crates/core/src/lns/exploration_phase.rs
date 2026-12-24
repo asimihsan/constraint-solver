@@ -19,17 +19,16 @@ mod support;
 #[path = "exploration_phase/types.rs"]
 mod types;
 
-use crate::{LnsLifecycleObserver, repair::RepairBatchBackend};
+use crate::{EvaluatedScore, LnsLifecycleObserver, StateFingerprint, repair::RepairBatchBackend};
 
 use super::{
-    LnsExplorationPhaseDecision, LnsExplorationProbeOutcome,
+    LnsExplorationPhaseDecision, LnsExplorationProbeOutcome, LnsExplorationProbeReport,
     objective_evidence::ObjectiveRuntimeAuthority, orchestrator::LnsProblem,
 };
 
 use continuation::sample_continuations;
 use evaluate::evaluate_step;
 pub(super) use inputs::PhaseInputs;
-use selection::exploration_sweep;
 use support::{
     ContinuationSamplingError, ExplorationRootRestoreError, TrajectoryInstallError,
     install_selected_trajectory, normalize_candidates, outcome_for_step, phase_report,
@@ -87,31 +86,20 @@ where
         ));
     };
 
-    if let Some(runtime) = phase_root_runtime {
-        runtime.observe(
-            problem,
-            &super::LnsPhaseRootContext {
-                phase_kind: inputs.request.kind,
-                phase_instance_ordinal: inputs.phase_instance_ordinal,
-                outer_iteration: inputs.iteration,
-                root_score: root_score.clone(),
-                root_fingerprint: root_fingerprint.clone(),
-            },
-        );
-    }
-
-    let root_selection = exploration_sweep(
+    let root_selection = selection::exploration_root_sweep(
         selector,
         problem,
         &selection::ExplorationSweepContext::new(
             inputs.iteration,
             inputs.seed,
-            u64::from(inputs.request.operator_repeat_attempts),
+            inputs.request.operator_repeat_attempts,
             evidence_enabled,
             inputs.request.kind,
             inputs.phase_instance_ordinal,
         ),
         observer,
+        phase_root_runtime,
+        (&root_score, &root_fingerprint),
     )?;
     let (raw_root_candidate_result, root_visit_ids) = root_selection.into_parts();
     let Some(raw_root_candidates) = raw_root_candidate_result else {
@@ -366,7 +354,48 @@ where
         frontier = next_frontier;
     }
 
-    let Some(selected) = select_winner(&accepted_prefixes) else {
+    finalize_phase(
+        problem,
+        PhaseFinalization {
+            inputs,
+            root_snapshot,
+            root_score,
+            root_fingerprint,
+            base_scratch: &base_scratch,
+            accepted_prefixes: &accepted_prefixes,
+            probes,
+        },
+        observer,
+        objective_authority,
+    )
+}
+
+struct PhaseFinalization<'inputs, 'phase, Snapshot> {
+    inputs: PhaseInputs<'inputs>,
+    root_snapshot: Snapshot,
+    root_score: EvaluatedScore,
+    root_fingerprint: StateFingerprint,
+    base_scratch: &'phase PhaseScratch<Snapshot>,
+    accepted_prefixes: &'phase [PrefixState<Snapshot>],
+    probes: Vec<LnsExplorationProbeReport>,
+}
+
+fn finalize_phase<P: LnsProblem>(
+    problem: &mut P,
+    phase: PhaseFinalization<'_, '_, P::StateSnapshot>,
+    observer: &mut dyn LnsLifecycleObserver,
+    objective_authority: &mut ObjectiveRuntimeAuthority<'_, P>,
+) -> Result<ExplorationPhaseOutcome<P::StateSnapshot>, crate::lns::LnsRunError> {
+    let PhaseFinalization {
+        inputs,
+        root_snapshot,
+        root_score,
+        root_fingerprint,
+        base_scratch,
+        accepted_prefixes,
+        mut probes,
+    } = phase;
+    let Some(selected) = select_winner(accepted_prefixes) else {
         let restore_result = restore_root(
             problem,
             root_snapshot,
@@ -402,7 +431,7 @@ where
     match install_selected_trajectory(
         problem,
         selected.snapshot.state.clone(),
-        root_snapshot.clone(),
+        root_snapshot,
         &root_score,
         Some(&root_fingerprint),
         &selected.steps,

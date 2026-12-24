@@ -8,22 +8,22 @@ use crate::capacity_contracts::{ScriptedEvaluator, objective_context, objective_
 use constraint_solver_core::{
     LnsArchiveOptions, LnsExplorationConfig, LnsLifecycleRestoreOutcome, LnsOperatorAction,
     LnsPhaseRootActionDomain, LnsPhaseRootActionEntry, LnsPhaseRootContext, LnsPhaseRootObserver,
-    LnsRestoreScore, ProposalRealizationBound, ProposalRealizationBoundError,
-    run_lns_with_decision_and_objective_evidence,
+    LnsRestoreScore, OperatorSelectionTranscript, ProposalRealizationBound,
+    ProposalRealizationBoundError, run_lns_with_decision_and_objective_evidence,
     run_lns_with_decision_objective_and_phase_root_evidence,
 };
-use std::cell::Cell;
+use std::{cell::Cell, rc::Rc};
 
 struct CountingBackend<'backend> {
     inner: &'backend BatchBackend,
-    calls: Cell<usize>,
+    calls: Rc<Cell<usize>>,
 }
 
 impl<'backend> CountingBackend<'backend> {
-    const fn new(inner: &'backend BatchBackend) -> Self {
+    fn new(inner: &'backend BatchBackend) -> Self {
         Self {
             inner,
-            calls: Cell::new(0),
+            calls: Rc::new(Cell::new(0)),
         }
     }
 }
@@ -44,7 +44,15 @@ impl RepairBatchBackend for CountingBackend<'_> {
 }
 
 #[derive(Default)]
-struct PhaseRoots(Vec<(LnsPhaseRootContext, Vec<LnsPhaseRootActionEntry>)>);
+struct PhaseRoots {
+    roots: Vec<(LnsPhaseRootContext, Vec<LnsPhaseRootActionEntry>)>,
+    plans: Vec<(u64, u32)>,
+    sweeps: Vec<(LnsPhaseRootContext, OperatorSelectionTranscript)>,
+    backend_calls: Option<Rc<Cell<usize>>>,
+    backend_calls_at_sweep: Vec<usize>,
+    selector_calls: Option<Rc<Cell<usize>>>,
+    selector_calls_at_plan: Vec<usize>,
+}
 
 impl LnsPhaseRootObserver<MultiRepairProblem> for PhaseRoots {
     fn on_phase_root(
@@ -53,7 +61,33 @@ impl LnsPhaseRootObserver<MultiRepairProblem> for PhaseRoots {
         context: &LnsPhaseRootContext,
         actions: &[LnsPhaseRootActionEntry],
     ) {
-        self.0.push((context.clone(), actions.to_vec()));
+        self.roots.push((context.clone(), actions.to_vec()));
+    }
+
+    fn on_phase_root_plan(
+        &mut self,
+        problem: &MultiRepairProblem,
+        context: &LnsPhaseRootContext,
+        actions: &[LnsPhaseRootActionEntry],
+        repeat_count: u32,
+    ) {
+        self.on_phase_root(problem, context, actions);
+        if let Some(calls) = &self.selector_calls {
+            self.selector_calls_at_plan.push(calls.get());
+        }
+        self.plans
+            .push((context.phase_instance_ordinal, repeat_count));
+    }
+
+    fn on_phase_root_sweep(
+        &mut self,
+        context: &LnsPhaseRootContext,
+        transcript: &OperatorSelectionTranscript,
+    ) {
+        self.sweeps.push((context.clone(), transcript.clone()));
+        if let Some(calls) = &self.backend_calls {
+            self.backend_calls_at_sweep.push(calls.get());
+        }
     }
 }
 
@@ -121,8 +155,8 @@ fn phase_observer_preserves_complete_decision_and_objective_evidence() {
     assert_eq!(observed_selector.phase_projection_calls(), 1);
     assert_eq!(ordinary_evaluator.calls, observed_evaluator.calls);
     assert_eq!(ordinary_observer.events(), observed_observer.events());
-    assert_eq!(roots.0.len(), 1);
-    assert_eq!(roots.0[0].1.len(), 1);
+    assert_eq!(roots.roots.len(), 1);
+    assert_eq!(roots.roots[0].1.len(), 1);
 
     let exploration_rows = observed
         .exploration_phases
@@ -147,6 +181,105 @@ fn phase_observer_preserves_complete_decision_and_objective_evidence() {
             wire
         );
     }
+}
+
+struct OneNeighborhoodSelector {
+    calls: Rc<Cell<usize>>,
+}
+
+impl constraint_solver_core::NeighborhoodSelector<MultiRepairProblem> for OneNeighborhoodSelector {
+    fn selector_id(&self) -> &str {
+        "one-neighborhood"
+    }
+
+    fn select(
+        &mut self,
+        _problem: &MultiRepairProblem,
+        _iteration: u64,
+        _seed: u64,
+    ) -> Option<constraint_solver_core::Neighborhood> {
+        let calls = self.calls.get();
+        self.calls.set(calls + 1);
+        (calls == 0).then(|| {
+            constraint_solver_core::Neighborhood::new(
+                "pool",
+                vec![constraint_solver_core::EntityId::from(
+                    crate::lns_memory_support::FOCUS,
+                )],
+            )
+        })
+    }
+}
+
+#[test]
+fn root_sweep_observes_empty_repeats_before_repair() {
+    use constraint_solver_core::{
+        DestroyOperatorKind, LnsOperatorSelector, OperatorSelectionAttemptOutcomeDraft,
+        OperatorSelectionSlot, RepairPoolOptions,
+    };
+
+    let (mut problem, _, backend, _) = objective_phase_fixture();
+    let backend = CountingBackend::new(&backend);
+    let mut action = LnsOperatorAction::new("operator:pool", DestroyOperatorKind::domain("pool"));
+    action.repair_pool = Some(RepairPoolOptions::one());
+    let selector_calls = Rc::new(Cell::new(0));
+    let mut selector = LnsOperatorSelector::round_robin("root-witness")
+        .with_slot(
+            OperatorSelectionSlot::new(
+                action,
+                OneNeighborhoodSelector {
+                    calls: Rc::clone(&selector_calls),
+                },
+            )
+            .expect("valid slot"),
+        )
+        .expect("valid portfolio");
+    let options = LnsOptions::synthetic(19, 1).with_exploration(
+        LnsExplorationConfig::disabled()
+            .with_startup_iterations(1)
+            .with_max_sequence_depth(1)
+            .with_operator_repeat_attempts(2),
+    );
+    let mut roots = PhaseRoots {
+        backend_calls: Some(Rc::clone(&backend.calls)),
+        selector_calls: Some(Rc::clone(&selector_calls)),
+        ..PhaseRoots::default()
+    };
+    let report = run_lns_with_decision_objective_and_phase_root_evidence(
+        &mut problem,
+        &mut selector,
+        &backend,
+        options,
+        objective_context("run:two-repeat-root-witness"),
+        &mut ScriptedEvaluator::valid(),
+        &mut RecordingObserver::default(),
+        &mut roots,
+    )
+    .expect("observed root sweep");
+
+    assert_eq!(roots.roots.len(), 1);
+    let (root, actions) = &roots.roots[0];
+    assert_eq!(actions.len(), 1);
+    assert_eq!(roots.plans, [(root.phase_instance_ordinal, 2)]);
+    assert_eq!(roots.selector_calls_at_plan, [0]);
+    assert_eq!(roots.backend_calls_at_sweep, [0]);
+    assert!(backend.calls.get() > 0);
+    assert_eq!(roots.sweeps.len(), 1);
+    let (observed_root, transcript) = &roots.sweeps[0];
+    assert_eq!(observed_root, root);
+    assert_eq!(transcript.attempts.len(), 2);
+    assert_eq!(transcript.attempts[0].occurrence.sweep_round, Some(0));
+    assert_eq!(transcript.attempts[1].occurrence.sweep_round, Some(1));
+    assert!(transcript.attempts[0].selected_receipt.is_some());
+    assert!(transcript.attempts[1].selected_receipt.is_none());
+    assert!(matches!(
+        transcript.attempts[1].outcome,
+        OperatorSelectionAttemptOutcomeDraft::Ineligible { .. }
+    ));
+    for attempt in &transcript.attempts {
+        assert_eq!(attempt.action, actions[0].action);
+    }
+    assert_eq!(report.exploration_phases[0].probes.len(), 1);
 }
 
 #[test]
@@ -179,8 +312,8 @@ fn composed_objective_restart_roots_match_authoritative_phase_reports() {
     )
     .expect("objective-aware restart roots");
 
-    assert_eq!(roots.0.len(), report.exploration_phases.len());
-    for ((context, actions), phase) in roots.0.iter().zip(&report.exploration_phases) {
+    assert_eq!(roots.roots.len(), report.exploration_phases.len());
+    for ((context, actions), phase) in roots.roots.iter().zip(&report.exploration_phases) {
         assert_eq!(context.phase_kind, phase.phase_kind);
         assert_eq!(context.phase_instance_ordinal, phase.phase_instance_ordinal);
         assert_eq!(context.outer_iteration, phase.iteration);
@@ -191,7 +324,7 @@ fn composed_objective_restart_roots_match_authoritative_phase_reports() {
         );
         assert_eq!(actions.len(), 3);
     }
-    assert!(roots.0.iter().any(|(context, _)| {
+    assert!(roots.roots.iter().any(|(context, _)| {
         context.phase_kind == constraint_solver_core::LnsExplorationPhaseKind::Restart
     }));
 }
@@ -261,7 +394,7 @@ fn missing_action_domain_refuses_before_capacity_objective_or_callbacks() {
         constraint_solver_core::LnsRunError::PhaseRootObservation(_)
     ));
     assert_eq!(evaluator.calls, 0);
-    assert_eq!(roots.0.as_slice(), []);
+    assert_eq!(roots.roots.as_slice(), []);
     assert_eq!(selector.capacity_calls.get(), 0);
     assert_eq!(selector.selection_calls.get(), 0);
 }

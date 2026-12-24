@@ -77,7 +77,7 @@ where
             &ExplorationSweepContext::new(
                 inputs.iteration,
                 inputs.seed,
-                u64::from(inputs.request.operator_repeat_attempts),
+                inputs.request.operator_repeat_attempts,
                 evidence_enabled,
                 inputs.request.kind,
                 inputs.phase_instance_ordinal,

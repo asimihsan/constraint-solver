@@ -7,7 +7,8 @@ use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
 use crate::{
-    EvaluatedScore, LnsOperatorAction, LnsOperatorActionValidationError, StateFingerprint,
+    EvaluatedScore, LnsOperatorAction, LnsOperatorActionValidationError,
+    OperatorSelectionTranscript, StateFingerprint,
 };
 
 /// Failed closed before an opt-in phase-root observation run starts.
@@ -85,6 +86,30 @@ pub trait LnsPhaseRootObserver<P: ?Sized> {
         context: &LnsPhaseRootContext,
         actions: &[LnsPhaseRootActionEntry],
     );
+
+    /// Observes the configured repeat plan before any root sweep invocation.
+    ///
+    /// The default forwards the existing root observation.
+    fn on_phase_root_plan(
+        &mut self,
+        problem: &P,
+        context: &LnsPhaseRootContext,
+        actions: &[LnsPhaseRootActionEntry],
+        _repeat_count: u32,
+    ) {
+        self.on_phase_root(problem, context, actions);
+    }
+
+    /// Observes the validated root sweep transcript before any repair probe.
+    ///
+    /// Called only when decision evidence is enabled. The transcript includes
+    /// invocations that produced no neighborhood.
+    fn on_phase_root_sweep(
+        &mut self,
+        _context: &LnsPhaseRootContext,
+        _transcript: &OperatorSelectionTranscript,
+    ) {
+    }
 }
 
 /// Supplies the exact configured action registration for phase-root observers.
@@ -119,9 +144,22 @@ impl<'observer, 'actions, P: ?Sized> PhaseRootObservationRuntime<'observer, 'act
         }
     }
 
-    pub(super) fn observe(&mut self, problem: &P, context: &LnsPhaseRootContext) {
+    pub(super) fn observe_plan(
+        &mut self,
+        problem: &P,
+        context: &LnsPhaseRootContext,
+        repeat_count: u32,
+    ) {
         self.observer
-            .on_phase_root(problem, context, self.configured_actions);
+            .on_phase_root_plan(problem, context, self.configured_actions, repeat_count);
+    }
+
+    pub(super) fn observe_sweep(
+        &mut self,
+        context: &LnsPhaseRootContext,
+        transcript: &OperatorSelectionTranscript,
+    ) {
+        self.observer.on_phase_root_sweep(context, transcript);
     }
 }
 
