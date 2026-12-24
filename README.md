@@ -144,10 +144,10 @@ whether the result carries a proof or reflects the search completed so far.
 
 ## Tests
 
-The workspace uses Cargo Nextest 0.9.152 to isolate tests that count process-wide allocations.
+The workspace uses Cargo Nextest 0.9.154 to isolate tests that count process-wide allocations.
 
 ```sh
-cargo install --locked cargo-nextest --version 0.9.152
+cargo install --locked cargo-nextest --version 0.9.154
 cargo nextest run --locked --workspace --all-features \
   --cargo-profile test-release
 cargo test --locked --workspace --all-features \

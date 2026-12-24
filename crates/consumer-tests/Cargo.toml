@@ -9,7 +9,7 @@ publish = false
 [dev-dependencies]
 bolero.workspace = true
 constraint-solver-core = { workspace = true, features = ["tracing"] }
-deterministic-rng-final = { package = "deterministic-rng", git = "https://github.com/asimihsan/deterministic-rng.git", rev = "171374c5f116d451c775d218b96414999ff04c51", features = ["serde", "sampling"] }
+deterministic-rng-final = { package = "deterministic-rng", git = "https://github.com/asimihsan/deterministic-rng.git", rev = "5cd78f91cbf4017005281de8743b4b12feea0aa2", features = ["serde", "sampling"] }
 proptest.workspace = true
 serde_json.workspace = true
 tracing.workspace = true

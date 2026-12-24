@@ -27,13 +27,13 @@ constraint-solver-example-lns-nqueens-hill-climbing = { path = "examples/lns-nqu
 bolero = { version = "=0.13.4", features = ["arbitrary"] }
 constraint-solver-core = { path = "crates/core" }
 constraint-solver-pumpkin-backend = { path = "crates/pumpkin-backend" }
-blake3 = { version = "=1.8.7", default-features = false }
+blake3 = { version = "=1.8.9", default-features = false }
 constraint-solver-fixed-point = { path = "crates/fixed-point" }
 constraint-solver-model = { path = "crates/model" }
 constraint-solver-lns = { path = "crates/lns" }
-evidence-schema = { git = "https://github.com/asimihsan/failure-evidence.git", rev = "e17443c5095d85daca919d5ca8bd4a72581428b1", default-features = false, features = ["alloc", "derive"] }
-evidence-sink = { git = "https://github.com/asimihsan/failure-evidence.git", rev = "e17443c5095d85daca919d5ca8bd4a72581428b1", default-features = false }
-evidence-stream = { git = "https://github.com/asimihsan/failure-evidence.git", rev = "e17443c5095d85daca919d5ca8bd4a72581428b1", default-features = false }
+evidence-schema = { git = "https://github.com/asimihsan/failure-evidence.git", rev = "42ddbbb19e6e1c2ddddd85b4762b1a29b4ea5599", default-features = false, features = ["alloc", "derive"] }
+evidence-sink = { git = "https://github.com/asimihsan/failure-evidence.git", rev = "42ddbbb19e6e1c2ddddd85b4762b1a29b4ea5599", default-features = false }
+evidence-stream = { git = "https://github.com/asimihsan/failure-evidence.git", rev = "42ddbbb19e6e1c2ddddd85b4762b1a29b4ea5599", default-features = false }
 insta = { version = "1.48.0", default-features = false }
 itertools = "0.15.0"
 rand_core = "0.10.1"
@@ -47,8 +47,8 @@ pumpkin-constraints = "=0.4.0"
 pumpkin-core = "=0.4.0"
 bon = "3.9.3"
 constraint-solver-finite-search = { path = "crates/finite-search" }
-deterministic-rng = { git = "https://github.com/asimihsan/deterministic-rng.git", rev = "171374c5f116d451c775d218b96414999ff04c51", features = ["serde", "sampling"] }
-evidence-operand = { git = "https://github.com/asimihsan/failure-evidence.git", rev = "e17443c5095d85daca919d5ca8bd4a72581428b1", default-features = false }
+deterministic-rng = { git = "https://github.com/asimihsan/deterministic-rng.git", rev = "5cd78f91cbf4017005281de8743b4b12feea0aa2", features = ["serde", "sampling"] }
+evidence-operand = { git = "https://github.com/asimihsan/failure-evidence.git", rev = "42ddbbb19e6e1c2ddddd85b4762b1a29b4ea5599", default-features = false }
 rustc-hash = "2.1.1"
 serde = { version = "1.0.228", features = ["derive", "rc"] }
 serde_json = "1.0.150"
