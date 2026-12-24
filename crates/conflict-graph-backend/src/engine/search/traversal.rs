@@ -188,7 +188,13 @@ impl SearchWorkspace {
             super::Propagation::Feasible => Ok(TraversalStep::Continue(
                 TraversalMode::DescendFrom(next_depth),
             )),
-            super::Propagation::Infeasible => Ok(TraversalStep::Continue(TraversalMode::Advance)),
+            super::Propagation::Infeasible => {
+                #[cfg(feature = "search-study")]
+                if let Some(study) = self.branching_study.as_mut() {
+                    study.record_failed_trial(self.stable_item_rank[item.index()]);
+                }
+                Ok(TraversalStep::Continue(TraversalMode::Advance))
+            }
             super::Propagation::Stop(terminal) => Ok(TraversalStep::Terminal(terminal)),
         }
     }

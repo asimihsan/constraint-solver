@@ -53,6 +53,8 @@ pub enum BranchingStrategy {
     EffectiveDegree,
     /// Break minimum-domain ties by effective open neighbors weighted by prior pair wipeouts.
     FailureWeightedEffectiveDegree,
+    /// Prefer the last item whose trial contradicted propagation, then use canonical order.
+    LastConflict,
 }
 
 /// The first feasible leaf in traversal order, for diagnostics.
@@ -262,6 +264,7 @@ pub(super) struct BranchingState {
     first_feasible: Option<FirstFeasibleLeaf>,
     effective_neighbors: Vec<bool>,
     failure_weights: Option<FailureWeights>,
+    last_conflict_rank: Option<usize>,
     #[cfg(test)]
     trace: BranchingTrace,
 }
@@ -282,6 +285,7 @@ impl BranchingState {
             effective_neighbors,
             failure_weights: (strategy == BranchingStrategy::FailureWeightedEffectiveDegree)
                 .then(FailureWeights::default),
+            last_conflict_rank: None,
             #[cfg(test)]
             trace: BranchingTrace::default(),
         }
@@ -296,6 +300,22 @@ impl BranchingState {
         graph: &PreparedConflictGraph,
         state: &SearchState,
     ) -> Option<(usize, ItemKey)> {
+        if self.strategy == BranchingStrategy::LastConflict {
+            let is_open =
+                |item: ItemKey| state.domain(item.index()).kind() == DomainStateKind::Open;
+            if let Some(rank) = self.last_conflict_rank {
+                let item = graph.item_order[rank];
+                if is_open(item) {
+                    return Some((rank, item));
+                }
+            }
+            return graph
+                .item_order
+                .iter()
+                .copied()
+                .enumerate()
+                .find(|(_, item)| is_open(*item));
+        }
         let open = graph
             .item_order
             .iter()
@@ -352,6 +372,12 @@ impl BranchingState {
             }
         }
         degree
+    }
+
+    pub(super) fn record_failed_trial(&mut self, rank: usize) {
+        if self.strategy == BranchingStrategy::LastConflict {
+            self.last_conflict_rank = Some(rank);
+        }
     }
 
     pub(super) fn record_pair_wipeout(&mut self, source: ItemKey, target: ItemKey) {

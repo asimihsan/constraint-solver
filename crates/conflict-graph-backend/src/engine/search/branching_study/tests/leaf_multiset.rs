@@ -20,11 +20,12 @@ use proptest::prelude::*;
 use super::super::{BranchingStrategy, BranchingStudyProof, solve};
 use super::{at, item, request};
 
-const ARMS: [BranchingStrategy; 4] = [
+const ARMS: [BranchingStrategy; 5] = [
     BranchingStrategy::Canonical,
     BranchingStrategy::MinimumRemainingValues,
     BranchingStrategy::EffectiveDegree,
     BranchingStrategy::FailureWeightedEffectiveDegree,
+    BranchingStrategy::LastConflict,
 ];
 
 fn generated_model(relations: [u16; 3], unary: [u8; 3], tuple: u8) -> CandidateSelectionProblem {

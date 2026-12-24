@@ -252,3 +252,37 @@ fn a_root_propagation_wipeout_does_not_raise_a_pair_weight() {
         })
     );
 }
+
+#[test]
+fn last_conflict_prefers_the_failed_item_after_its_domain_reopens() {
+    let problem = CandidateSelectionProblem::new("last conflict across sibling branches")
+        .with_items([item("a", 2), item("b", 2), item("c", 2), item("d", 2)])
+        .with_conflicts([
+            CandidateConflict::new(at("a", 0), at("b", 1)),
+            CandidateConflict::new(at("c", 0), at("d", 0)),
+            CandidateConflict::new(at("c", 0), at("d", 1)),
+        ]);
+    let canonical = solve(
+        request(&problem, NonZeroUsize::MIN),
+        BranchingStrategy::Canonical,
+    )
+    .expect("canonical proof");
+    let last_conflict = solve(
+        request(&problem, NonZeroUsize::MIN),
+        BranchingStrategy::LastConflict,
+    )
+    .expect("last-conflict proof");
+    let first_decisions = |report: &BranchingStudyReport| {
+        report
+            .trace
+            .decisions
+            .iter()
+            .take(4)
+            .map(ToString::to_string)
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(first_decisions(&canonical), ["a", "c", "d", "b"]);
+    assert_eq!(first_decisions(&last_conflict), ["a", "c", "d", "c"]);
+    assert_eq!(last_conflict.proof, canonical.proof);
+    assert_eq!(last_conflict.traversal_work.completed_assignments, 6);
+}

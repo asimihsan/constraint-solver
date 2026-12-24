@@ -30,13 +30,14 @@ use constraint_solver_model::{
 use serde::Deserialize;
 use serde_json::json;
 
-const STRATEGIES: [BranchingStrategy; 4] = [
+const STRATEGIES: [BranchingStrategy; 5] = [
     BranchingStrategy::Canonical,
     BranchingStrategy::MinimumRemainingValues,
     BranchingStrategy::EffectiveDegree,
     BranchingStrategy::FailureWeightedEffectiveDegree,
+    BranchingStrategy::LastConflict,
 ];
-const SAMPLES: usize = 12;
+const SAMPLES: usize = 15;
 
 #[derive(Deserialize)]
 struct FixedControl {

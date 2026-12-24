@@ -25,11 +25,12 @@ use constraint_solver_model::{
     CandidateSelectionSolveRequest, CpSolveBudget, ValidatedCandidateModel,
 };
 
-const ARMS: [BranchingStrategy; 4] = [
+const ARMS: [BranchingStrategy; 5] = [
     BranchingStrategy::Canonical,
     BranchingStrategy::MinimumRemainingValues,
     BranchingStrategy::EffectiveDegree,
     BranchingStrategy::FailureWeightedEffectiveDegree,
+    BranchingStrategy::LastConflict,
 ];
 
 fn pool(capacity: NonZeroUsize) -> CandidateSelectionPoolRequest {
@@ -90,7 +91,21 @@ fn mrv_first_leaf_does_not_become_the_canonical_answer() {
         control.first_feasible.expect("canonical first").assignment,
         best.assignment
     );
-    for strategy in ARMS.into_iter().skip(1) {
+    let last_conflict =
+        solve(single(&problem), BranchingStrategy::LastConflict).expect("last-conflict full proof");
+    assert_eq!(last_conflict.proof, control.proof);
+    assert_eq!(
+        last_conflict
+            .first_feasible
+            .expect("canonical fallback")
+            .assignment,
+        best.assignment
+    );
+    for strategy in [
+        BranchingStrategy::MinimumRemainingValues,
+        BranchingStrategy::EffectiveDegree,
+        BranchingStrategy::FailureWeightedEffectiveDegree,
+    ] {
         let report = solve(single(&problem), strategy).expect("dynamic full proof");
         assert_eq!(report.proof, control.proof);
         assert_eq!(report.traversal_work.completed_assignments, 5);
