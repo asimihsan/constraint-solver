@@ -27,7 +27,7 @@ const SCHEMA_VERSION: u32 = 2;
 const ENGINE_VERSION: &str = concat!(
     "constraint-solver-pumpkin-backend-",
     env!("CARGO_PKG_VERSION"),
-    ":pumpkin-0.4.0:search-cycle-v2-tagged-budget"
+    ":pumpkin-0.5.0:search-cycle-v2-tagged-budget"
 );
 const SOLVER_SEED: u64 = 42;
 
@@ -119,7 +119,28 @@ mod tests {
         })
         .expect("determinism envelope should serialize");
         assert_eq!(value["schema_version"], serde_json::json!(2));
-        assert_eq!(value["engine_version"], serde_json::json!(ENGINE_VERSION));
+        let manifest = include_str!("../../../Cargo.toml");
+        for package in [
+            "pumpkin-core",
+            "pumpkin-constraints",
+            "pumpkin-conflict-resolvers",
+        ] {
+            let version = manifest
+                .lines()
+                .filter_map(|line| line.split_once('='))
+                .find(|(name, _)| name.trim() == package)
+                .and_then(|(_, version)| version.trim().strip_prefix("\"="))
+                .and_then(|version| version.strip_suffix('"'))
+                .expect("workspace must pin each Pumpkin library exactly");
+            let expected = format!(
+                "constraint-solver-pumpkin-backend-{}:pumpkin-{version}:search-cycle-v2-tagged-budget",
+                env!("CARGO_PKG_VERSION"),
+            );
+            assert_eq!(
+                value["engine_version"], expected,
+                "{package} version differs"
+            );
+        }
         assert_eq!(
             value["budget"]["value"]["SearchCycles"]["Total"],
             serde_json::json!(7)
