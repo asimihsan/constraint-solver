@@ -1,15 +1,4 @@
-# The single source of truth for this repository's Rust toolchain. rustup,
-# cargo, rust-analyzer and any contributor without mise all honour this file,
-# and mise provisions from it via `idiomatic_version_file_enable_tools` in
-# `mise.toml` rather than restating the version under `[tools]` -- one fact,
-# one copy. Cargo manifests inherit the selected compiler without a second version declaration.
-#
-# The channel is always three-part. `1.98` is a floating spec: under
-# `MISE_LOCKED=1` mise re-resolves it against upstream and then demands a
-# lockfile URL for whatever it resolved, so it breaks every locked install the
-# day upstream publishes the next 1.98 patch. `mise run
-# deps:refuse-floating-mise-pin` is
-# the gate that refuses it.
+# Rust toolchain for the finite-search workspace.
 [toolchain]
 channel = "1.100.1"
 components = ["clippy", "llvm-tools", "rust-src", "rustfmt"]
