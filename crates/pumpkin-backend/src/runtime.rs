@@ -16,10 +16,10 @@ use std::ops::ControlFlow;
 use constraint_solver_core::CpSolveBudget;
 use pumpkin_conflict_resolvers::resolvers::ResolutionResolver;
 use pumpkin_core::{
-    ConstraintOperationError, DefaultBrancher, Solver,
+    DefaultBrancher, Solver,
     constraints::Constraint,
     options::SolverOptions,
-    results::SolutionReference,
+    results::{CSPSolverExecutionFlag, SolutionReference},
     termination::{Indefinite, TerminationCondition, TimeBudget},
 };
 
@@ -137,7 +137,7 @@ pub(crate) fn termination_from_budget(
             },
         ),
         CpSolveBudget::TimeLimit(duration) => Ok(Box::new(TimeBudget::starting_now(duration))),
-        // Pumpkin 0.4.0 cannot honor a complete-assignments budget: its
+        // Pumpkin cannot honor a complete-assignments budget: its
         // `TerminationCondition::should_stop` hook receives no solver state,
         // is polled once per propagate/decide step rather than per complete
         // assignment, and the engine exposes no assignment or decision
@@ -162,16 +162,62 @@ pub(crate) fn post(
     constraint: impl Constraint,
     label: &str,
 ) -> Result<(), TranslationFailure> {
-    solver
-        .add_constraint(constraint)
-        .post()
-        .map_err(|error| infeasible_post_error(label, error))
+    solver.add_constraint(constraint).post();
+    // Pumpkin queues the propagators on post. Run root propagation before
+    // the caller inspects domains or starts its budgeted search.
+    match solver.propagate_to_fixpoint() {
+        CSPSolverExecutionFlag::Feasible => Ok(()),
+        CSPSolverExecutionFlag::Infeasible => Err(TranslationFailure::infeasible(format!(
+            "constraint {label} proved infeasible at root"
+        ))),
+        CSPSolverExecutionFlag::Timeout => Err(TranslationFailure::unsupported(format!(
+            "root propagation for constraint {label} stopped unexpectedly"
+        ))),
+    }
 }
 
-fn infeasible_post_error(label: &str, error: ConstraintOperationError) -> TranslationFailure {
-    TranslationFailure::infeasible(format!(
-        "constraint {label} proved infeasible at root: {error}"
-    ))
+#[cfg(test)]
+mod root_propagation_tests {
+    use pumpkin_constraints::{binary_not_equals, equals};
+    use pumpkin_core::results::SatisfactionResult;
+
+    use super::*;
+
+    #[test]
+    fn posting_updates_root_domains_and_reports_root_contradiction() {
+        let mut solver = new_solver();
+        let item = solver.new_bounded_integer(0, 1);
+
+        let tag = solver.new_constraint_tag();
+        assert!(post(&mut solver, equals([item], 0, tag), "choose zero").is_ok());
+        assert_eq!(solver.upper_bound(&item), 0);
+
+        let tag = solver.new_constraint_tag();
+        let result = post(&mut solver, equals([item], 1, tag), "choose one");
+        assert!(matches!(
+            result,
+            Err(TranslationFailure::Infeasible(reason))
+                if reason.contains("choose one") && reason.contains("root")
+        ));
+    }
+
+    #[test]
+    fn posting_does_not_search_an_inconsistent_two_color_triangle() {
+        let mut solver = new_solver();
+        let first = solver.new_bounded_integer(0, 1);
+        let second = solver.new_bounded_integer(0, 1);
+        let third = solver.new_bounded_integer(0, 1);
+
+        for (left, right) in [(first, second), (second, third), (third, first)] {
+            let tag = solver.new_constraint_tag();
+            assert!(post(&mut solver, binary_not_equals(left, right, tag), "edge").is_ok());
+        }
+
+        let mut brancher = solver.default_brancher();
+        let mut resolver = ResolutionResolver::default();
+        let result = solver.satisfy(&mut brancher, &mut Indefinite, &mut resolver);
+        assert!(matches!(result, SatisfactionResult::Unsatisfiable(..)));
+    }
 }
 
 #[cfg(test)]
