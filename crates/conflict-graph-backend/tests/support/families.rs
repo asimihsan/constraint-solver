@@ -428,7 +428,14 @@ fn binary_csp_from_plan(
     for (left, right, permutation) in pairs {
         for value in 0..spec.domain {
             for offset in 0..spec.fan_out {
-                let target = permutation[(value + offset) % spec.domain];
+                // Both inputs are below the domain size, so one wrap suffices.
+                let shifted = value + offset;
+                let index = if shifted < spec.domain {
+                    shifted
+                } else {
+                    shifted - spec.domain
+                };
+                let target = permutation[index];
                 problem = problem.with_conflict(CandidateConflict::new(
                     CandidateRef::new(format!("x{left}"), format!("v{value}")),
                     CandidateRef::new(format!("x{right}"), format!("v{target}")),

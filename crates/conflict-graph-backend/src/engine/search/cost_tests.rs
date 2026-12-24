@@ -27,7 +27,7 @@ use super::tests::{graph, search_with_policy};
 use crate::preparation::{PrepareOutcome, PreparedConflictGraph};
 use crate::state::DomainState;
 
-/// Two three-valued items where `v0`'s first value conflicts with **every**
+/// Two items where `v0`'s first value conflicts with **every**
 /// value of `v1`, so it has no support and an *arc revision* removes it.
 ///
 /// The shape matters. An earlier version of this control pinned `v1` to one
@@ -36,21 +36,20 @@ use crate::state::DomainState;
 /// then found its source value already gone, and the control measured the
 /// wrong function's allocation. Here nothing starts as a singleton, the pending
 /// queue is empty, and `revise_arc` is the only thing that runs.
-fn arc_pruning_problem() -> CandidateSelectionProblem {
+fn arc_pruning_problem(width: usize) -> CandidateSelectionProblem {
     let mut problem = CandidateSelectionProblem::new("arc-pruning");
     for vertex in 0..2_usize {
         problem = problem.with_item(CandidateSelectionItem::new(
             format!("v{vertex}"),
-            ["c0", "c1", "c2"]
-                .into_iter()
-                .map(CandidateSelectionCandidate::new)
+            (0..width)
+                .map(|color| CandidateSelectionCandidate::new(format!("c{color:03}")))
                 .collect(),
         ));
     }
-    for color in ["c0", "c1", "c2"] {
+    for color in 0..width {
         problem = problem.with_conflict(CandidateConflict::new(
-            CandidateRef::new("v0", "c0"),
-            CandidateRef::new("v1", color),
+            CandidateRef::new("v0", "c000"),
+            CandidateRef::new("v1", format!("c{color:03}")),
         ));
     }
     problem
@@ -84,7 +83,8 @@ fn arc_consistent_problem() -> CandidateSelectionProblem {
     problem
 }
 
-/// **A supported arc revision allocates nothing, and a pruning one does.**
+/// Supported revisions borrow the domain mask. Narrow pruning also avoids
+/// heap masks on 64-bit native targets.
 ///
 /// Every revision used to heap-allocate three vectors - two `DomainState::mask`
 /// calls and a clone - *before* knowing whether the arc pruned anything, and
@@ -95,7 +95,7 @@ fn arc_consistent_problem() -> CandidateSelectionProblem {
 /// the path got faster; it does not say the allocation is gone, and the next
 /// change that reintroduces one reads as noise.
 ///
-/// Both halves live in **one** test on purpose. `dhat` permits one active
+/// The supported and pruning cases share one test. `dhat` permits one active
 /// profiler per process and its block count is process-global, so two tests
 /// would either collide or measure each other. For the same reason the law
 /// needs one test per process, which Cargo Nextest provides. A thread-parallel
@@ -105,7 +105,7 @@ fn arc_consistent_problem() -> CandidateSelectionProblem {
 /// Native only: `dhat` is a native global-allocator shim.
 #[cfg(not(target_arch = "wasm32"))]
 #[test]
-fn a_supported_arc_revision_allocates_nothing_and_a_pruning_one_allocates() {
+fn arc_revision_allocates_only_when_pruning_a_wide_mask() {
     let profiler = dhat::Profiler::builder().testing().build();
 
     // Precondition: an idle region must show no allocation. If it does, some
@@ -161,48 +161,62 @@ fn a_supported_arc_revision_allocates_nothing_and_a_pruning_one_allocates() {
         supported_graph.arcs.len()
     );
 
-    // Control: an *unsupported* arc revision builds a mask, so it must
-    // allocate. Without this the law above would pass on code that stopped
-    // revising arcs at all. The assertions below pin which value went and by
-    // whose hand: `removed_values == 1` and `singleton_propagations == 0`
-    // together say the removal was the arc revision's, not the cascade's.
-    let pruning = arc_pruning_problem();
-    let pruning_graph = graph(&pruning);
-    let mut pruning_search = search_with_policy(
-        &pruning_graph,
-        crate::backend::InferencePolicy::MaintainingArcConsistency,
-    );
-    let mut pruning_arcs = propagation::ArcAgenda::new(pruning_graph.arcs.len());
-    for arc in 0..pruning_graph.arcs.len() {
-        pruning_arcs
-            .enqueue(&mut pruning_search, arc)
-            .expect("enqueue");
+    // The 65-value case keeps the positive allocation control. Each width
+    // removes the same single value without a singleton cascade.
+    let narrow_allocates = !cfg!(all(
+        target_pointer_width = "64",
+        not(target_family = "wasm")
+    ));
+    for (width, allocates) in [(3, narrow_allocates), (64, narrow_allocates), (65, true)] {
+        let problem = arc_pruning_problem(width);
+        let graph = graph(&problem);
+        let mut pruning_search = search_with_policy(
+            &graph,
+            crate::backend::InferencePolicy::MaintainingArcConsistency,
+        );
+        // Warm the buffers used to record domain and logical transitions.
+        // Restoring the root drops their entries and preserves their capacity.
+        let root = pruning_search.state.mark().expect("stable root");
+        let mut warmup = propagation::ArcAgenda::new(graph.arcs.len());
+        for arc in 0..graph.arcs.len() {
+            warmup
+                .enqueue(&mut pruning_search, arc)
+                .expect("enqueue warmup");
+        }
+        assert_eq!(
+            pruning_search.propagate_with_arcs(&graph, &mut warmup),
+            Ok(Propagation::Feasible)
+        );
+        pruning_search
+            .state
+            .restore(root)
+            .expect("restore the warmed root");
+        assert!(pruning_search.state.domain(0).contains(0));
+        let mut pruning_arcs = propagation::ArcAgenda::new(graph.arcs.len());
+        for arc in 0..graph.arcs.len() {
+            pruning_arcs
+                .enqueue(&mut pruning_search, arc)
+                .expect("enqueue");
+        }
+
+        let count = pruning_search.state.work.removed_values;
+        let revisions = pruning_search.state.work.arc_revisions;
+        let singletons = pruning_search.state.work.singleton_propagations;
+        let prune_before = dhat::HeapStats::get().total_blocks;
+        let prune_outcome = pruning_search.propagate_with_arcs(&graph, &mut pruning_arcs);
+        let prune_after = dhat::HeapStats::get().total_blocks;
+
+        assert_eq!(prune_outcome, Ok(Propagation::Feasible));
+        assert_eq!(pruning_search.state.work.singleton_propagations, singletons);
+        assert_eq!(pruning_search.state.work.removed_values - count, 1);
+        assert!(!pruning_search.state.domain(0).contains(0));
+        assert!(pruning_search.state.work.arc_revisions > revisions);
+        assert_eq!(
+            prune_after > prune_before,
+            allocates,
+            "mask allocations at width {width}"
+        );
     }
-    let pruning_before = dhat::HeapStats::get().total_blocks;
-    let _outcome = pruning_search.propagate_with_arcs(&pruning_graph, &mut pruning_arcs);
-    let pruning_after = dhat::HeapStats::get().total_blocks;
-    assert_eq!(
-        pruning_search.state.work.singleton_propagations, 0,
-        "no singleton may propagate here, or the removal is the cascade's and \
-         the control measures the wrong function"
-    );
-    assert_eq!(
-        pruning_search.state.work.removed_values, 1,
-        "exactly one value loses its support"
-    );
-    assert!(
-        !pruning_search.state.domain(0).contains(0),
-        "the unsupported value must be the one removed"
-    );
-    assert!(
-        pruning_search.state.work.arc_revisions > 0,
-        "an arc must have been revised"
-    );
-    assert!(
-        pruning_after > pruning_before,
-        "an unsupported arc revision builds a mask, so it must allocate; if it \
-         does not, the assertion above is passing for the wrong reason"
-    );
 
     drop(profiler);
 }

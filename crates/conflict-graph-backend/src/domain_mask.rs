@@ -18,76 +18,146 @@
 
 /// A validated local candidate domain. Bit `n` denotes the candidate at local
 /// ordinal `n`. Words are little-endian by ordinal so widths above 64 use the
-/// same dense representation without a second indexing scheme.
+/// same dense representation without a second indexing scheme. On 64-bit
+/// native targets, empty and single-word masks fit inline.
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub(crate) struct DomainMask {
-    words: Vec<u64>,
+pub(crate) struct DomainMask(MaskStorage);
+
+#[cfg(all(target_pointer_width = "64", not(target_family = "wasm")))]
+type MaskStorage = MaskWords;
+
+#[cfg(not(all(target_pointer_width = "64", not(target_family = "wasm"))))]
+type MaskStorage = Vec<u64>;
+
+#[cfg(all(target_pointer_width = "64", not(target_family = "wasm")))]
+#[derive(Clone, Debug, Eq, PartialEq)]
+enum MaskWords {
+    Empty,
+    One(u64),
+    Wide(Box<[u64]>),
 }
 
 impl DomainMask {
     /// Creates a mask containing the first `width` values.
     #[must_use]
     pub(crate) fn full(width: usize) -> Self {
-        let word_count = width.div_ceil(64);
-        let mut words = vec![u64::MAX; word_count];
-        if let Some(last) = words.last_mut() {
+        let mut mask = Self::filled(width.div_ceil(64), u64::MAX);
+        if let Some(last) = mask.words_mut().last_mut() {
             let remainder = width & 63;
             if remainder != 0 {
                 *last = (1_u64 << remainder) - 1;
             }
         }
-        Self { words }
+        mask
+    }
+
+    #[cfg(all(target_pointer_width = "64", not(target_family = "wasm")))]
+    fn filled(word_count: usize, bits: u64) -> Self {
+        match word_count {
+            0 => Self(MaskWords::Empty),
+            1 => Self(MaskWords::One(bits)),
+            _ => Self(MaskWords::Wide(vec![bits; word_count].into_boxed_slice())),
+        }
+    }
+
+    #[cfg(not(all(target_pointer_width = "64", not(target_family = "wasm"))))]
+    fn filled(word_count: usize, bits: u64) -> Self {
+        Self(vec![bits; word_count])
     }
 
     /// Creates a mask from raw bits.
     #[must_use]
-    #[cfg(test)]
-    pub(crate) const fn from_words(words: Vec<u64>) -> Self {
-        Self { words }
+    #[cfg(all(test, target_pointer_width = "64", not(target_family = "wasm")))]
+    pub(crate) fn from_words(words: Vec<u64>) -> Self {
+        match words.as_slice() {
+            [] => Self(MaskWords::Empty),
+            [bits] => Self(MaskWords::One(*bits)),
+            _ => Self(MaskWords::Wide(words.into_boxed_slice())),
+        }
     }
 
-    /// Creates a one-word mask. Kept for compact lifecycle tests and
-    /// single-word callers; production preparation uses [`Self::full`].
+    /// Creates a mask from raw bits on the vector-backed targets.
+    #[must_use]
+    #[cfg(all(
+        test,
+        not(all(target_pointer_width = "64", not(target_family = "wasm")))
+    ))]
+    pub(crate) const fn from_words(words: Vec<u64>) -> Self {
+        Self(words)
+    }
+
+    /// Creates a one-word mask.
     #[must_use]
     pub(crate) fn from_bits(bits: u64) -> Self {
-        Self { words: vec![bits] }
+        Self::filled(1, bits)
     }
 
     #[must_use]
     pub(crate) fn singleton(ordinal: usize) -> Self {
-        let mut words = vec![0; (ordinal >> 6) + 1];
-        words[ordinal >> 6_usize] = 1_u64 << (ordinal & 63_usize);
-        Self { words }
+        let word = ordinal >> 6_usize;
+        let mut mask = Self::filled(word + 1, 0);
+        mask.words_mut()[word] = 1_u64 << (ordinal & 63);
+        mask
     }
 
     /// Creates one forbidden bit while retaining the complete target-domain
-    /// width.  Adjacency masks use this form so folding low and high words
+    /// width. Adjacency masks use this form so folding low and high words
     /// never drops trailing zero words before a later OR.
     #[must_use]
     pub(crate) fn singleton_in_width(ordinal: usize, width: usize) -> Self {
-        let mut words = vec![0; width.div_ceil(64)];
-        if let Some(word) = words.get_mut(ordinal >> 6_usize) {
-            *word = 1_u64 << (ordinal & 63_usize);
+        let mut mask = Self::filled(width.div_ceil(64), 0);
+        if let Some(word) = mask.words_mut().get_mut(ordinal >> 6_usize) {
+            *word = 1_u64 << (ordinal & 63);
         }
-        Self { words }
+        mask
     }
 
     /// Returns the raw words.
     #[must_use]
+    #[cfg(all(target_pointer_width = "64", not(target_family = "wasm")))]
     pub(crate) fn words(&self) -> &[u64] {
-        &self.words
+        match &self.0 {
+            MaskWords::Empty => &[],
+            MaskWords::One(bits) => std::slice::from_ref(bits),
+            MaskWords::Wide(words) => words,
+        }
+    }
+
+    #[cfg(all(target_pointer_width = "64", not(target_family = "wasm")))]
+    fn words_mut(&mut self) -> &mut [u64] {
+        match &mut self.0 {
+            MaskWords::Empty => &mut [],
+            MaskWords::One(bits) => std::slice::from_mut(bits),
+            MaskWords::Wide(words) => words,
+        }
+    }
+
+    /// Returns the raw words on the vector-backed targets.
+    #[must_use]
+    #[cfg(not(all(target_pointer_width = "64", not(target_family = "wasm"))))]
+    pub(crate) fn words(&self) -> &[u64] {
+        &self.0
+    }
+
+    #[cfg(not(all(target_pointer_width = "64", not(target_family = "wasm"))))]
+    fn words_mut(&mut self) -> &mut [u64] {
+        &mut self.0
     }
 
     /// Returns whether no candidate remains.
     #[must_use]
     pub(crate) fn is_empty(&self) -> bool {
-        self.words.iter().all(|word| *word == 0)
+        self.words().iter().all(|word| *word == 0)
     }
 
     /// Returns whether exactly one candidate remains.
     #[must_use]
     pub(crate) fn is_singleton(&self) -> bool {
-        self.words.iter().map(|word| word.count_ones()).sum::<u32>() == 1
+        self.words()
+            .iter()
+            .map(|word| word.count_ones())
+            .sum::<u32>()
+            == 1
     }
 
     /// Returns the singleton ordinal, if this is a singleton.
@@ -100,7 +170,7 @@ impl DomainMask {
         if !self.is_singleton() {
             return None;
         }
-        self.words.iter().enumerate().find_map(|(word, bits)| {
+        self.words().iter().enumerate().find_map(|(word, bits)| {
             (*bits != 0).then(|| word * 64 + bits.trailing_zeros() as usize)
         })
     }
@@ -118,7 +188,7 @@ impl DomainMask {
     ) -> SupportScan {
         let mut words_examined = 0;
         for (available, blocked) in self
-            .words
+            .words()
             .iter()
             .zip(forbidden.iter().chain(std::iter::repeat(&0)))
         {
@@ -146,7 +216,7 @@ impl DomainMask {
     /// Counts values in the intersection with another mask.
     #[must_use]
     pub(crate) fn intersection_count_words(&self, other: &[u64]) -> u64 {
-        self.words
+        self.words()
             .iter()
             .zip(other.iter().chain(std::iter::repeat(&0)))
             .map(|(left, right)| u64::from((left & right).count_ones()))
@@ -162,7 +232,7 @@ impl DomainMask {
     /// shorter representation than its preceding open domain.
     #[must_use]
     pub(crate) fn removed_count_words(&self, retained: &[u64]) -> u64 {
-        self.words
+        self.words()
             .iter()
             .zip(retained.iter().chain(std::iter::repeat(&0)))
             .map(|(previous, next)| u64::from((previous & !next).count_ones()))
@@ -177,7 +247,7 @@ impl DomainMask {
     pub(crate) fn remove_words(&mut self, forbidden: &[u64]) -> u64 {
         let mut removed = 0;
         for (available, blocked) in self
-            .words
+            .words_mut()
             .iter_mut()
             .zip(forbidden.iter().chain(std::iter::repeat(&0)))
         {
@@ -191,16 +261,16 @@ impl DomainMask {
     /// Iterates the set ordinals in ascending order without allocating.
     pub(crate) fn set_bits(&self) -> SetBits<'_> {
         SetBits {
-            words: &self.words,
+            words: self.words(),
             word: 0,
-            remaining: self.words.first().copied().unwrap_or_default(),
+            remaining: self.words().first().copied().unwrap_or_default(),
         }
     }
 
     /// Returns whether a value is present.
     #[must_use]
     pub(crate) fn contains(&self, ordinal: usize) -> bool {
-        Self::contains_words(&self.words, ordinal)
+        Self::contains_words(self.words(), ordinal)
     }
 
     /// Returns whether a candidate ordinal is present in raw little-endian
@@ -215,7 +285,7 @@ impl DomainMask {
     /// Returns the number of values currently present.
     #[must_use]
     pub(crate) fn count(&self) -> u64 {
-        self.words
+        self.words()
             .iter()
             .map(|word| u64::from(word.count_ones()))
             .sum()
@@ -223,7 +293,7 @@ impl DomainMask {
 
     /// Clears one candidate ordinal in place.
     pub(crate) fn remove(&mut self, ordinal: usize) {
-        if let Some(word) = self.words.get_mut(ordinal >> 6_usize) {
+        if let Some(word) = self.words_mut().get_mut(ordinal >> 6_usize) {
             *word &= !(1_u64 << (ordinal & 63_usize));
         }
     }
@@ -269,6 +339,51 @@ impl Iterator for SetBits<'_> {
 #[cfg(test)]
 mod tests {
     use super::DomainMask;
+
+    use proptest::prelude::*;
+
+    proptest! {
+        #[test]
+        fn dense_and_inline_storage_agree_with_value_ordinals(
+            width in 0_usize..=193,
+            ordinal in 0_usize..=255,
+        ) {
+            let full = DomainMask::full(width);
+            prop_assert_eq!(full.words().len(), width.div_ceil(64));
+            prop_assert_eq!(full.set_bits().collect::<Vec<_>>(), (0..width).collect::<Vec<_>>());
+
+            let singleton = DomainMask::singleton(ordinal);
+            prop_assert_eq!(singleton.words().len(), (ordinal >> 6_usize) + 1);
+            prop_assert_eq!(singleton.singleton_ordinal(), Some(ordinal));
+
+            let blocked = DomainMask::singleton_in_width(ordinal, width);
+            prop_assert_eq!(blocked.words().len(), width.div_ceil(64));
+            // The constructor accepts padding ordinals in the last stored word.
+            let stored = ((ordinal >> 6_usize) < width.div_ceil(64)).then_some(ordinal);
+            prop_assert_eq!(blocked.singleton_ordinal(), stored);
+            let mut retained = full;
+            prop_assert_eq!(retained.remove_words(blocked.words()), u64::from(ordinal < width));
+            prop_assert_eq!(
+                retained.set_bits().collect::<Vec<_>>(),
+                (0..width).filter(|candidate| *candidate != ordinal).collect::<Vec<_>>(),
+            );
+        }
+    }
+
+    #[test]
+    fn raw_mask_storage_preserves_zero_and_trailing_words() {
+        let cases: &[&[u64]] = &[&[], &[0], &[0, 0], &[1, 0], &[1, 0, 0]];
+        for words in cases {
+            let mask = DomainMask::from_words(words.to_vec());
+            assert_eq!(mask.words(), *words);
+        }
+        for (left, right) in cases.iter().zip(cases.iter().skip(1)) {
+            assert_ne!(
+                DomainMask::from_words(left.to_vec()),
+                DomainMask::from_words(right.to_vec())
+            );
+        }
+    }
 
     #[test]
     fn set_bits_and_support_preserve_word_boundaries() {

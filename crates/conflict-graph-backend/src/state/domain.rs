@@ -111,8 +111,8 @@ impl DomainState {
 
     /// Materializes the domain as an owned mask.
     ///
-    /// This allocates, so it belongs on paths that are about to *mutate* the
-    /// domain. Every read-only question — does a value remain, is there support
+    /// Wide masks allocate here, so this belongs on paths that are about to
+    /// mutate the domain. Every read-only question — does a value remain, is there support
     /// outside a forbidden set, how many values would a mask remove — has a
     /// borrowing answer below, because the propagation loop asks those far more
     /// often than it prunes.
