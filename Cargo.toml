@@ -31,9 +31,9 @@ blake3 = { version = "=1.8.9", default-features = false }
 constraint-solver-fixed-point = { path = "crates/fixed-point" }
 constraint-solver-model = { path = "crates/model" }
 constraint-solver-lns = { path = "crates/lns" }
-evidence-schema = { git = "https://github.com/asimihsan/failure-evidence.git", rev = "2440988bbacfbc5b03e4d95dadc3f23ddd87303c", default-features = false, features = ["alloc", "derive"] }
-evidence-sink = { git = "https://github.com/asimihsan/failure-evidence.git", rev = "2440988bbacfbc5b03e4d95dadc3f23ddd87303c", default-features = false }
-evidence-stream = { git = "https://github.com/asimihsan/failure-evidence.git", rev = "2440988bbacfbc5b03e4d95dadc3f23ddd87303c", default-features = false }
+evidence-schema = { git = "https://github.com/asimihsan/failure-evidence.git", rev = "33f53fea027f0569c5653cfe87957e2f52614537", default-features = false, features = ["alloc", "derive"] }
+evidence-sink = { git = "https://github.com/asimihsan/failure-evidence.git", rev = "33f53fea027f0569c5653cfe87957e2f52614537", default-features = false }
+evidence-stream = { git = "https://github.com/asimihsan/failure-evidence.git", rev = "33f53fea027f0569c5653cfe87957e2f52614537", default-features = false }
 insta = { version = "1.48.0", default-features = false }
 itertools = "0.15.0"
 rand_core = "0.10.1"
@@ -48,7 +48,7 @@ pumpkin-core = "=0.5.0"
 bon = "3.9.3"
 constraint-solver-finite-search = { path = "crates/finite-search" }
 deterministic-rng = { git = "https://github.com/asimihsan/deterministic-rng.git", rev = "5cd78f91cbf4017005281de8743b4b12feea0aa2", features = ["serde", "sampling"] }
-evidence-operand = { git = "https://github.com/asimihsan/failure-evidence.git", rev = "2440988bbacfbc5b03e4d95dadc3f23ddd87303c", default-features = false }
+evidence-operand = { git = "https://github.com/asimihsan/failure-evidence.git", rev = "33f53fea027f0569c5653cfe87957e2f52614537", default-features = false }
 rustc-hash = "2.1.1"
 serde = { version = "1.0.228", features = ["derive", "rc"] }
 serde_json = "1.0.150"

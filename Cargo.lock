@@ -1019,7 +1019,7 @@ dependencies = [
 [[package]]
 name = "evidence-derive"
 version = "0.1.0"
-source = "git+https://github.com/asimihsan/failure-evidence.git?rev=2440988bbacfbc5b03e4d95dadc3f23ddd87303c#2440988bbacfbc5b03e4d95dadc3f23ddd87303c"
+source = "git+https://github.com/asimihsan/failure-evidence.git?rev=33f53fea027f0569c5653cfe87957e2f52614537#33f53fea027f0569c5653cfe87957e2f52614537"
 dependencies = [
  "darling 0.24.1",
  "evidence-syntax",
@@ -1031,12 +1031,12 @@ dependencies = [
 [[package]]
 name = "evidence-operand"
 version = "0.1.0"
-source = "git+https://github.com/asimihsan/failure-evidence.git?rev=2440988bbacfbc5b03e4d95dadc3f23ddd87303c#2440988bbacfbc5b03e4d95dadc3f23ddd87303c"
+source = "git+https://github.com/asimihsan/failure-evidence.git?rev=33f53fea027f0569c5653cfe87957e2f52614537#33f53fea027f0569c5653cfe87957e2f52614537"
 
 [[package]]
 name = "evidence-schema"
 version = "0.1.0"
-source = "git+https://github.com/asimihsan/failure-evidence.git?rev=2440988bbacfbc5b03e4d95dadc3f23ddd87303c#2440988bbacfbc5b03e4d95dadc3f23ddd87303c"
+source = "git+https://github.com/asimihsan/failure-evidence.git?rev=33f53fea027f0569c5653cfe87957e2f52614537#33f53fea027f0569c5653cfe87957e2f52614537"
 dependencies = [
  "evidence-derive",
  "evidence-operand",
@@ -1046,7 +1046,7 @@ dependencies = [
 [[package]]
 name = "evidence-sink"
 version = "0.1.0"
-source = "git+https://github.com/asimihsan/failure-evidence.git?rev=2440988bbacfbc5b03e4d95dadc3f23ddd87303c#2440988bbacfbc5b03e4d95dadc3f23ddd87303c"
+source = "git+https://github.com/asimihsan/failure-evidence.git?rev=33f53fea027f0569c5653cfe87957e2f52614537#33f53fea027f0569c5653cfe87957e2f52614537"
 dependencies = [
  "evidence-schema",
  "serde",
@@ -1057,7 +1057,7 @@ dependencies = [
 [[package]]
 name = "evidence-stream"
 version = "0.1.0"
-source = "git+https://github.com/asimihsan/failure-evidence.git?rev=2440988bbacfbc5b03e4d95dadc3f23ddd87303c#2440988bbacfbc5b03e4d95dadc3f23ddd87303c"
+source = "git+https://github.com/asimihsan/failure-evidence.git?rev=33f53fea027f0569c5653cfe87957e2f52614537#33f53fea027f0569c5653cfe87957e2f52614537"
 dependencies = [
  "serde",
 ]
@@ -1065,7 +1065,7 @@ dependencies = [
 [[package]]
 name = "evidence-syntax"
 version = "0.1.0"
-source = "git+https://github.com/asimihsan/failure-evidence.git?rev=2440988bbacfbc5b03e4d95dadc3f23ddd87303c#2440988bbacfbc5b03e4d95dadc3f23ddd87303c"
+source = "git+https://github.com/asimihsan/failure-evidence.git?rev=33f53fea027f0569c5653cfe87957e2f52614537#33f53fea027f0569c5653cfe87957e2f52614537"
 dependencies = [
  "darling 0.24.1",
  "heck",
