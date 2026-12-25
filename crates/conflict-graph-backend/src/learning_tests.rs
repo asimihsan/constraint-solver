@@ -23,11 +23,16 @@ use constraint_solver_model::{
     ValidatedCandidateModel, candidate_selection::backend_index::CandidateKey,
 };
 
-use super::{LearnedNogoodPolicy, NogoodSizeBound};
+use super::{
+    LearnedNogoodPolicy, NogoodSizeBound,
+    store::{Insertion, LearnedNogoodStore},
+    total_candidate_count,
+};
 use crate::{
     backend::InferencePolicy,
     preparation::{PrepareOutcome, PreparedConflictGraph},
     report,
+    state::DomainState,
 };
 
 const LEARNING: LearnedNogoodPolicy = LearnedNogoodPolicy::DecisionCut {
@@ -135,6 +140,32 @@ fn candidate(graph: &PreparedConflictGraph, item: &str, value: &str) -> Candidat
         .index
         .candidate_key_by_str(item, value)
         .expect("fixture candidate")
+}
+
+#[test]
+fn unit_store_filters_only_its_retained_units() {
+    let graph = prepared(&coloring("unit-store", 2, 2, &[(0, 1)]));
+    let left = candidate(&graph, "v0", "c0");
+    let right = candidate(&graph, "v1", "c0");
+    let domains = [
+        DomainState::pending(left.index()),
+        DomainState::pending(right.index()),
+    ];
+    let candidate_count = total_candidate_count(&graph);
+    let mut unit = LearnedNogoodStore::new(NogoodSizeBound::Unit, candidate_count);
+    assert_eq!(unit.insert(&[left, right]), Insertion::OverBound);
+    assert!(!unit.refutes(left, &domains));
+    assert_eq!(unit.insert(&[left]), Insertion::Unit);
+    assert_eq!(unit.insert(&[left]), Insertion::Duplicate);
+    assert_eq!(unit.insert(&[left, right]), Insertion::OverBound);
+    assert!(unit.refutes(left, &domains));
+    assert!(!unit.refutes(right, &domains));
+
+    let mut binary = LearnedNogoodStore::new(NogoodSizeBound::UnitAndBinary, candidate_count);
+    assert_eq!(binary.insert(&[left, right]), Insertion::Binary);
+    assert_eq!(binary.insert(&[right, left]), Insertion::Duplicate);
+    assert!(binary.refutes(left, &domains));
+    assert!(binary.refutes(right, &domains));
 }
 
 /// Negative control for the governing law.

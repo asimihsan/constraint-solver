@@ -16,7 +16,8 @@
 //! exactly that. Filtering a trial mutates no domain and appends no trail
 //! entry, so no learned fact can reach a sealed proof.
 //!
-//! Storage is two slot arrays over dense candidate ordinals. There is no
+//! A Boolean vector stores unit clauses over dense candidate ordinals. Binary
+//! mode adds a partner index. There is no
 //! capacity knob because there is nothing for one to bound: clauses are
 //! deduplicated and hold at most two literals, so the retained set cannot
 //! exceed the problem's own candidate-pair count.
@@ -57,19 +58,18 @@ pub(super) enum Insertion {
 /// nothing ships on the untested path today.
 #[derive(Debug)]
 pub(super) struct LearnedNogoodStore {
-    bound: NogoodSizeBound,
     /// Candidates refuted outright, indexed by dense global candidate ordinal.
     unit: Vec<bool>,
-    /// Binary partners of each candidate, indexed by the same ordinal.
-    binary_partners: Vec<Vec<CandidateKey>>,
+    /// Binary partners keyed by candidate ordinal, present only in binary mode.
+    binary_partners: Option<Vec<Vec<CandidateKey>>>,
 }
 
 impl LearnedNogoodStore {
     pub(super) fn new(bound: NogoodSizeBound, candidate_count: usize) -> Self {
         Self {
-            bound,
             unit: vec![false; candidate_count],
-            binary_partners: vec![Vec::new(); candidate_count],
+            binary_partners: (bound == NogoodSizeBound::UnitAndBinary)
+                .then(|| vec![Vec::new(); candidate_count]),
         }
     }
 
@@ -78,7 +78,7 @@ impl LearnedNogoodStore {
         match literals {
             [] => Insertion::Vacuous,
             [only] => self.insert_unit(*only),
-            [left, right] if self.bound.max_arity() >= 2 => self.insert_binary(*left, *right),
+            [left, right] => self.insert_binary(*left, *right),
             _ => Insertion::OverBound,
         }
     }
@@ -93,16 +93,19 @@ impl LearnedNogoodStore {
     }
 
     fn insert_binary(&mut self, left: CandidateKey, right: CandidateKey) -> Insertion {
+        let Some(partners) = self.binary_partners.as_mut() else {
+            return Insertion::OverBound;
+        };
         let left_slot = left.global_index();
         let right_slot = right.global_index();
         if self.unit[left_slot] || self.unit[right_slot] {
             return Insertion::Duplicate;
         }
-        if self.binary_partners[left_slot].contains(&right) {
+        if partners[left_slot].contains(&right) {
             return Insertion::Duplicate;
         }
-        self.binary_partners[left_slot].push(right);
-        self.binary_partners[right_slot].push(left);
+        partners[left_slot].push(right);
+        partners[right_slot].push(left);
         Insertion::Binary
     }
 
@@ -116,8 +119,40 @@ impl LearnedNogoodStore {
         if self.unit[slot] {
             return true;
         }
-        self.binary_partners[slot]
-            .iter()
-            .any(|partner| domains[partner.item().index()].singleton() == Some(partner.index()))
+        self.binary_partners.as_ref().is_some_and(|partners| {
+            partners[slot]
+                .iter()
+                .any(|partner| domains[partner.item().index()].singleton() == Some(partner.index()))
+        })
     }
+}
+
+#[cfg(all(test, not(target_arch = "wasm32")))]
+#[test]
+fn unit_only_store_omits_the_binary_partner_allocation() {
+    use std::{hint::black_box, mem::size_of};
+
+    let profiler = dhat::Profiler::builder().testing().build();
+    let before = dhat::HeapStats::get();
+    black_box(0_u64);
+    let idle = dhat::HeapStats::get();
+    assert_eq!(
+        idle.total_blocks, before.total_blocks,
+        "run this law in isolation"
+    );
+
+    let candidate_count = 129;
+    let unit = LearnedNogoodStore::new(NogoodSizeBound::Unit, candidate_count);
+    let after_unit = dhat::HeapStats::get();
+    let binary = LearnedNogoodStore::new(NogoodSizeBound::UnitAndBinary, candidate_count);
+    let after_binary = dhat::HeapStats::get();
+    black_box((&unit, &binary));
+    drop(profiler);
+
+    let unit_bytes = after_unit.total_bytes - idle.total_bytes;
+    let binary_bytes = after_binary.total_bytes - after_unit.total_bytes;
+    assert_eq!(after_unit.total_blocks - idle.total_blocks, 1);
+    assert_eq!(after_binary.total_blocks - after_unit.total_blocks, 2);
+    let partner_bytes = u64::try_from(candidate_count * size_of::<Vec<CandidateKey>>()).unwrap();
+    assert_eq!(binary_bytes - unit_bytes, partner_bytes);
 }
