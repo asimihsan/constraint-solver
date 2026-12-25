@@ -47,7 +47,7 @@ pumpkin-constraints = "=0.5.0"
 pumpkin-core = "=0.5.0"
 bon = "3.9.3"
 constraint-solver-finite-search = { path = "crates/finite-search" }
-deterministic-rng = { git = "https://github.com/asimihsan/deterministic-rng.git", rev = "5cd78f91cbf4017005281de8743b4b12feea0aa2", features = ["serde", "sampling"] }
+deterministic-rng = { git = "https://github.com/asimihsan/deterministic-rng.git", rev = "e8fd5af86d2ff837ff06f6cf103f69e075e82dab", features = ["serde", "sampling"] }
 evidence-operand = { git = "https://github.com/asimihsan/failure-evidence.git", rev = "33f53fea027f0569c5653cfe87957e2f52614537", default-features = false }
 rustc-hash = "2.1.1"
 serde = { version = "1.0.228", features = ["derive", "rc"] }

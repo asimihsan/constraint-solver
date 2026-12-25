@@ -898,7 +898,7 @@ dependencies = [
 [[package]]
 name = "deterministic-rng"
 version = "0.1.0"
-source = "git+https://github.com/asimihsan/deterministic-rng.git?rev=5cd78f91cbf4017005281de8743b4b12feea0aa2#5cd78f91cbf4017005281de8743b4b12feea0aa2"
+source = "git+https://github.com/asimihsan/deterministic-rng.git?rev=e8fd5af86d2ff837ff06f6cf103f69e075e82dab#e8fd5af86d2ff837ff06f6cf103f69e075e82dab"
 dependencies = [
  "blake3",
  "rand_core 0.10.1",
