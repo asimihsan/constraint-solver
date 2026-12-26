@@ -5,6 +5,9 @@ use std::num::NonZeroU64;
 use super::{BooleanFormula, BooleanVerdict, ExhaustedBudget, Literal, Search, Watches};
 use crate::boolean_clauses::DirectClauseWork;
 
+#[cfg(test)]
+mod proof_tests;
+
 /// Bounds for asserting-clause search.
 #[derive(Clone, Copy, Debug)]
 pub struct LearningLimits {
@@ -60,6 +63,18 @@ impl BooleanFormula {
     /// Solve with watched propagation and first-UIP asserting clauses.
     /// Learned storage and search work are independently capped.
     pub fn solve_learning(&self, limits: LearningLimits) -> Result<LearningAnswer, &'static str> {
+        self.solve_learning_inner(
+            limits,
+            #[cfg(test)]
+            &mut |_| {},
+        )
+    }
+
+    fn solve_learning_inner(
+        &self,
+        limits: LearningLimits,
+        #[cfg(test)] record_clause: &mut dyn FnMut(&[Literal]),
+    ) -> Result<LearningAnswer, &'static str> {
         let mut search = Search::new(self, limits.work);
         let mut learner = Learning {
             level_starts: Vec::new(),
@@ -73,7 +88,13 @@ impl BooleanFormula {
             nonchronological_jumps: 0,
         };
         let checked = match Watches::prepare(&mut search) {
-            Ok(Some(mut watches)) => learner.run(&mut search, &mut watches, limits),
+            Ok(Some(mut watches)) => learner.run(
+                &mut search,
+                &mut watches,
+                limits,
+                #[cfg(test)]
+                record_clause,
+            ),
             Ok(None) => Ok(BooleanVerdict::Unsat),
             Err(cutoff) => Err(cutoff.into()),
         };
@@ -213,6 +234,7 @@ impl Learning {
         search: &mut Search<'_>,
         watches: &mut Watches,
         limits: LearningLimits,
+        #[cfg(test)] record_clause: &mut dyn FnMut(&[Literal]),
     ) -> Result<BooleanVerdict, Stop> {
         for clause in &watches.clauses {
             for literal in &clause.literals {
@@ -253,6 +275,8 @@ impl Learning {
                     }
                 }
                 self.learned_literals += learned.len();
+                #[cfg(test)]
+                record_clause(&learned);
                 let id = watches.attach(learned);
                 self.learned_clauses += 1;
                 search.work.propagations += 1;
