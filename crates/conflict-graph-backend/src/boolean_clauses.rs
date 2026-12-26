@@ -3,12 +3,14 @@
 //! Bounded Boolean formulas for the exact-one conflict graph backend.
 
 mod direct;
+mod proof;
 #[cfg(any(test, feature = "clause-learning-profile"))]
 pub use direct::LearningPhaseWork;
 pub use direct::{
     DirectClauseAnswer, DirectClauseWork, LearningAnswer, LearningLimits, LearningMode,
     LearningStop,
 };
+pub use proof::{ProofCheck, ProofError, ProofLimits};
 
 use crate::ConflictGraphCandidateSelectionBackend;
 use constraint_solver_model::{
