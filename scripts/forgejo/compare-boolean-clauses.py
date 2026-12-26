@@ -12,6 +12,7 @@ import tempfile
 import z3
 
 Z3_VERSION = "4.15.4"
+LEARNING_MODES = ("learning", "learning-indexed", "learning-minimized", "learning-indexed-minimized")
 
 
 def satisfies(clauses, assignment):
@@ -38,6 +39,7 @@ def cases():
     yield "tautology with unused variables", 4, [(1, -1)]
     yield "duplicates force unit", 2, [(1, 1), (-1, 2)]
     yield "branching contradiction", 2, [(1, 2), (1, -2), (-1, 2), (-1, -2)]
+    yield "recursive minimization", 4, [(-2, 1), (2, 3), (-1, -2, -3, 4), (-1, -2, -3, -4)]
     rng = random.Random(20261226)
     for index in range(128):
         variables = rng.randint(1, 6)
@@ -87,29 +89,39 @@ def compare(executable, path, label, variables, clauses, expect_phase_work):
         ):
             raise ValueError(f"{label}: expected a one-cycle cutoff, got {stopped}")
     if label == "branching contradiction":
-        for mode in ("direct", "watched", "learning", "learning-indexed"):
+        for mode in ("direct", "watched", *LEARNING_MODES):
             cutoff = run_owned(executable, path, 1, mode=mode)
-            if mode in ("learning", "learning-indexed") and expect_phase_work:
+            if mode in LEARNING_MODES and expect_phase_work:
                 check_phase_work(label, cutoff)
             if (
                 cutoff["backend"] != mode
                 or cutoff["verdict"] != "unknown"
                 or cutoff["assignment"] is not None
                 or cutoff["search_work"]["work"] != 1
-                or (mode in ("learning", "learning-indexed") and cutoff["learning"]["cutoff"] != "work")
+                or (mode in LEARNING_MODES and cutoff["learning"]["cutoff"] != "work")
             ):
                 raise ValueError(f"{label}: invalid {mode} one-work-unit cutoff {cutoff}")
-    for mode in (None, "direct", "watched", "learning", "learning-indexed"):
+    for mode in (None, "direct", "watched", *LEARNING_MODES):
         report = run_owned(executable, path, 1_000_000, mode=mode)
         if ((mode is not None and report["backend"] != mode)
                 or not (report["verdict"] == external == expected)):
             raise ValueError(f"{label}: {mode=} owned={report['verdict']} Z3={external} "
                              f"exhaustive={expected}, {variables=} {clauses=}")
-        if mode in ("learning", "learning-indexed"):
+        if mode in LEARNING_MODES:
             if report["learning"]["cutoff"] is not None:
                 raise ValueError(f"{label}: completed learning result carried a cutoff")
             if expect_phase_work:
                 check_phase_work(label, report)
+            if label == "recursive minimization":
+                retained = 2 if mode.endswith("-minimized") else 3
+                if report["learning"]["learned_literals"] != retained:
+                    raise ValueError(f"{mode}: expected {retained} retained literals")
+                if expect_phase_work and (
+                    report["learning"]["raw_learned_literals"] != 3
+                    or report["learning"]["widest_raw_clause"] != 3
+                    or report["learning"]["widest_retained_clause"] != retained
+                ):
+                    raise ValueError(f"{mode}: incorrect raw or retained learning widths")
         assignment = report["assignment"]
         if expected == "sat":
             if not (

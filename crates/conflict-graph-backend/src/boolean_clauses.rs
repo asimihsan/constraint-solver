@@ -6,7 +6,8 @@ mod direct;
 #[cfg(any(test, feature = "clause-learning-profile"))]
 pub use direct::LearningPhaseWork;
 pub use direct::{
-    DirectClauseAnswer, DirectClauseWork, LearningAnswer, LearningLimits, LearningStop,
+    DirectClauseAnswer, DirectClauseWork, LearningAnswer, LearningLimits, LearningMode,
+    LearningStop,
 };
 
 use crate::ConflictGraphCandidateSelectionBackend;

@@ -7,6 +7,8 @@ use crate::boolean_clauses::DirectClauseWork;
 
 mod decision_heap;
 use decision_heap::DecisionHeap;
+mod minimize;
+use minimize::Minimizer;
 
 #[cfg(test)]
 mod proof_tests;
@@ -27,6 +29,29 @@ pub struct LearningLimits {
     pub learned_clause_width: usize,
 }
 
+/// Selection and learned-clause options for a bounded solve.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum LearningMode {
+    /// Full activity scan with original first-UIP clauses.
+    Scan,
+    /// Indexed activity selector with original first-UIP clauses.
+    Indexed,
+    /// Full activity scan with recursive clause minimization.
+    MinimizedScan,
+    /// Indexed activity selector with recursive clause minimization.
+    MinimizedIndexed,
+}
+
+impl LearningMode {
+    fn indexed(self) -> bool {
+        matches!(self, Self::Indexed | Self::MinimizedIndexed)
+    }
+
+    fn minimizes(self) -> bool {
+        matches!(self, Self::MinimizedScan | Self::MinimizedIndexed)
+    }
+}
+
 /// Reason an incomplete clause-learning search stopped.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -42,6 +67,15 @@ pub struct LearningAnswer {
     pub work: DirectClauseWork,
     #[cfg(any(test, feature = "clause-learning-profile"))]
     pub phase_work: LearningPhaseWork,
+    /// Total original width of the learned clauses actually installed.
+    #[cfg(any(test, feature = "clause-learning-profile"))]
+    pub raw_learned_literals: u64,
+    /// Largest original width among installed learned clauses.
+    #[cfg(any(test, feature = "clause-learning-profile"))]
+    pub widest_raw_clause: usize,
+    /// Largest width among installed learned clauses after minimization.
+    #[cfg(any(test, feature = "clause-learning-profile"))]
+    pub widest_retained_clause: usize,
     pub learned_clauses: usize,
     pub learned_literals: usize,
     pub nonchronological_jumps: u64,
@@ -62,11 +96,18 @@ impl From<ExhaustedBudget> for Stop {
 struct Learning {
     #[cfg(any(test, feature = "clause-learning-profile"))]
     phase_meter: PhaseMeter,
+    #[cfg(any(test, feature = "clause-learning-profile"))]
+    raw_learned_literals: u64,
+    #[cfg(any(test, feature = "clause-learning-profile"))]
+    widest_raw_clause: usize,
+    #[cfg(any(test, feature = "clause-learning-profile"))]
+    widest_retained_clause: usize,
     level_starts: Vec<usize>,
     levels: Vec<usize>,
     reasons: Vec<Option<usize>>,
     activity: Vec<u64>,
     decision_heap: Option<DecisionHeap>,
+    minimizer: Option<Minimizer>,
     marks: Vec<u64>,
     mark: u64,
     learned_clauses: usize,
@@ -78,12 +119,7 @@ impl BooleanFormula {
     /// Solve with watched propagation and first-UIP asserting clauses.
     /// Learned storage and search work are independently capped.
     pub fn solve_learning(&self, limits: LearningLimits) -> Result<LearningAnswer, &'static str> {
-        self.solve_learning_inner(
-            limits,
-            false,
-            #[cfg(test)]
-            &mut |_| {},
-        )
+        self.solve_learning_with_mode(limits, LearningMode::Scan)
     }
 
     /// Use an indexed selector with the same completed search order as the scan.
@@ -92,9 +128,18 @@ impl BooleanFormula {
         &self,
         limits: LearningLimits,
     ) -> Result<LearningAnswer, &'static str> {
+        self.solve_learning_with_mode(limits, LearningMode::Indexed)
+    }
+
+    /// Solve with explicitly selected decision and learned-clause policies.
+    pub fn solve_learning_with_mode(
+        &self,
+        limits: LearningLimits,
+        mode: LearningMode,
+    ) -> Result<LearningAnswer, &'static str> {
         self.solve_learning_inner(
             limits,
-            true,
+            mode,
             #[cfg(test)]
             &mut |_| {},
         )
@@ -103,18 +148,25 @@ impl BooleanFormula {
     fn solve_learning_inner(
         &self,
         limits: LearningLimits,
-        indexed: bool,
+        mode: LearningMode,
         #[cfg(test)] record_clause: &mut dyn FnMut(&[Literal]),
     ) -> Result<LearningAnswer, &'static str> {
         let mut search = Search::new(self, limits.work);
         let mut learner = Learning {
             #[cfg(any(test, feature = "clause-learning-profile"))]
             phase_meter: PhaseMeter::default(),
+            #[cfg(any(test, feature = "clause-learning-profile"))]
+            raw_learned_literals: 0,
+            #[cfg(any(test, feature = "clause-learning-profile"))]
+            widest_raw_clause: 0,
+            #[cfg(any(test, feature = "clause-learning-profile"))]
+            widest_retained_clause: 0,
             level_starts: Vec::new(),
             levels: vec![0; self.variables],
             reasons: vec![None; self.variables],
             activity: vec![0; self.variables],
             decision_heap: None,
+            minimizer: mode.minimizes().then(|| Minimizer::new(self.variables)),
             marks: vec![0; self.variables],
             mark: 0,
             learned_clauses: 0,
@@ -126,7 +178,7 @@ impl BooleanFormula {
                 &mut search,
                 &mut watches,
                 limits,
-                indexed,
+                mode,
                 #[cfg(test)]
                 record_clause,
             ),
@@ -142,6 +194,12 @@ impl BooleanFormula {
             verdict,
             #[cfg(any(test, feature = "clause-learning-profile"))]
             phase_work: learner.phase_meter.finish(search.work.work),
+            #[cfg(any(test, feature = "clause-learning-profile"))]
+            raw_learned_literals: learner.raw_learned_literals,
+            #[cfg(any(test, feature = "clause-learning-profile"))]
+            widest_raw_clause: learner.widest_raw_clause,
+            #[cfg(any(test, feature = "clause-learning-profile"))]
+            widest_retained_clause: learner.widest_retained_clause,
             work: search.work,
             learned_clauses: learner.learned_clauses,
             learned_literals: learner.learned_literals,
@@ -199,7 +257,7 @@ impl Learning {
         watches: &Watches,
         mut reason: usize,
         width_limit: usize,
-    ) -> Result<(Vec<Literal>, usize), Stop> {
+    ) -> Result<(Vec<Literal>, usize, usize), Stop> {
         self.mark += 1;
         let level = self.level_starts.len();
         let mut learned = Vec::new();
@@ -253,6 +311,10 @@ impl Learning {
             reason =
                 self.reasons[pivot].ok_or(Stop::Invariant("decision reached before first UIP"))?;
         };
+        let raw_width = learned.len() + 1;
+        if let Some(minimizer) = &mut self.minimizer {
+            minimizer.minimize(&mut learned, watches, &self.levels, &self.reasons, search)?;
+        }
         // Watch the asserting literal and a literal at the backjump level.
         let mut backjump = 0;
         let mut latest = None;
@@ -268,7 +330,7 @@ impl Learning {
             learned.swap(0, index);
         }
         learned.insert(0, asserting);
-        Ok((learned, backjump))
+        Ok((learned, backjump, raw_width))
     }
 
     fn jump(&mut self, search: &mut Search<'_>, level: usize) -> Result<(), ExhaustedBudget> {
@@ -293,7 +355,7 @@ impl Learning {
         search: &mut Search<'_>,
         watches: &mut Watches,
         limits: LearningLimits,
-        indexed: bool,
+        mode: LearningMode,
         #[cfg(test)] record_clause: &mut dyn FnMut(&[Literal]),
     ) -> Result<BooleanVerdict, Stop> {
         for clause in &watches.clauses {
@@ -302,7 +364,7 @@ impl Learning {
                 self.activity[literal.variable] += 1;
             }
         }
-        if indexed {
+        if mode.indexed() {
             self.decision_heap = Some(DecisionHeap::new(&self.activity, search)?);
         }
         loop {
@@ -322,7 +384,8 @@ impl Learning {
                 }
                 #[cfg(any(test, feature = "clause-learning-profile"))]
                 self.phase_meter.enter(Phase::Analysis, search.work.work);
-                let (learned, backjump) = self.first_uip(search, watches, conflict, width)?;
+                let (learned, backjump, _raw_width) =
+                    self.first_uip(search, watches, conflict, width)?;
                 let nonchronological = backjump + 1 < self.level_starts.len();
                 #[cfg(any(test, feature = "clause-learning-profile"))]
                 self.phase_meter.enter(Phase::Undo, search.work.work);
@@ -346,6 +409,12 @@ impl Learning {
                     }
                 }
                 self.learned_literals += learned.len();
+                #[cfg(any(test, feature = "clause-learning-profile"))]
+                {
+                    self.raw_learned_literals += _raw_width as u64;
+                    self.widest_raw_clause = self.widest_raw_clause.max(_raw_width);
+                    self.widest_retained_clause = self.widest_retained_clause.max(learned.len());
+                }
                 #[cfg(test)]
                 record_clause(&learned);
                 let id = watches.attach(learned);

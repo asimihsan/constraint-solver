@@ -3,8 +3,8 @@
 use proptest::prelude::*;
 
 use super::{
-    BooleanFormula, BooleanVerdict, LearningAnswer, LearningLimits, LearningStop, Literal,
-    NonZeroU64,
+    BooleanFormula, BooleanVerdict, LearningAnswer, LearningLimits, LearningMode, LearningStop,
+    Literal, NonZeroU64,
 };
 use crate::boolean_clauses::ClauseLimits;
 
@@ -75,7 +75,7 @@ fn checked_trace(
 ) -> (LearningAnswer, Vec<Vec<i32>>) {
     let mut trace = Vec::new();
     let answer = formula
-        .solve_learning_inner(limits, false, &mut |clause| {
+        .solve_learning_inner(limits, LearningMode::Scan, &mut |clause| {
             trace.push(clause.iter().map(signed).collect())
         })
         .unwrap();
@@ -184,7 +184,7 @@ proptest! {
         prop_assert!(check_proof(4, &clauses, &trace, answer.verdict == BooleanVerdict::Unsat));
 
         let mut indexed_trace = Vec::<Vec<i32>>::new();
-        let indexed = formula.solve_learning_inner(LEARNING, true, &mut |clause| {
+        let indexed = formula.solve_learning_inner(LEARNING, LearningMode::Indexed, &mut |clause| {
             indexed_trace.push(clause.iter().map(signed).collect());
         }).unwrap();
         prop_assert_eq!(&indexed.verdict, &answer.verdict);
@@ -195,6 +195,21 @@ proptest! {
         prop_assert_eq!(indexed.work.trail_high_water, answer.work.trail_high_water);
         prop_assert_eq!(indexed.nonchronological_jumps, answer.nonchronological_jumps);
         prop_assert_eq!(indexed_trace, trace);
+
+        for mode in [LearningMode::MinimizedScan, LearningMode::MinimizedIndexed] {
+            let mut minimized_trace = Vec::<Vec<i32>>::new();
+            let minimized = formula.solve_learning_inner(LEARNING, mode, &mut |clause| {
+                minimized_trace.push(clause.iter().map(signed).collect());
+            }).unwrap();
+            prop_assert!(matches!(
+                (&minimized.verdict, &answer.verdict),
+                (BooleanVerdict::Unsat, BooleanVerdict::Unsat)
+                    | (BooleanVerdict::Sat(_), BooleanVerdict::Sat(_))
+            ));
+            prop_assert!(check_proof(
+                4, &clauses, &minimized_trace, minimized.verdict == BooleanVerdict::Unsat,
+            ));
+        }
     }
 }
 
@@ -266,4 +281,65 @@ fn heap_maintenance_respects_its_own_cutoff_boundary() {
     let result = sat.solve_learning_indexed(LEARNING).unwrap();
     assert_eq!(result.verdict, BooleanVerdict::Sat(vec![true, true]));
     assert_eq!(result.work.work, 19);
+}
+
+#[test]
+fn minimizing_a_reachable_clause_changes_its_second_watch() {
+    let input = [
+        vec![-2, 1],
+        vec![2, 3],
+        vec![-1, -2, -3, 4],
+        vec![-1, -2, -3, -4],
+    ];
+    let formula = BooleanFormula::new(4, &input, INPUT).unwrap();
+    let (ordinary, original) = checked_trace(&formula, LEARNING);
+    assert_eq!(original, [vec![-3, -1, -2]]);
+    assert!(matches!(ordinary.verdict, BooleanVerdict::Sat(_)));
+
+    for (work, expected_count) in [(87, 0), (91, 0), (92, 1), (103, 1)] {
+        let mut clauses = Vec::<Vec<i32>>::new();
+        let answer = formula
+            .solve_learning_inner(
+                LearningLimits {
+                    work: NonZeroU64::new(work).unwrap(),
+                    ..LEARNING
+                },
+                LearningMode::MinimizedScan,
+                &mut |clause| clauses.push(clause.iter().map(signed).collect()),
+            )
+            .unwrap();
+        assert_eq!(clauses.len(), expected_count);
+        assert_eq!(answer.raw_learned_literals, 3 * expected_count as u64);
+        assert_eq!(answer.learned_literals, 2 * expected_count);
+        assert_eq!(answer.widest_raw_clause, 3 * expected_count);
+        assert_eq!(answer.widest_retained_clause, 2 * expected_count);
+        if expected_count != 0 {
+            assert_eq!(clauses, [vec![-3, -2]]);
+        }
+        if work < 103 {
+            assert_eq!(answer.verdict, BooleanVerdict::Unknown);
+            assert_eq!(answer.cutoff, Some(LearningStop::Work));
+        } else {
+            assert!(matches!(answer.verdict, BooleanVerdict::Sat(_)));
+        }
+        assert!(check_proof(4, &input, &clauses, false));
+    }
+
+    for limits in [
+        LearningLimits {
+            learned_clause_width: 2,
+            ..LEARNING
+        },
+        LearningLimits {
+            learned_literals: 2,
+            ..LEARNING
+        },
+    ] {
+        let answer = formula
+            .solve_learning_with_mode(limits, LearningMode::MinimizedScan)
+            .unwrap();
+        assert_eq!(answer.verdict, BooleanVerdict::Unknown);
+        assert_eq!(answer.cutoff, Some(LearningStop::LearnedStorage));
+        assert_eq!(answer.learned_clauses, 0);
+    }
 }

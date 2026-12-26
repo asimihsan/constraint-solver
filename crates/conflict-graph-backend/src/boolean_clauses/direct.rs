@@ -3,7 +3,7 @@
 mod watches;
 #[cfg(any(test, feature = "clause-learning-profile"))]
 pub use watches::LearningPhaseWork;
-pub use watches::{LearningAnswer, LearningLimits, LearningStop};
+pub use watches::{LearningAnswer, LearningLimits, LearningMode, LearningStop};
 
 use std::num::NonZeroU64;
 

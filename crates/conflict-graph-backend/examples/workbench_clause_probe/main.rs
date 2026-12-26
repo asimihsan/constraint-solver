@@ -19,7 +19,7 @@ use constraint_solver_model::{
 use serde_json::json;
 
 use constraint_solver_conflict_graph_backend::boolean_clauses::{
-    BooleanFormula, BooleanVerdict, ClauseLimits, LearningLimits,
+    BooleanFormula, BooleanVerdict, ClauseLimits, LearningLimits, LearningMode,
 };
 
 const BYTE_LIMIT: u64 = 16 * 1024 * 1024;
@@ -114,28 +114,37 @@ fn learned_width(argument: &OsStr) -> Result<usize, String> {
         .ok_or_else(|| format!("expected a learned width from 1 to {MAX_LEARNED_WIDTH}"))
 }
 
+fn learning_mode(mode: &str) -> Option<LearningMode> {
+    match mode {
+        "learning" => Some(LearningMode::Scan),
+        "learning-indexed" => Some(LearningMode::Indexed),
+        "learning-minimized" => Some(LearningMode::MinimizedScan),
+        "learning-indexed-minimized" => Some(LearningMode::MinimizedIndexed),
+        _ => None,
+    }
+}
+
 fn main() -> Result<(), String> {
     let arguments: Vec<_> = std::env::args_os().skip(1).collect();
     let (path, budget, mode, width) = match arguments.as_slice() {
         [path, budget] => (path, budget, None, CLAUSE_WIDTH_LIMIT),
         [path, budget, mode]
-            if mode == "direct"
-                || mode == "watched"
-                || mode == "learning"
-                || mode == "learning-indexed" =>
+            if mode.to_str().is_some_and(|mode| {
+                matches!(mode, "direct" | "watched") || learning_mode(mode).is_some()
+            }) =>
         {
             (path, budget, mode.to_str(), CLAUSE_WIDTH_LIMIT)
         }
         [path, budget, mode, option, width]
-            if (mode == "learning" || mode == "learning-indexed")
-                && option == "--learned-width" =>
+            if mode.to_str().and_then(learning_mode).is_some() && option == "--learned-width" =>
         {
             (path, budget, mode.to_str(), learned_width(width)?)
         }
         _ => {
             return Err(concat!(
                 "usage: workbench_clause_probe FILE BUDGET ",
-                "[direct|watched|learning|learning-indexed [--learned-width WIDTH]]"
+                "[direct|watched|learning|learning-indexed|learning-minimized|learning-indexed-minimized ",
+                "[--learned-width WIDTH]]"
             )
             .into());
         }
@@ -160,18 +169,14 @@ fn main() -> Result<(), String> {
     .map_err(|error| error.to_string())?;
     let parsed = start.elapsed();
     if let Some(mode) = mode {
-        let (verdict, work, learning) = if matches!(mode, "learning" | "learning-indexed") {
+        let (verdict, work, learning) = if let Some(learning_mode) = learning_mode(mode) {
             let limits = LearningLimits {
                 work: budget,
                 learned_clauses: CLAUSE_LIMIT,
                 learned_literals: LITERAL_LIMIT,
                 learned_clause_width: width,
             };
-            let answer = if mode == "learning-indexed" {
-                validated.solve_learning_indexed(limits)?
-            } else {
-                validated.solve_learning(limits)?
-            };
+            let answer = validated.solve_learning_with_mode(limits, learning_mode)?;
             let learning = json!({
                 "learned_clauses": answer.learned_clauses,
                 "learned_literals": answer.learned_literals,
@@ -183,6 +188,9 @@ fn main() -> Result<(), String> {
             let learning = {
                 let mut result = learning;
                 result["phase_work"] = json!(answer.phase_work);
+                result["raw_learned_literals"] = json!(answer.raw_learned_literals);
+                result["widest_raw_clause"] = json!(answer.widest_raw_clause);
+                result["widest_retained_clause"] = json!(answer.widest_retained_clause);
                 result
             };
             (answer.verdict, answer.work, Some(learning))
