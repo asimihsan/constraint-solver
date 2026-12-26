@@ -49,9 +49,9 @@ def cases():
         yield f"generated {index}", variables, clauses
 
 
-def run_owned(executable, path, budget):
+def run_owned(executable, path, budget, mode=None):
     output = subprocess.run(
-        [str(executable), str(path), str(budget)],
+        [str(executable), str(path), str(budget), *([mode] if mode else [])],
         check=True, capture_output=True, text=True, timeout=10,
     )
     return json.loads(output.stdout)
@@ -76,20 +76,35 @@ def compare(executable, path, label, variables, clauses):
             or stopped["backend_termination"] != exhausted
         ):
             raise ValueError(f"{label}: expected a one-cycle cutoff, got {stopped}")
-    report = run_owned(executable, path, 1_000_000)
-    if not (report["verdict"] == external == expected):
-        raise ValueError(f"{label}: owned={report['verdict']} Z3={external} "
-                         f"exhaustive={expected}, {variables=} {clauses=}")
-    assignment = report["assignment"]
-    if expected == "sat":
-        if not (
-            isinstance(assignment, list) and len(assignment) == variables
-            and all(type(value) is bool for value in assignment)
-            and satisfies(clauses, assignment)
-        ):
-            raise ValueError(f"{label}: invalid assignment {assignment}, {clauses=}")
-    elif assignment is not None:
-        raise ValueError(f"{label}: UNSAT report returned an assignment")
+    if label == "branching contradiction":
+        for mode in ("direct", "watched", "learning"):
+            cutoff = run_owned(executable, path, 1, mode=mode)
+            if (
+                cutoff["backend"] != mode
+                or cutoff["verdict"] != "unknown"
+                or cutoff["assignment"] is not None
+                or cutoff["search_work"]["work"] != 1
+                or (mode == "learning" and cutoff["learning"]["cutoff"] != "work")
+            ):
+                raise ValueError(f"{label}: invalid {mode} one-work-unit cutoff {cutoff}")
+    for mode in (None, "direct", "watched", "learning"):
+        report = run_owned(executable, path, 1_000_000, mode=mode)
+        if ((mode is not None and report["backend"] != mode)
+                or not (report["verdict"] == external == expected)):
+            raise ValueError(f"{label}: {mode=} owned={report['verdict']} Z3={external} "
+                             f"exhaustive={expected}, {variables=} {clauses=}")
+        if mode == "learning" and report["learning"]["cutoff"] is not None:
+            raise ValueError(f"{label}: completed learning result carried a cutoff")
+        assignment = report["assignment"]
+        if expected == "sat":
+            if not (
+                isinstance(assignment, list) and len(assignment) == variables
+                and all(type(value) is bool for value in assignment)
+                and satisfies(clauses, assignment)
+            ):
+                raise ValueError(f"{label}: {mode=} invalid assignment {assignment}, {clauses=}")
+        elif assignment is not None:
+            raise ValueError(f"{label}: {mode=} UNSAT report returned an assignment")
 
 
 def main(executable):
@@ -99,7 +114,7 @@ def main(executable):
         path = Path(directory) / "comparison.cnf"
         for count, case in enumerate(cases(), start=1):
             compare(executable, path, *case)
-    print(f"{count} formulas matched exhaustive evaluation and Z3 {Z3_VERSION}")
+    print(f"{count} formulas matched the owned backends, exhaustive evaluation and Z3 {Z3_VERSION}")
 
 
 if __name__ == "__main__":

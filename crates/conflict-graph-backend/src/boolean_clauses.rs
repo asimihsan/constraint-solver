@@ -2,6 +2,11 @@
 
 //! Bounded Boolean formulas for the exact-one conflict graph backend.
 
+mod direct;
+pub use direct::{
+    DirectClauseAnswer, DirectClauseWork, LearningAnswer, LearningLimits, LearningStop,
+};
+
 use crate::ConflictGraphCandidateSelectionBackend;
 use constraint_solver_model::{
     CandidateConflict, CandidateRef, CandidateSelectionAssignment, CandidateSelectionBackend,

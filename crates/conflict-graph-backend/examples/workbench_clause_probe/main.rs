@@ -17,7 +17,9 @@ use constraint_solver_model::{
 };
 use serde_json::json;
 
-use constraint_solver_conflict_graph_backend::boolean_clauses::{BooleanFormula, ClauseLimits};
+use constraint_solver_conflict_graph_backend::boolean_clauses::{
+    BooleanFormula, BooleanVerdict, ClauseLimits, LearningLimits,
+};
 
 const BYTE_LIMIT: u64 = 16 * 1024 * 1024;
 const VARIABLE_LIMIT: usize = 16_384;
@@ -104,8 +106,16 @@ fn parse_dimacs(source: &str) -> Result<Formula, String> {
 
 fn main() -> Result<(), String> {
     let arguments: Vec<_> = std::env::args_os().skip(1).collect();
-    let [path, budget] = arguments.as_slice() else {
-        return Err("usage: workbench_clause_probe FILE SEARCH_CYCLES".into());
+    let (path, budget, mode) = match arguments.as_slice() {
+        [path, budget] => (path, budget, None),
+        [path, budget, mode] if mode == "direct" || mode == "watched" || mode == "learning" => {
+            (path, budget, mode.to_str())
+        }
+        _ => {
+            return Err(
+                "usage: workbench_clause_probe FILE BUDGET [direct|watched|learning]".into(),
+            );
+        }
     };
     let budget = budget
         .to_str()
@@ -126,6 +136,64 @@ fn main() -> Result<(), String> {
     )
     .map_err(|error| error.to_string())?;
     let parsed = start.elapsed();
+    if let Some(mode) = mode {
+        let (verdict, work, learning) = if mode == "learning" {
+            let answer = validated.solve_learning(LearningLimits {
+                work: budget,
+                learned_clauses: CLAUSE_LIMIT,
+                learned_literals: LITERAL_LIMIT,
+                learned_clause_width: CLAUSE_WIDTH_LIMIT,
+            })?;
+            (
+                answer.verdict,
+                answer.work,
+                Some(json!({
+                    "learned_clauses": answer.learned_clauses,
+                    "learned_literals": answer.learned_literals,
+                    "nonchronological_jumps": answer.nonchronological_jumps,
+                    "cutoff": answer.cutoff,
+                })),
+            )
+        } else {
+            let answer = if mode == "watched" {
+                validated.solve_watched(budget)
+            } else {
+                validated.solve_direct(budget)
+            };
+            (answer.verdict, answer.work, None)
+        };
+        let solved = start.elapsed() - parsed;
+        let (verdict, assignment) = match verdict {
+            BooleanVerdict::Sat(bits) if validated.satisfies(&bits) => ("sat", Some(bits)),
+            BooleanVerdict::Sat(_) => {
+                return Err("direct solver witness violates an input clause".into());
+            }
+            BooleanVerdict::Unsat => ("unsat", None),
+            BooleanVerdict::Unknown => ("unknown", None),
+            BooleanVerdict::Unsupported => {
+                return Err("direct solver unexpectedly refused its input".into());
+            }
+        };
+        println!(
+            "{}",
+            json!({
+                "backend": mode,
+                "verdict": verdict,
+                "assignment": assignment,
+                "work_limit": budget.get().to_string(),
+                "search_work": work,
+                "learning": learning,
+                "variables": formula.variables,
+                "clauses": formula.clauses.len(),
+                "literal_occurrences": formula.literals,
+                "wall_us": {
+                    "parse": parsed.as_micros().to_string(),
+                    "solve": solved.as_micros().to_string(),
+                },
+            })
+        );
+        return Ok(());
+    }
     let Some(model) = validated.candidate_problem() else {
         let detection = start.elapsed() - parsed;
         println!(
