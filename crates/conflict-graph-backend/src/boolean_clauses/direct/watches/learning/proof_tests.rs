@@ -75,7 +75,7 @@ fn checked_trace(
 ) -> (LearningAnswer, Vec<Vec<i32>>) {
     let mut trace = Vec::new();
     let answer = formula
-        .solve_learning_inner(limits, &mut |clause| {
+        .solve_learning_inner(limits, false, &mut |clause| {
             trace.push(clause.iter().map(signed).collect())
         })
         .unwrap();
@@ -182,6 +182,19 @@ proptest! {
         prop_assert_eq!(trace.len(), answer.learned_clauses);
         prop_assert_eq!(trace.iter().map(Vec::len).sum::<usize>(), answer.learned_literals);
         prop_assert!(check_proof(4, &clauses, &trace, answer.verdict == BooleanVerdict::Unsat));
+
+        let mut indexed_trace = Vec::<Vec<i32>>::new();
+        let indexed = formula.solve_learning_inner(LEARNING, true, &mut |clause| {
+            indexed_trace.push(clause.iter().map(signed).collect());
+        }).unwrap();
+        prop_assert_eq!(&indexed.verdict, &answer.verdict);
+        prop_assert_eq!(indexed.cutoff, answer.cutoff);
+        prop_assert_eq!(indexed.work.decisions, answer.work.decisions);
+        prop_assert_eq!(indexed.work.propagations, answer.work.propagations);
+        prop_assert_eq!(indexed.work.conflicts, answer.work.conflicts);
+        prop_assert_eq!(indexed.work.trail_high_water, answer.work.trail_high_water);
+        prop_assert_eq!(indexed.nonchronological_jumps, answer.nonchronological_jumps);
+        prop_assert_eq!(indexed_trace, trace);
     }
 }
 
@@ -225,4 +238,32 @@ fn phase_counts_partition_every_budget_prefix() {
         }
         previous = current;
     }
+}
+
+#[test]
+fn heap_maintenance_respects_its_own_cutoff_boundary() {
+    let formula = BooleanFormula::new(2, &CONFLICTS.map(Vec::from), INPUT).unwrap();
+    for (budget, expected, installed) in [
+        (48, BooleanVerdict::Unknown, 0),
+        (49, BooleanVerdict::Unknown, 1),
+        (50, BooleanVerdict::Unknown, 1),
+        (54, BooleanVerdict::Unknown, 1),
+        (55, BooleanVerdict::Unsat, 1),
+        (56, BooleanVerdict::Unsat, 1),
+    ] {
+        let result = formula
+            .solve_learning_indexed(LearningLimits {
+                work: NonZeroU64::new(budget).unwrap(),
+                ..LEARNING
+            })
+            .unwrap();
+        assert_eq!(result.verdict, expected);
+        assert_eq!(result.learned_clauses, installed);
+        assert_eq!(result.work.work, budget.min(55));
+    }
+
+    let sat = BooleanFormula::new(2, &[vec![1, 2]], INPUT).unwrap();
+    let result = sat.solve_learning_indexed(LEARNING).unwrap();
+    assert_eq!(result.verdict, BooleanVerdict::Sat(vec![true, true]));
+    assert_eq!(result.work.work, 19);
 }

@@ -87,25 +87,25 @@ def compare(executable, path, label, variables, clauses, expect_phase_work):
         ):
             raise ValueError(f"{label}: expected a one-cycle cutoff, got {stopped}")
     if label == "branching contradiction":
-        for mode in ("direct", "watched", "learning"):
+        for mode in ("direct", "watched", "learning", "learning-indexed"):
             cutoff = run_owned(executable, path, 1, mode=mode)
-            if mode == "learning" and expect_phase_work:
+            if mode in ("learning", "learning-indexed") and expect_phase_work:
                 check_phase_work(label, cutoff)
             if (
                 cutoff["backend"] != mode
                 or cutoff["verdict"] != "unknown"
                 or cutoff["assignment"] is not None
                 or cutoff["search_work"]["work"] != 1
-                or (mode == "learning" and cutoff["learning"]["cutoff"] != "work")
+                or (mode in ("learning", "learning-indexed") and cutoff["learning"]["cutoff"] != "work")
             ):
                 raise ValueError(f"{label}: invalid {mode} one-work-unit cutoff {cutoff}")
-    for mode in (None, "direct", "watched", "learning"):
+    for mode in (None, "direct", "watched", "learning", "learning-indexed"):
         report = run_owned(executable, path, 1_000_000, mode=mode)
         if ((mode is not None and report["backend"] != mode)
                 or not (report["verdict"] == external == expected)):
             raise ValueError(f"{label}: {mode=} owned={report['verdict']} Z3={external} "
                              f"exhaustive={expected}, {variables=} {clauses=}")
-        if mode == "learning":
+        if mode in ("learning", "learning-indexed"):
             if report["learning"]["cutoff"] is not None:
                 raise ValueError(f"{label}: completed learning result carried a cutoff")
             if expect_phase_work:

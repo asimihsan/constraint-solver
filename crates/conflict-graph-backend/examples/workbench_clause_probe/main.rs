@@ -118,18 +118,24 @@ fn main() -> Result<(), String> {
     let arguments: Vec<_> = std::env::args_os().skip(1).collect();
     let (path, budget, mode, width) = match arguments.as_slice() {
         [path, budget] => (path, budget, None, CLAUSE_WIDTH_LIMIT),
-        [path, budget, mode] if mode == "direct" || mode == "watched" || mode == "learning" => {
+        [path, budget, mode]
+            if mode == "direct"
+                || mode == "watched"
+                || mode == "learning"
+                || mode == "learning-indexed" =>
+        {
             (path, budget, mode.to_str(), CLAUSE_WIDTH_LIMIT)
         }
         [path, budget, mode, option, width]
-            if mode == "learning" && option == "--learned-width" =>
+            if (mode == "learning" || mode == "learning-indexed")
+                && option == "--learned-width" =>
         {
-            (path, budget, Some("learning"), learned_width(width)?)
+            (path, budget, mode.to_str(), learned_width(width)?)
         }
         _ => {
             return Err(concat!(
                 "usage: workbench_clause_probe FILE BUDGET ",
-                "[direct|watched|learning [--learned-width WIDTH]]"
+                "[direct|watched|learning|learning-indexed [--learned-width WIDTH]]"
             )
             .into());
         }
@@ -154,13 +160,18 @@ fn main() -> Result<(), String> {
     .map_err(|error| error.to_string())?;
     let parsed = start.elapsed();
     if let Some(mode) = mode {
-        let (verdict, work, learning) = if mode == "learning" {
-            let answer = validated.solve_learning(LearningLimits {
+        let (verdict, work, learning) = if matches!(mode, "learning" | "learning-indexed") {
+            let limits = LearningLimits {
                 work: budget,
                 learned_clauses: CLAUSE_LIMIT,
                 learned_literals: LITERAL_LIMIT,
                 learned_clause_width: width,
-            })?;
+            };
+            let answer = if mode == "learning-indexed" {
+                validated.solve_learning_indexed(limits)?
+            } else {
+                validated.solve_learning(limits)?
+            };
             let learning = json!({
                 "learned_clauses": answer.learned_clauses,
                 "learned_literals": answer.learned_literals,

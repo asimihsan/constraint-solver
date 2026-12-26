@@ -5,6 +5,9 @@ use std::num::NonZeroU64;
 use super::{BooleanFormula, BooleanVerdict, ExhaustedBudget, Literal, Search, Watches};
 use crate::boolean_clauses::DirectClauseWork;
 
+mod decision_heap;
+use decision_heap::DecisionHeap;
+
 #[cfg(test)]
 mod proof_tests;
 
@@ -63,6 +66,7 @@ struct Learning {
     levels: Vec<usize>,
     reasons: Vec<Option<usize>>,
     activity: Vec<u64>,
+    decision_heap: Option<DecisionHeap>,
     marks: Vec<u64>,
     mark: u64,
     learned_clauses: usize,
@@ -76,6 +80,21 @@ impl BooleanFormula {
     pub fn solve_learning(&self, limits: LearningLimits) -> Result<LearningAnswer, &'static str> {
         self.solve_learning_inner(
             limits,
+            false,
+            #[cfg(test)]
+            &mut |_| {},
+        )
+    }
+
+    /// Use an indexed selector with the same completed search order as the scan.
+    /// The deterministic work limit also charges heap maintenance.
+    pub fn solve_learning_indexed(
+        &self,
+        limits: LearningLimits,
+    ) -> Result<LearningAnswer, &'static str> {
+        self.solve_learning_inner(
+            limits,
+            true,
             #[cfg(test)]
             &mut |_| {},
         )
@@ -84,6 +103,7 @@ impl BooleanFormula {
     fn solve_learning_inner(
         &self,
         limits: LearningLimits,
+        indexed: bool,
         #[cfg(test)] record_clause: &mut dyn FnMut(&[Literal]),
     ) -> Result<LearningAnswer, &'static str> {
         let mut search = Search::new(self, limits.work);
@@ -94,6 +114,7 @@ impl BooleanFormula {
             levels: vec![0; self.variables],
             reasons: vec![None; self.variables],
             activity: vec![0; self.variables],
+            decision_heap: None,
             marks: vec![0; self.variables],
             mark: 0,
             learned_clauses: 0,
@@ -105,6 +126,7 @@ impl BooleanFormula {
                 &mut search,
                 &mut watches,
                 limits,
+                indexed,
                 #[cfg(test)]
                 record_clause,
             ),
@@ -135,7 +157,29 @@ impl Learning {
         self.reasons[literal.variable] = Some(clause);
     }
 
-    fn choose(&self, search: &mut Search<'_>) -> Result<Option<Literal>, ExhaustedBudget> {
+    fn choose(&mut self, search: &mut Search<'_>) -> Result<Option<Literal>, ExhaustedBudget> {
+        let best = if let Some(heap) = &mut self.decision_heap {
+            let choice = heap.choose(search)?;
+            #[cfg(test)]
+            {
+                let expected = (0..self.activity.len())
+                    .filter(|&variable| {
+                        search.values[variable].is_none() && self.activity[variable] != 0
+                    })
+                    .max_by_key(|&variable| (self.activity[variable], std::cmp::Reverse(variable)));
+                assert_eq!(choice, expected);
+            }
+            choice
+        } else {
+            self.scan_choice(search)?
+        };
+        Ok(best.map(|variable| Literal {
+            variable,
+            positive: true,
+        }))
+    }
+
+    fn scan_choice(&self, search: &mut Search<'_>) -> Result<Option<usize>, ExhaustedBudget> {
         let mut best = None;
         for (variable, &activity) in self.activity.iter().enumerate() {
             search.charge()?;
@@ -146,10 +190,7 @@ impl Learning {
                 best = Some(variable);
             }
         }
-        Ok(best.map(|variable| Literal {
-            variable,
-            positive: true,
-        }))
+        Ok(best)
     }
 
     fn first_uip(
@@ -239,6 +280,9 @@ impl Learning {
                 search.values[variable] = None;
                 self.levels[variable] = 0;
                 self.reasons[variable] = None;
+                if let Some(heap) = &mut self.decision_heap {
+                    heap.restore(variable, self.activity[variable], search)?;
+                }
             }
         }
         Ok(())
@@ -249,6 +293,7 @@ impl Learning {
         search: &mut Search<'_>,
         watches: &mut Watches,
         limits: LearningLimits,
+        indexed: bool,
         #[cfg(test)] record_clause: &mut dyn FnMut(&[Literal]),
     ) -> Result<BooleanVerdict, Stop> {
         for clause in &watches.clauses {
@@ -256,6 +301,9 @@ impl Learning {
                 search.charge()?;
                 self.activity[literal.variable] += 1;
             }
+        }
+        if indexed {
+            self.decision_heap = Some(DecisionHeap::new(&self.activity, search)?);
         }
         loop {
             #[cfg(any(test, feature = "clause-learning-profile"))]

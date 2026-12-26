@@ -54,6 +54,7 @@ enum Scan {
     Branch(Literal),
 }
 
+#[cfg_attr(test, derive(Debug))]
 struct ExhaustedBudget;
 
 impl BooleanFormula {
