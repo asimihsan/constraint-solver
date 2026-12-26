@@ -8,7 +8,9 @@ use crate::boolean_clauses::DirectClauseWork;
 mod decision_heap;
 use decision_heap::DecisionHeap;
 mod minimize;
+mod proof_recording;
 use minimize::Minimizer;
+pub use proof_recording::{LearningProof, ProofRecordingLimits};
 
 #[cfg(test)]
 mod proof_tests;
@@ -137,19 +139,14 @@ impl BooleanFormula {
         limits: LearningLimits,
         mode: LearningMode,
     ) -> Result<LearningAnswer, &'static str> {
-        self.solve_learning_inner(
-            limits,
-            mode,
-            #[cfg(test)]
-            &mut |_| {},
-        )
+        self.solve_learning_inner(limits, mode, &mut |_| {})
     }
 
     fn solve_learning_inner(
         &self,
         limits: LearningLimits,
         mode: LearningMode,
-        #[cfg(test)] record_clause: &mut dyn FnMut(&[Literal]),
+        record_clause: &mut impl FnMut(&[Literal]),
     ) -> Result<LearningAnswer, &'static str> {
         let mut search = Search::new(self, limits.work);
         let mut learner = Learning {
@@ -174,14 +171,9 @@ impl BooleanFormula {
             nonchronological_jumps: 0,
         };
         let checked = match Watches::prepare(&mut search) {
-            Ok(Some(mut watches)) => learner.run(
-                &mut search,
-                &mut watches,
-                limits,
-                mode,
-                #[cfg(test)]
-                record_clause,
-            ),
+            Ok(Some(mut watches)) => {
+                learner.run(&mut search, &mut watches, limits, mode, record_clause)
+            }
             Ok(None) => Ok(BooleanVerdict::Unsat),
             Err(cutoff) => Err(cutoff.into()),
         };
@@ -356,7 +348,7 @@ impl Learning {
         watches: &mut Watches,
         limits: LearningLimits,
         mode: LearningMode,
-        #[cfg(test)] record_clause: &mut dyn FnMut(&[Literal]),
+        record_clause: &mut impl FnMut(&[Literal]),
     ) -> Result<BooleanVerdict, Stop> {
         for clause in &watches.clauses {
             for literal in &clause.literals {
@@ -415,7 +407,6 @@ impl Learning {
                     self.widest_raw_clause = self.widest_raw_clause.max(_raw_width);
                     self.widest_retained_clause = self.widest_retained_clause.max(learned.len());
                 }
-                #[cfg(test)]
                 record_clause(&learned);
                 let id = watches.attach(learned);
                 self.learned_clauses += 1;

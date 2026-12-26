@@ -3,7 +3,9 @@
 mod learning;
 #[cfg(any(test, feature = "clause-learning-profile"))]
 pub use learning::LearningPhaseWork;
-pub use learning::{LearningAnswer, LearningLimits, LearningMode, LearningStop};
+pub use learning::{
+    LearningAnswer, LearningLimits, LearningMode, LearningProof, LearningStop, ProofRecordingLimits,
+};
 
 use std::num::NonZeroU64;
 

@@ -6,7 +6,7 @@ use super::{
     BooleanFormula, BooleanVerdict, LearningAnswer, LearningLimits, LearningMode, LearningStop,
     Literal, NonZeroU64,
 };
-use crate::boolean_clauses::ClauseLimits;
+use crate::boolean_clauses::{ClauseLimits, ProofError, ProofLimits, ProofRecordingLimits};
 
 const INPUT: ClauseLimits = ClauseLimits {
     variables: 4,
@@ -19,6 +19,18 @@ const LEARNING: LearningLimits = LearningLimits {
     learned_clauses: 32,
     learned_literals: 128,
     learned_clause_width: 4,
+};
+
+const PROOF_STORAGE: ProofRecordingLimits = ProofRecordingLimits {
+    clauses: 33,
+    literal_occurrences: 128,
+    clause_width: 4,
+};
+const PROOF_CHECK: ProofLimits = ProofLimits {
+    work: 100_000,
+    clauses: 33,
+    literal_occurrences: 128,
+    clause_width: 4,
 };
 
 fn signed(literal: &Literal) -> i32 {
@@ -182,6 +194,16 @@ proptest! {
         prop_assert_eq!(trace.len(), answer.learned_clauses);
         prop_assert_eq!(trace.iter().map(Vec::len).sum::<usize>(), answer.learned_literals);
         prop_assert!(check_proof(4, &clauses, &trace, answer.verdict == BooleanVerdict::Unsat));
+        let recorded = formula.solve_learning_with_proof(LEARNING, LearningMode::Scan, PROOF_STORAGE).unwrap();
+        prop_assert_eq!(&recorded.answer.verdict, &answer.verdict);
+        prop_assert_eq!(&recorded.answer.work, &answer.work);
+        if let Some(proof) = recorded.proof.unwrap() {
+            prop_assert_eq!(&proof[..proof.len() - 1], &trace[..]);
+            prop_assert_eq!(&answer.verdict, &BooleanVerdict::Unsat);
+            prop_assert!(formula.check_rup(&proof, PROOF_CHECK).is_ok());
+        } else {
+            prop_assert!(matches!(answer.verdict, BooleanVerdict::Sat(_)));
+        }
 
         let mut indexed_trace = Vec::<Vec<i32>>::new();
         let indexed = formula.solve_learning_inner(LEARNING, LearningMode::Indexed, &mut |clause| {
@@ -342,4 +364,49 @@ fn minimizing_a_reachable_clause_changes_its_second_watch() {
         assert_eq!(answer.cutoff, Some(LearningStop::LearnedStorage));
         assert_eq!(answer.learned_clauses, 0);
     }
+}
+
+#[test]
+fn recording_caps_do_not_change_the_solver_verdict_or_hide_cutoffs() {
+    let formula = BooleanFormula::new(2, &CONFLICTS.map(Vec::from), INPUT).unwrap();
+    for limits in [
+        ProofRecordingLimits {
+            clauses: 1,
+            ..PROOF_STORAGE
+        },
+        ProofRecordingLimits {
+            clause_width: 0,
+            ..PROOF_STORAGE
+        },
+        ProofRecordingLimits {
+            literal_occurrences: 0,
+            ..PROOF_STORAGE
+        },
+    ] {
+        let recorded = formula
+            .solve_learning_with_proof(LEARNING, LearningMode::Scan, limits)
+            .unwrap();
+        assert_eq!(recorded.answer.verdict, BooleanVerdict::Unsat);
+        assert!(matches!(recorded.proof, Err(ProofError::Limit(_))));
+    }
+    let recorded = formula
+        .solve_learning_with_proof(
+            LearningLimits {
+                work: NonZeroU64::MIN,
+                ..LEARNING
+            },
+            LearningMode::Scan,
+            PROOF_STORAGE,
+        )
+        .unwrap();
+    assert_eq!(recorded.answer.verdict, BooleanVerdict::Unknown);
+    assert!(recorded.proof.unwrap().is_none());
+
+    let root = BooleanFormula::new(0, &[vec![]], INPUT).unwrap();
+    let recorded = root
+        .solve_learning_with_proof(LEARNING, LearningMode::Scan, PROOF_STORAGE)
+        .unwrap();
+    let proof = recorded.proof.unwrap().unwrap();
+    assert_eq!(proof, [Vec::<i32>::new()]);
+    assert!(root.check_rup(&proof, PROOF_CHECK).is_ok());
 }

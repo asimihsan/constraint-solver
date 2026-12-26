@@ -8,7 +8,7 @@ mod proof;
 pub use direct::LearningPhaseWork;
 pub use direct::{
     DirectClauseAnswer, DirectClauseWork, LearningAnswer, LearningLimits, LearningMode,
-    LearningStop,
+    LearningProof, LearningStop, ProofRecordingLimits,
 };
 pub use proof::{ProofCheck, ProofError, ProofLimits};
 
