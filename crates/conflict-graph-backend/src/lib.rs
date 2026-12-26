@@ -20,6 +20,7 @@
 static HEAP_PROFILER: dhat::Alloc = dhat::Alloc;
 
 mod backend;
+pub mod boolean_clauses;
 mod capability;
 #[cfg(feature = "search-study")]
 pub mod component_prefix_study;
