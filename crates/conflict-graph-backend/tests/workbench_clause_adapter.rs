@@ -444,3 +444,58 @@ fn learned_storage_limits_are_inclusive_and_cumulative() {
         assert_eq!(answer.learned_literals, 1);
     }
 }
+
+#[test]
+fn a_learned_clause_can_exceed_the_width_of_every_input_clause() {
+    let halves = 130;
+    let decisions = 2 * halves;
+    let conflict_switch = decisions + 1;
+    let pivot = decisions + 2;
+    let variables = 3 * decisions + 2;
+
+    let mut left: Vec<_> = (1..=halves).map(|variable| -variable).collect();
+    let mut right: Vec<_> = (halves + 1..=decisions).map(|variable| -variable).collect();
+    left.extend([-conflict_switch, pivot]);
+    right.extend([-conflict_switch, -pivot]);
+    let mut clauses = vec![left, right];
+    for variable in 1..=decisions {
+        // Two extra occurrences give each premise priority over the switch
+        // and pivot. The private auxiliaries never cause an earlier conflict.
+        clauses.push(vec![variable, pivot + 2 * variable - 1]);
+        clauses.push(vec![variable, pivot + 2 * variable]);
+    }
+    let formula = BooleanFormula::new(
+        variables as usize,
+        &clauses,
+        ClauseLimits {
+            variables: variables as usize,
+            clauses: clauses.len(),
+            literal_occurrences: clauses.iter().map(Vec::len).sum(),
+            clause_width: 256,
+        },
+    )
+    .unwrap();
+    let limits = LearningLimits {
+        work: NonZeroU64::new(2_000_000).unwrap(),
+        learned_clauses: 16,
+        learned_literals: 1_024,
+        learned_clause_width: 256,
+    };
+    let limited = formula.solve_learning(limits).unwrap();
+    assert_eq!(limited.cutoff, Some(LearningStop::LearnedStorage));
+    assert_eq!(limited.learned_clauses, 0);
+
+    let complete = formula
+        .solve_learning(LearningLimits {
+            learned_clause_width: 512,
+            ..limits
+        })
+        .unwrap();
+    let BooleanVerdict::Sat(assignment) = complete.verdict else {
+        panic!("expected a complete Boolean assignment");
+    };
+    assert!(formula.satisfies(&assignment));
+    assert_eq!(complete.learned_clauses, 1);
+    assert_eq!(complete.learned_literals, decisions as usize + 1);
+    assert_eq!(complete.cutoff, None);
+}
