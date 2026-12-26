@@ -64,10 +64,10 @@ jobs:
           set -euo pipefail
           unset GITHUB_TOKEN FORGEJO_TOKEN GITEA_TOKEN CARGO_GIT_READ_TOKEN
           cargo test --locked --offline -p constraint-solver-conflict-graph-backend --example workbench_clause_probe
-          cargo build --locked --offline -p constraint-solver-conflict-graph-backend --example workbench_clause_probe
+          cargo build --locked --offline -p constraint-solver-conflict-graph-backend --example workbench_clause_probe --features clause-learning-profile
           mise install uv@0.11.28
           mise x uv@0.11.28 -- uv run --no-project --python /usr/bin/python3 --with z3-solver==4.15.4.0 \
-            scripts/forgejo/compare-boolean-clauses.py "${CARGO_TARGET_DIR:-target}/debug/examples/workbench_clause_probe"
+            scripts/forgejo/compare-boolean-clauses.py "${CARGO_TARGET_DIR:-target}/debug/examples/workbench_clause_probe" --expect-phase-work
       - name: Test locked WASM paths in Node and Firefox
         if: matrix.lane == 'portable'
         run: bash scripts/forgejo/test-portable.sh

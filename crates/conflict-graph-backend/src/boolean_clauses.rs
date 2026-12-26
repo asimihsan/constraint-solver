@@ -3,6 +3,8 @@
 //! Bounded Boolean formulas for the exact-one conflict graph backend.
 
 mod direct;
+#[cfg(any(test, feature = "clause-learning-profile"))]
+pub use direct::LearningPhaseWork;
 pub use direct::{
     DirectClauseAnswer, DirectClauseWork, LearningAnswer, LearningLimits, LearningStop,
 };

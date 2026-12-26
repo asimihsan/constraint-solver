@@ -8,6 +8,13 @@ use crate::boolean_clauses::DirectClauseWork;
 #[cfg(test)]
 mod proof_tests;
 
+#[cfg(any(test, feature = "clause-learning-profile"))]
+mod phase_work;
+#[cfg(any(test, feature = "clause-learning-profile"))]
+pub use phase_work::LearningPhaseWork;
+#[cfg(any(test, feature = "clause-learning-profile"))]
+use phase_work::{Phase, PhaseMeter};
+
 /// Bounds for asserting-clause search.
 #[derive(Clone, Copy, Debug)]
 pub struct LearningLimits {
@@ -30,6 +37,8 @@ pub enum LearningStop {
 pub struct LearningAnswer {
     pub verdict: BooleanVerdict,
     pub work: DirectClauseWork,
+    #[cfg(any(test, feature = "clause-learning-profile"))]
+    pub phase_work: LearningPhaseWork,
     pub learned_clauses: usize,
     pub learned_literals: usize,
     pub nonchronological_jumps: u64,
@@ -48,6 +57,8 @@ impl From<ExhaustedBudget> for Stop {
 }
 
 struct Learning {
+    #[cfg(any(test, feature = "clause-learning-profile"))]
+    phase_meter: PhaseMeter,
     level_starts: Vec<usize>,
     levels: Vec<usize>,
     reasons: Vec<Option<usize>>,
@@ -77,6 +88,8 @@ impl BooleanFormula {
     ) -> Result<LearningAnswer, &'static str> {
         let mut search = Search::new(self, limits.work);
         let mut learner = Learning {
+            #[cfg(any(test, feature = "clause-learning-profile"))]
+            phase_meter: PhaseMeter::default(),
             level_starts: Vec::new(),
             levels: vec![0; self.variables],
             reasons: vec![None; self.variables],
@@ -105,6 +118,8 @@ impl BooleanFormula {
         };
         Ok(LearningAnswer {
             verdict,
+            #[cfg(any(test, feature = "clause-learning-profile"))]
+            phase_work: learner.phase_meter.finish(search.work.work),
             work: search.work,
             learned_clauses: learner.learned_clauses,
             learned_literals: learner.learned_literals,
@@ -243,6 +258,8 @@ impl Learning {
             }
         }
         loop {
+            #[cfg(any(test, feature = "clause-learning-profile"))]
+            self.phase_meter.enter(Phase::Propagation, search.work.work);
             if let Some(conflict) =
                 watches.propagate(search, |literal, id| self.reason(literal, id))?
             {
@@ -255,8 +272,12 @@ impl Learning {
                 if self.learned_clauses == limits.learned_clauses || width == 0 {
                     return Err(Stop::Cutoff(LearningStop::LearnedStorage));
                 }
+                #[cfg(any(test, feature = "clause-learning-profile"))]
+                self.phase_meter.enter(Phase::Analysis, search.work.work);
                 let (learned, backjump) = self.first_uip(search, watches, conflict, width)?;
                 let nonchronological = backjump + 1 < self.level_starts.len();
+                #[cfg(any(test, feature = "clause-learning-profile"))]
+                self.phase_meter.enter(Phase::Undo, search.work.work);
                 self.jump(search, backjump)?;
                 self.nonchronological_jumps += u64::from(nonchronological);
                 watches.propagated = search.trail.len();
@@ -266,6 +287,8 @@ impl Learning {
                         "learned literal was already assigned after backjump",
                     ));
                 }
+                #[cfg(any(test, feature = "clause-learning-profile"))]
+                self.phase_meter.enter(Phase::Analysis, search.work.work);
                 for literal in &learned[1..] {
                     search.charge()?;
                     if search.values[literal.variable] != Some(!literal.positive) {
@@ -282,7 +305,11 @@ impl Learning {
                 search.work.propagations += 1;
                 search.assign(asserting);
                 self.reason(asserting, id);
-            } else if let Some(literal) = self.choose(search)? {
+                continue;
+            }
+            #[cfg(any(test, feature = "clause-learning-profile"))]
+            self.phase_meter.enter(Phase::Selection, search.work.work);
+            if let Some(literal) = self.choose(search)? {
                 self.level_starts.push(search.trail.len());
                 search.decide(literal)?;
                 self.levels[literal.variable] = self.level_starts.len();

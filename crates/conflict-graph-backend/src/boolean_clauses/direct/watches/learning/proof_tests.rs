@@ -184,3 +184,45 @@ proptest! {
         prop_assert!(check_proof(4, &clauses, &trace, answer.verdict == BooleanVerdict::Unsat));
     }
 }
+
+#[test]
+fn phase_counts_partition_every_budget_prefix() {
+    let formula = BooleanFormula::new(2, &CONFLICTS.map(Vec::from), INPUT).unwrap();
+    let complete = formula.solve_learning(LEARNING).unwrap();
+    let total = complete.work.work;
+    let phases = complete.phase_work;
+    assert_eq!(phases.preparation, 20);
+    assert_eq!(phases.selection, 3);
+    assert!(phases.analysis > 0 && phases.propagation > 0 && phases.undo > 0);
+
+    let mut previous = [0; 5];
+    for budget in 1..=total + 1 {
+        let answer = formula
+            .solve_learning(LearningLimits {
+                work: NonZeroU64::new(budget).unwrap(),
+                ..LEARNING
+            })
+            .unwrap();
+        let phases = answer.phase_work;
+        let current = [
+            phases.preparation,
+            phases.selection,
+            phases.propagation,
+            phases.analysis,
+            phases.undo,
+        ];
+        assert_eq!(current.iter().sum::<u64>(), answer.work.work);
+        assert!(
+            current
+                .iter()
+                .zip(previous)
+                .all(|(now, before)| *now >= before)
+        );
+        if budget < total {
+            assert_eq!(answer.verdict, BooleanVerdict::Unknown);
+        } else {
+            assert_eq!(answer.verdict, BooleanVerdict::Unsat);
+        }
+        previous = current;
+    }
+}

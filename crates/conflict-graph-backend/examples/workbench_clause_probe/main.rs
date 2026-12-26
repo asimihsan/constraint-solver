@@ -4,6 +4,7 @@
 
 #![allow(clippy::print_stdout, reason = "the probe emits a JSON timing record")]
 
+use std::ffi::OsStr;
 use std::fs::File;
 use std::io::{Read, Take};
 use std::num::NonZeroU64;
@@ -26,6 +27,7 @@ const VARIABLE_LIMIT: usize = 16_384;
 const CLAUSE_LIMIT: usize = 65_536;
 const LITERAL_LIMIT: usize = 262_144;
 const CLAUSE_WIDTH_LIMIT: usize = 256;
+const MAX_LEARNED_WIDTH: usize = 512;
 
 struct Formula {
     variables: usize,
@@ -104,17 +106,32 @@ fn parse_dimacs(source: &str) -> Result<Formula, String> {
     })
 }
 
+fn learned_width(argument: &OsStr) -> Result<usize, String> {
+    argument
+        .to_str()
+        .and_then(|width| width.parse().ok())
+        .filter(|width| (1..=MAX_LEARNED_WIDTH).contains(width))
+        .ok_or_else(|| format!("expected a learned width from 1 to {MAX_LEARNED_WIDTH}"))
+}
+
 fn main() -> Result<(), String> {
     let arguments: Vec<_> = std::env::args_os().skip(1).collect();
-    let (path, budget, mode) = match arguments.as_slice() {
-        [path, budget] => (path, budget, None),
+    let (path, budget, mode, width) = match arguments.as_slice() {
+        [path, budget] => (path, budget, None, CLAUSE_WIDTH_LIMIT),
         [path, budget, mode] if mode == "direct" || mode == "watched" || mode == "learning" => {
-            (path, budget, mode.to_str())
+            (path, budget, mode.to_str(), CLAUSE_WIDTH_LIMIT)
+        }
+        [path, budget, mode, option, width]
+            if mode == "learning" && option == "--learned-width" =>
+        {
+            (path, budget, Some("learning"), learned_width(width)?)
         }
         _ => {
-            return Err(
-                "usage: workbench_clause_probe FILE BUDGET [direct|watched|learning]".into(),
-            );
+            return Err(concat!(
+                "usage: workbench_clause_probe FILE BUDGET ",
+                "[direct|watched|learning [--learned-width WIDTH]]"
+            )
+            .into());
         }
     };
     let budget = budget
@@ -142,18 +159,22 @@ fn main() -> Result<(), String> {
                 work: budget,
                 learned_clauses: CLAUSE_LIMIT,
                 learned_literals: LITERAL_LIMIT,
-                learned_clause_width: CLAUSE_WIDTH_LIMIT,
+                learned_clause_width: width,
             })?;
-            (
-                answer.verdict,
-                answer.work,
-                Some(json!({
-                    "learned_clauses": answer.learned_clauses,
-                    "learned_literals": answer.learned_literals,
-                    "nonchronological_jumps": answer.nonchronological_jumps,
-                    "cutoff": answer.cutoff,
-                })),
-            )
+            let learning = json!({
+                "learned_clauses": answer.learned_clauses,
+                "learned_literals": answer.learned_literals,
+                "learned_width_limit": width,
+                "nonchronological_jumps": answer.nonchronological_jumps,
+                "cutoff": answer.cutoff,
+            });
+            #[cfg(feature = "clause-learning-profile")]
+            let learning = {
+                let mut result = learning;
+                result["phase_work"] = json!(answer.phase_work);
+                result
+            };
+            (answer.verdict, answer.work, Some(learning))
         } else {
             let answer = if mode == "watched" {
                 validated.solve_watched(budget)
@@ -285,7 +306,18 @@ fn main() -> Result<(), String> {
 
 #[cfg(test)]
 mod tests {
-    use super::{CLAUSE_WIDTH_LIMIT, parse_dimacs};
+    use std::ffi::OsStr;
+
+    use super::{CLAUSE_WIDTH_LIMIT, MAX_LEARNED_WIDTH, learned_width, parse_dimacs};
+
+    #[test]
+    fn learned_width_override_is_independent_and_bounded() {
+        assert_eq!(learned_width(OsStr::new("1")).unwrap(), 1);
+        assert_eq!(learned_width(OsStr::new("512")).unwrap(), MAX_LEARNED_WIDTH);
+        for rejected in ["0", "513", "-1", "missing"] {
+            assert!(learned_width(OsStr::new(rejected)).is_err());
+        }
+    }
 
     #[test]
     fn width_is_bounded_even_when_the_total_input_is_small() {

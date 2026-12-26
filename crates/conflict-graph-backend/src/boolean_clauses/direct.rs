@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
 
 mod watches;
+#[cfg(any(test, feature = "clause-learning-profile"))]
+pub use watches::LearningPhaseWork;
 pub use watches::{LearningAnswer, LearningLimits, LearningStop};
 
 use std::num::NonZeroU64;

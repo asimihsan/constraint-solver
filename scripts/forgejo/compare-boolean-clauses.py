@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Compare the owned adapter with Z3 and exhaustive Boolean evaluation."""
 
+import argparse
 import itertools
 import json
 from pathlib import Path
 import random
 import subprocess
-import sys
 import tempfile
 
 import z3
@@ -57,7 +57,17 @@ def run_owned(executable, path, budget, mode=None):
     return json.loads(output.stdout)
 
 
-def compare(executable, path, label, variables, clauses):
+def check_phase_work(label, report):
+    phases = report["learning"]["phase_work"]
+    if (
+        phases.keys() != {"preparation", "selection", "propagation", "analysis", "undo"}
+        or any(type(work) is not int or work < 0 for work in phases.values())
+        or sum(phases.values()) != report["search_work"]["work"]
+    ):
+        raise ValueError(f"{label}: invalid phase work partition: {phases}")
+
+
+def compare(executable, path, label, variables, clauses, expect_phase_work):
     expected = "sat" if any(
         satisfies(clauses, assignment)
         for assignment in itertools.product((False, True), repeat=variables)
@@ -79,6 +89,8 @@ def compare(executable, path, label, variables, clauses):
     if label == "branching contradiction":
         for mode in ("direct", "watched", "learning"):
             cutoff = run_owned(executable, path, 1, mode=mode)
+            if mode == "learning" and expect_phase_work:
+                check_phase_work(label, cutoff)
             if (
                 cutoff["backend"] != mode
                 or cutoff["verdict"] != "unknown"
@@ -93,8 +105,11 @@ def compare(executable, path, label, variables, clauses):
                 or not (report["verdict"] == external == expected)):
             raise ValueError(f"{label}: {mode=} owned={report['verdict']} Z3={external} "
                              f"exhaustive={expected}, {variables=} {clauses=}")
-        if mode == "learning" and report["learning"]["cutoff"] is not None:
-            raise ValueError(f"{label}: completed learning result carried a cutoff")
+        if mode == "learning":
+            if report["learning"]["cutoff"] is not None:
+                raise ValueError(f"{label}: completed learning result carried a cutoff")
+            if expect_phase_work:
+                check_phase_work(label, report)
         assignment = report["assignment"]
         if expected == "sat":
             if not (
@@ -107,15 +122,19 @@ def compare(executable, path, label, variables, clauses):
             raise ValueError(f"{label}: {mode=} UNSAT report returned an assignment")
 
 
-def main(executable):
+def main(executable, expect_phase_work):
     if z3.get_version_string() != Z3_VERSION:
         raise ValueError(f"Expected Z3 {Z3_VERSION}, got {z3.get_version_string()}")
     with tempfile.TemporaryDirectory() as directory:
         path = Path(directory) / "comparison.cnf"
         for count, case in enumerate(cases(), start=1):
-            compare(executable, path, *case)
+            compare(executable, path, *case, expect_phase_work)
     print(f"{count} formulas matched the owned backends, exhaustive evaluation and Z3 {Z3_VERSION}")
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]).resolve(strict=True))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("executable", type=Path)
+    parser.add_argument("--expect-phase-work", action="store_true")
+    args = parser.parse_args()
+    main(args.executable.resolve(strict=True), args.expect_phase_work)
